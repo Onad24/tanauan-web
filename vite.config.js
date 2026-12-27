@@ -113,6 +113,11 @@ export default defineConfig(({ mode }) => {
 				ignored: ['**/.vercel/**', '**/scratch/**']
 			}
 		},
+		// gsap ships ES modules without declaring them, which Vercel's server cannot load
+		// from node_modules, so it is bundled into the server code instead.
+		ssr: {
+			noExternal: ['gsap']
+		},
 		optimizeDeps: {
 			exclude: ['firebase-admin']
 		}
