@@ -78,16 +78,24 @@
 	let showLoader = true;
 	let scrollY = 0;
 
-	// Loader slideshow states
-	let currentImageIndex = 0;
-	const loaderImages = [
-		'/AERIAL DRONE SHOTS/Tanauan Arial View.webp',
-		'/Tourism/municipyo/municipyo-1.jpg',
-		'/Tourism/church/chruch-1.jpg',
-		'/Tourism/plaza/plaza-1.jpg',
-		'/AERIAL DRONE SHOTS/Transpo-hub.webp'
-	];
-	let loaderInterval;
+	// Loading screen: one photo, dismissed once the homepage hero is ready
+	const LOADER_MIN_MS = 600; // long enough not to flash
+	const LOADER_MAX_MS = 2500; // never hold visitors longer than this
+	let loaderDone = false;
+
+	const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+	function homeReady() {
+		const hero = document.querySelector('.hero-slide img');
+		const heroReady =
+			!hero || hero.complete
+				? Promise.resolve()
+				: new Promise((resolve) => {
+						hero.addEventListener('load', resolve, { once: true });
+						hero.addEventListener('error', resolve, { once: true });
+					});
+		return Promise.all([heroReady, document.fonts?.ready]);
+	}
 
 	// hide navbar when scrolling down, show when scrolling up
 	let lastScrollY = 0;
@@ -95,12 +103,29 @@
 	let _ticking = false;
 
 	const isHome = derived(page, ($page) => $page.url.pathname === '/');
-	const isOfficials = derived(page, ($page) => $page.url.pathname === '/Officials');
+	// Pages that open with a full-width photo header the menu bar sits on top of
+	const photoHeaderPages = [
+		'/Mission and Vision',
+		'/Geography',
+		'/Demographics',
+		'/Climate',
+		'/Religion',
+		'/Language',
+		'/Officials',
+		'/Barangays',
+		'/Community Hazard & Preparedness Interactive Map',
+		'/Facts and Figures',
+		'/Awards and Citations',
+		'/Tax and Fees'
+	];
+	const hasPhotoHeader = derived(page, ($page) =>
+		photoHeaderPages.includes(decodeURIComponent($page.url.pathname))
+	);
 
 	// Reactively set scroll state
 	$: scrolled = scrollY > 50;
-	// True only on homepage or officials page before any scroll — enables transparent navbar over hero/cover
-	$: isTransparent = ($isHome || $isOfficials) && !scrolled;
+	// True only on homepage or photo-header pages before any scroll — enables transparent navbar over hero/cover
+	$: isTransparent = ($isHome || $hasPhotoHeader) && !scrolled;
 
 	// Mobile menu states
 	let activeMobileSection = ''; // 'municipality', 'offices', 'tourism', 'news', 'transparency'
@@ -181,11 +206,64 @@
 		{ name: 'Bids and Awards', href: '/bids-and-awards' },
 		{ name: 'Contact Us', href: '/Contact' },
 		{ name: 'Frequently Asked Questions (FAQ)', href: '/FAQ' },
-		{ name: 'Citizen Satisfaction Survey', href: '/Survey' }
+		{ name: 'Citizen Satisfaction Survey', href: '/Survey' },
+		// Services, findable by the words residents use for them
+		{
+			name: 'Business permits and licenses',
+			href: '/citizens-charter/business-permit',
+			keywords: 'business permit license renewal new store bplo'
+		},
+		{
+			name: 'Birth, marriage and death records',
+			href: '/citizens-charter/civil-registrar',
+			keywords: 'birth certificate marriage certificate marriage license death certificate civil registry'
+		},
+		{
+			name: 'Cedula and tax payments',
+			href: '/citizens-charter/treasurer',
+			keywords: 'cedula community tax certificate real property tax amilyar treasurer pay'
+		},
+		{
+			name: 'Tax declaration and property assessment',
+			href: '/citizens-charter/assessor',
+			keywords: 'tax declaration land property assessment assessor'
+		},
+		{
+			name: 'Building permits',
+			href: '/citizens-charter/engineering',
+			keywords: 'building permit construction occupancy engineering'
+		},
+		{
+			name: 'Health services and certificates',
+			href: '/citizens-charter/health',
+			keywords: 'health certificate medical certificate sanitary permit doctor clinic'
+		},
+		{
+			name: 'Social welfare assistance',
+			href: '/citizens-charter/social-welfare',
+			keywords: 'social welfare assistance aid burial financial mswdo'
+		},
+		{
+			name: 'Jobs and employment',
+			href: '/citizens-charter/peso',
+			keywords: 'job jobs employment work hiring peso'
+		},
+		{
+			name: 'Forms and templates',
+			href: '/citizens-charter/forms',
+			keywords: 'form forms download application template'
+		}
 	];
 
 	$: filteredPages = searchQuery.trim()
-		? sitePages.filter((p) => p.name.toLowerCase().includes(searchQuery.toLowerCase()))
+		? sitePages.filter((p) => {
+				const text = `${p.name} ${p.keywords ?? ''}`.toLowerCase();
+				return searchQuery
+					.trim()
+					.toLowerCase()
+					.split(/\s+/)
+					.every((word) => text.includes(word));
+			})
 		: [];
 
 	function openSearch() {
@@ -219,6 +297,12 @@
 			activeMobileDeptSub = ''; // Reset open mobile sub-section
 		}
 	}
+
+	// The homepage hero's search bar opens this same search
+	onMount(() => {
+		window.addEventListener('open-site-search', openSearch);
+		return () => window.removeEventListener('open-site-search', openSearch);
+	});
 
 	onMount(async () => {
 		const gsap = (await import('gsap')).default;
@@ -261,20 +345,27 @@
 		// attach listener (passive for performance)
 		window.addEventListener('scroll', handleScroll, { passive: true });
 
-		// Start slideshow interval only on home page if loader is showing
+		// Loading screen only appears when the visit starts on the home page
 		if (showLoader && get(isHome)) {
-			loaderInterval = setInterval(() => {
-				currentImageIndex = (currentImageIndex + 1) % loaderImages.length;
-			}, 400);
+			Promise.all([
+				wait(LOADER_MIN_MS),
+				Promise.race([homeReady(), wait(LOADER_MAX_MS)])
+			]).then(async () => {
+				loaderDone = true; // progress bar runs to 100%
+				await wait(250);
 
-			setTimeout(() => {
-				if (loaderInterval) clearInterval(loaderInterval);
 				if (document.querySelector('.loader')) {
-					gsap.to('.loader', {
-						opacity: 0,
-						duration: 0.5,
-						onComplete: () => (showLoader = false)
-					});
+					const finish = () => (showLoader = false);
+					if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+						gsap.to('.loader', { opacity: 0, duration: 0.3, onComplete: finish });
+					} else {
+						// The screen parts along the horizon line and opens onto the page
+						gsap
+							.timeline({ defaults: { duration: 0.9, ease: 'power3.inOut' }, onComplete: finish })
+							.to('.loader-line', { opacity: 0, duration: 0.3 }, 0)
+							.to('.loader-top', { yPercent: -101 }, 0)
+							.to('.loader-bottom', { yPercent: 101 }, 0);
+					}
 				} else {
 					showLoader = false;
 				}
@@ -288,7 +379,7 @@
 						ease: 'power2.out'
 					});
 				}
-			}, 1200);
+			});
 		} else {
 			showLoader = false;
 		}
@@ -296,7 +387,6 @@
 		// cleanup
 		return () => {
 			window.removeEventListener('scroll', handleScroll);
-			if (loaderInterval) clearInterval(loaderInterval);
 		};
 	});
 
@@ -307,82 +397,49 @@
 		} catch (e) {
 			// ignore
 		}
-		if (loaderInterval) clearInterval(loaderInterval);
 	});
 </script>
 
 <svelte:head>
 	<title>Tanauan, Leyte Bungto han Kamag-araman</title>
-	<link rel="preload" as="image" href="/AERIAL DRONE SHOTS/Tanauan Arial View.webp" />
-	<link rel="preload" as="image" href="/Tourism/municipyo/municipyo-1.jpg" />
+	{#if $isHome}
+		<link rel="preload" as="image" href="/AERIAL DRONE SHOTS/Tanauan Arial View.webp" />
+	{/if}
 </svelte:head>
 
 {#if showLoader && $isHome}
-	<div
-		class="loader fixed top-0 left-0 z-50 flex h-screen w-full items-center justify-center overflow-hidden bg-black text-white"
-	>
-		<!-- Slideshow Background Images -->
-		{#each loaderImages as img, idx}
-			<img
-				src={img}
-				alt="Discover Tanauan Background"
-				class="loader-image absolute inset-0 h-full w-full object-cover"
-				class:active={currentImageIndex === idx}
-			/>
-		{/each}
+	<div class="loader fixed inset-0 z-50 overflow-hidden text-white" role="status">
+		<span class="sr-only">Loading the Municipality of Tanauan website</span>
 
-		<!-- Premium overlay with subtle radial gradient -->
-		<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/80"></div>
+		<!-- Upper half: seal and name stand on the horizon -->
+		<div class="loader-half loader-top" aria-hidden="true">
+			<img src="/AERIAL DRONE SHOTS/Tanauan Arial View.webp" alt="" class="loader-photo" />
+			<div class="absolute inset-x-0 bottom-0 flex flex-col items-center pb-5 md:pb-7">
+				<img
+					src="/images/tanauan-logo.jpg"
+					alt=""
+					class="loader-seal mb-6 h-24 w-24 rounded-full md:h-28 md:w-28"
+				/>
+				<p
+					class="flex overflow-hidden font-heading text-[clamp(2.75rem,12vw,8rem)] leading-none font-bold tracking-[0.06em]"
+				>
+					{#each 'TANAUAN' as letter, i}
+						<span class="loader-letter" style="animation-delay: {i * 45}ms">{letter}</span>
+					{/each}
+				</p>
+			</div>
+		</div>
 
-		<!-- Loader Content Card -->
-		<div
-			class="animate-fadeIn relative z-10 mx-auto w-[90%] max-w-md overflow-hidden rounded-2xl border border-white/10 bg-black/35 px-8 py-12 text-center shadow-2xl backdrop-blur-md transition-all duration-700"
-		>
-			<!-- Corner borders for a premium frame look -->
-			<div
-				class="absolute top-0 left-0 h-4 w-4 rounded-tl-sm border-t-2 border-l-2 border-yellow-400/80"
-			></div>
-			<div
-				class="absolute top-0 right-0 h-4 w-4 rounded-tr-sm border-t-2 border-r-2 border-yellow-400/80"
-			></div>
-			<div
-				class="absolute bottom-0 left-0 h-4 w-4 rounded-bl-sm border-b-2 border-l-2 border-yellow-400/80"
-			></div>
-			<div
-				class="absolute right-0 bottom-0 h-4 w-4 rounded-br-sm border-r-2 border-b-2 border-yellow-400/80"
-			></div>
-
-			<!-- Branding Tag -->
-			<span
-				class="mb-3 block animate-pulse text-xs font-bold tracking-[0.4em] text-yellow-400 uppercase"
-			>
-				Discover
-			</span>
-
-			<!-- Main Title -->
-			<h1
-				class="mb-3 font-heading text-4xl leading-none font-extrabold tracking-widest text-white md:text-5xl"
-			>
-				TANAUAN
-			</h1>
-
-			<!-- Tagline / Subtitle -->
-			<p class="font-fancy mb-6 text-lg tracking-wide text-yellow-100/90 italic md:text-xl">
+		<!-- Lower half -->
+		<div class="loader-half loader-bottom" aria-hidden="true">
+			<img src="/AERIAL DRONE SHOTS/Tanauan Arial View.webp" alt="" class="loader-photo" />
+			<p class="loader-tagline font-fancy absolute inset-x-0 top-5 text-center text-xl md:top-7 md:text-2xl">
 				Bungto han Kamag-araman
 			</p>
-
-			<!-- Custom Animated Loader Progress Bar -->
-			<div class="relative mx-auto h-[2px] w-48 overflow-hidden rounded-full bg-white/20">
-				<div
-					class="animate-loaderProgress h-full rounded-full bg-gradient-to-r from-yellow-400 to-amber-500"
-				></div>
-			</div>
-
-			<!-- Subtle MVP/Info Description -->
-			<p class="mt-8 font-mono text-[10px] tracking-widest text-white/40 uppercase">
-				demo version • all rights reserved
-			</p>
 		</div>
+
+		<!-- Horizon line doubles as the progress bar -->
+		<div class="loader-line" class:done={loaderDone} aria-hidden="true"></div>
 	</div>
 {/if}
 
@@ -1016,7 +1073,7 @@
 						bind:value={searchQuery}
 						on:keydown={handleSearchKeydown}
 						type="text"
-						placeholder="Search pages... (e.g. Tourism, HRMO, Barangays)"
+						placeholder="Search services, offices and pages"
 						class="w-full bg-transparent text-base text-slate-800 placeholder-slate-400 outline-none"
 					/>
 					<button
@@ -1081,7 +1138,7 @@
 						</div>
 					{:else}
 						<div class="px-5 py-6 text-center text-sm text-slate-400">
-							Type to search across all pages
+							Try “business permit”, “birth certificate” or “cedula”
 						</div>
 					{/if}
 				</div>
@@ -1884,7 +1941,7 @@
 		</div>
 	{/if}
 
-	<div class={$isHome || $isOfficials ? 'pt-0' : 'pt-[76px] md:pt-[84px]'}>
+	<div class={$isHome || $hasPhotoHeader ? 'pt-0' : 'pt-[76px] md:pt-[84px]'}>
 		<slot />
 		<GeminiChatbox />
 	</div>
@@ -1978,44 +2035,82 @@
 			sans-serif !important;
 	}
 
-	.animate-fadeIn {
-		animation: fadeIn 2s ease-out;
+	.loader-half {
+		position: absolute;
+		left: 0;
+		right: 0;
+		height: calc(50% + 0.5px);
+		overflow: hidden;
+		background: #06202c;
+		will-change: transform;
+	}
+	.loader-top {
+		top: 0;
+	}
+	.loader-bottom {
+		bottom: 0;
+	}
+	/* Each half holds the full-screen photo, so together they show one picture */
+	.loader-photo {
+		position: absolute;
+		left: 0;
+		width: 100%;
+		max-width: none;
+		height: 100vh;
+		object-fit: cover;
+		opacity: 0.34;
+	}
+	.loader-top .loader-photo {
+		top: 0;
+	}
+	.loader-bottom .loader-photo {
+		bottom: 0;
+	}
+	.loader-seal,
+	.loader-tagline {
+		animation: loaderAppear 0.6s ease-out both;
+	}
+	.loader-letter {
+		animation: loaderRise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 	}
 
-	@keyframes fadeIn {
-		0% {
-			opacity: 0;
-			transform: scale(0.95);
-		}
-		100% {
-			opacity: 1;
-			transform: scale(1);
-		}
+	/* Creeps towards 90% while loading, then .done completes it */
+	.loader-line {
+		position: absolute;
+		top: calc(50% - 1px);
+		left: 0;
+		width: 100%;
+		height: 2px;
+		background: #f4b740;
+		transform: scaleX(0.9);
+		transition: transform 0.25s ease-out;
+		animation: loaderProgress 2.5s ease-out;
 	}
-
-	.loader-image {
-		opacity: 0;
-		transform: scale(1.02);
-		transition:
-			opacity 1.2s ease-in-out,
-			transform 3.5s ease-out;
-		filter: brightness(0.45) contrast(1.1);
+	.loader-line.done {
+		transform: scaleX(1);
+		animation: none;
 	}
-	.loader-image.active {
-		opacity: 1;
-		transform: scale(1.08);
-	}
-
 	@keyframes loaderProgress {
-		0% {
-			width: 0%;
-		}
-		100% {
-			width: 100%;
+		from {
+			transform: scaleX(0);
 		}
 	}
-	.animate-loaderProgress {
-		animation: loaderProgress 2.8s linear forwards;
+	@keyframes loaderRise {
+		from {
+			transform: translateY(105%);
+		}
+	}
+	@keyframes loaderAppear {
+		from {
+			opacity: 0;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.loader-seal,
+		.loader-tagline,
+		.loader-letter {
+			animation: none;
+		}
 	}
 
 	.nav-link {
