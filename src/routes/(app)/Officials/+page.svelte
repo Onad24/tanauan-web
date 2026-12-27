@@ -1,5 +1,9 @@
 <script>
-	import { onMount } from 'svelte';
+	import { gsap } from 'gsap';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
+	import NextPage from '$lib/municipality/NextPage.svelte';
+
+	gsap.registerPlugin(ScrollTrigger);
 
 	const officials = {
 		mayor: {
@@ -138,79 +142,171 @@
 		]
 	};
 
-	let scrollY = $state(0);
-	let innerHeight = $state(0);
-	let innerWidth = $state(0);
-	let trackWidth = $state(0);
+	const CHAIRS = 'Chairman, Committee on ';
+	const committees = (person) =>
+		person.achievements.filter((a) => a.startsWith(CHAIRS)).map((a) => a.slice(CHAIRS.length));
+	const otherWork = (person) => person.achievements.filter((a) => !a.startsWith(CHAIRS));
 
-	let pages = [
-		{ type: 'cover' },
-		{
-			type: 'category',
-			branch: 'Executive',
-			title: 'The Executive Branch',
-			subtitle: 'Office of the Mayor • Local Chief Executive',
-			desc: 'Mandated under Republic Act 7160 to enforce all laws and municipal ordinances, execute the municipal budget, and direct the delivery of basic services to all 54 barangays.'
-		},
-		{ type: 'official', data: officials.mayor, indexStr: '01', branch: 'Executive' },
-		{
-			type: 'category',
-			branch: 'Legislative',
-			title: 'The Legislative Branch',
-			subtitle: 'Sangguniang Bayan • Presiding Officer & Councilors',
-			desc: 'The official policy-making body of the Municipality of Tanauan, headed by the Municipal Vice Mayor and composed of regular and ex-officio councilors.'
-		},
-		{ type: 'official', data: officials.viceMayor, indexStr: '02', branch: 'Legislative' },
-		...officials.councilors.map((c, i) => ({
-			type: 'official',
-			data: c,
-			indexStr: String(i + 3).padStart(2, '0'),
-			branch: 'Legislative'
-		})),
-		{ type: 'outro' }
-	];
+	const closing =
+		'Leadership is not a position or a title, it is action and example. Together, we move Tanauan forward.';
 
-	// For an ultra-smooth experience, we map 1 viewport height of scrolling to 1 screen width of horizontal movement.
-	let maxScroll = $derived(Math.max(0, pages.length * innerHeight - innerHeight));
-	let maxTranslate = $derived(Math.max(0, trackWidth - innerWidth));
+	let track = $state();
+	let journey = null; // ScrollTrigger of the sideways travel, null when the page is stacked
 
-	let progress = $derived(maxScroll > 0 ? Math.min(Math.max(scrollY / maxScroll, 0), 1) : 0);
-	let translateX = $derived(progress * maxTranslate);
+	/**
+	 * The film: the opening photo closes like a camera iris, then scrolling down sails sideways along
+	 * the coast while each official rises over the horizon like the sun. Layout is in the style block.
+	 */
+	function film(node) {
+		const mm = gsap.matchMedia();
+		mm.add('(prefers-reduced-motion: no-preference) and (min-height: 600px)', () => {
+			const find = (selector) => node.querySelector(selector);
+			const opening = () => window.innerHeight;
 
-	function scrollToTop() {
-		window.scrollTo({ top: 0, behavior: 'smooth' });
-	}
-
-	function scrollToPage(pageIndex) {
-		const targetScroll = (pageIndex / Math.max(1, pages.length - 1)) * maxScroll;
-		window.scrollTo({ top: targetScroll, behavior: 'smooth' });
-	}
-
-	// Intersection Observer Action for Scroll Reveal Animations
-	function inview(node) {
-		const observer = new IntersectionObserver(
-			(entries) => {
-				entries.forEach((entry) => {
-					if (entry.isIntersecting) {
-						node.classList.add('is-inview');
-					} else {
-						// Remove class when off-screen to replay animation on re-entry
-						node.classList.remove('is-inview');
+			gsap
+				.timeline({
+					defaults: { ease: 'none', duration: 1 },
+					scrollTrigger: {
+						trigger: node,
+						start: 'top top',
+						end: () => `+=${opening()}`,
+						scrub: 0.6,
+						invalidateOnRefresh: true
 					}
-				});
-			},
-			{
-				root: null,
-				threshold: 0.2 // Triggers when 20% of the section enters the screen
-			}
-		);
+				})
+				.fromTo(
+					find('.cover'),
+					{ clipPath: 'circle(125% at 50% 60%)' },
+					{ clipPath: 'circle(0% at 50% 60%)', ease: 'power1.out' },
+					0
+				)
+				.fromTo(find('.cover img'), { scale: 1 }, { scale: 1.35 }, 0)
+				.to(find('.cover-text'), { yPercent: -45, autoAlpha: 0, duration: 0.45 }, 0)
+				.from(track.firstElementChild, { autoAlpha: 0, duration: 0.4 }, 0.55);
 
-		observer.observe(node);
-		return {
-			destroy() {
-				observer.disconnect();
+			const travel = gsap.to(track, {
+				x: () => window.innerWidth - track.scrollWidth,
+				ease: 'none',
+				scrollTrigger: {
+					trigger: node,
+					start: () => `top+=${opening()} top`,
+					end: 'bottom bottom',
+					scrub: 0.6,
+					invalidateOnRefresh: true
+				}
+			});
+			journey = travel.scrollTrigger;
+
+			// The coast: far hills barely move, near hills move more, the boat crosses the screen
+			gsap
+				.timeline({
+					defaults: { ease: 'none', duration: 1 },
+					scrollTrigger: {
+						trigger: node,
+						start: 'top top',
+						end: 'bottom bottom',
+						scrub: 0.6,
+						invalidateOnRefresh: true
+					}
+				})
+				.to(find('.hills-far'), { xPercent: -22 }, 0)
+				.to(find('.hills-near'), { xPercent: -52 }, 0)
+				.fromTo(find('.wake'), { scaleX: 0 }, { scaleX: 1 }, 0)
+				.fromTo(
+					find('.boat'),
+					{ x: 0 },
+					{ x: () => window.innerWidth - find('.boat').clientWidth },
+					0
+				)
+				.fromTo(find('.sky-day'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 0.2)
+				.fromTo(find('.sky-dawn'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.16 }, 0.82);
+
+			const along = (trigger, start, end) => ({
+				trigger,
+				containerAnimation: travel,
+				start,
+				end,
+				scrub: true
+			});
+
+			for (const person of node.querySelectorAll('.person')) {
+				gsap
+					.timeline({ scrollTrigger: along(person, 'left right', 'right left') })
+					.fromTo(
+						person.querySelector('.sun'),
+						{ xPercent: -16 },
+						{ xPercent: 16, ease: 'none', duration: 1 },
+						0
+					)
+					.fromTo(
+						person.querySelector('.sun'),
+						{ yPercent: 85, scale: 0.8 },
+						{ yPercent: 0, scale: 1, ease: 'power2.out', duration: 0.42 },
+						0.03
+					)
+					.to(
+						person.querySelector('.sun'),
+						{ yPercent: 70, scale: 0.9, ease: 'power2.in', duration: 0.25 },
+						0.75
+					);
+
+				gsap
+					.timeline({
+						scrollTrigger: {
+							trigger: person,
+							containerAnimation: travel,
+							start: 'left 62%',
+							toggleActions: 'play none none reverse'
+						}
+					})
+					.from(person.querySelectorAll('.rise'), {
+						yPercent: 115,
+						duration: 0.9,
+						ease: 'power4.out',
+						stagger: 0.07
+					})
+					.from(
+						person.querySelectorAll('.follow'),
+						{ autoAlpha: 0, x: 36, duration: 0.7, ease: 'power3.out', stagger: 0.06 },
+						0.25
+					);
 			}
-		};
+
+			const finale = find('.finale');
+			gsap.from(finale.querySelectorAll('.word'), {
+				opacity: 0.15,
+				stagger: 0.1,
+				ease: 'none',
+				scrollTrigger: along(finale, 'left 65%', 'left 5%')
+			});
+			gsap.fromTo(
+				finale.querySelector('.last-sun'),
+				{ yPercent: 100 },
+				{ yPercent: 0, ease: 'none', scrollTrigger: along(finale, 'left 90%', 'left left') }
+			);
+
+			return () => (journey = null);
+		});
+		return { destroy: () => mm.revert() };
+	}
+
+	function goTo(panel, behavior = 'smooth') {
+		if (!journey) {
+			panel.scrollIntoView();
+			return;
+		}
+		const left = panel.offsetLeft - (window.innerWidth - panel.offsetWidth) / 2;
+		const progress = gsap.utils.clamp(0, 1, left / (track.scrollWidth - window.innerWidth));
+		window.scrollTo({ top: journey.start + progress * (journey.end - journey.start), behavior });
+	}
+
+	// Tabbing to a name in a panel that is off screen brings that panel into view
+	function follow(event) {
+		if (!journey || !event.target.matches(':focus-visible')) return;
+		const panel = event.target.closest('.panel');
+		const box = panel.getBoundingClientRect();
+		if (box.left < 0 || box.right > window.innerWidth || window.scrollY < journey.start)
+			goTo(panel, 'instant');
 	}
 </script>
 
@@ -222,338 +318,469 @@
 	/>
 </svelte:head>
 
-<svelte:window bind:scrollY bind:innerHeight bind:innerWidth />
+{#snippet portrait(person)}
+	<div class="sun"><img src={person.img} alt={person.name} width="2430" height="2430" /></div>
+	<div class="glint" aria-hidden="true"></div>
+{/snippet}
 
-<!-- The extremely tall scroll container that powers the horizontal scroll -->
-<div style="height: {pages.length * 100}vh;" class="relative w-full bg-slate-900 font-sans">
-	<!-- The sticky viewport that locks perfectly to the top of the screen -->
-	<div class="sticky top-0 h-[100dvh] w-full overflow-hidden bg-slate-50">
-		<!-- Global Golden Progress Bar -->
-		<div
-			class="absolute top-0 left-0 z-50 h-1.5 bg-amber-400 shadow-[0_0_15px_rgba(252,209,22,0.8)] transition-all duration-75"
-			style="width: {progress * 100}%"
-		></div>
+{#snippet name(person, size)}
+	<h2 class="font-serif leading-[1.05] font-bold {size}">
+		{#each person.name.split(' ') as word}<span class="mask"><span class="rise">{word}</span></span
+			>{' '}{/each}
+	</h2>
+{/snippet}
 
+{#snippet leader(person)}
+	<section class="panel wide person">
+		{@render portrait(person)}
+		<div class="details">
+			{@render name(person, 'text-3xl md:text-[clamp(3rem,5.4vw,5.5rem)]')}
+			<p class="follow mt-1 text-lg font-medium text-gold md:mt-4 md:text-2xl">{person.role}</p>
+			<p class="follow mt-2 leading-relaxed font-medium md:mt-6 md:text-xl">{person.tagline}</p>
+			<ul class="mt-3 space-y-1.5 text-sm leading-snug md:mt-6 md:space-y-3 md:text-base">
+				{#each person.achievements as item}<li class="follow">{item}</li>{/each}
+			</ul>
+		</div>
+	</section>
+{/snippet}
 
+<div class="bg-deep text-white">
+	<div class="ride" use:film>
+		<div class="stage">
+			<div class="scene" aria-hidden="true">
+				<div class="sky sky-night"></div>
+				<div class="sky sky-day"></div>
+				<div class="sky sky-dawn"></div>
+				<svg class="hills hills-far" viewBox="0 0 2400 200" preserveAspectRatio="none">
+					<path
+						d="M0 200V128l90-26 70 14 120-62 96 48 84-22 130 44 110-70 92 30 88-52 146 74 92-24 118 40 128-82 84 40 74-20 150 58 96-34 122 28 110-66 98 44 92-18 110 30v98z"
+					/>
+				</svg>
+				<svg class="hills hills-near" viewBox="0 0 2400 160" preserveAspectRatio="none">
+					<path
+						d="M0 160v-44c120-40 210-46 330-14s190 34 300 4 200-62 330-30 220 58 350 28 210-52 330-20 200 40 310 10 230-34 450-4v70z"
+					/>
+				</svg>
+			</div>
 
-		<!-- The horizontal flex track moving left as you scroll down -->
-		<div
-			class="flex h-full ease-out will-change-transform"
-			style="transform: translate3d(-{translateX}px, 0, 0); width: max-content;"
-			bind:clientWidth={trackWidth}
-		>
-			{#each pages as page, i}
-				<!-- Visual gap between adjacent officials (Sangguniang Bayan members) -->
-				{#if i > 0 && pages[i - 1].type === 'official' && page.type === 'official'}
-					<div
-						class="relative z-20 flex h-full w-12 shrink-0 items-center justify-center overflow-hidden border-x border-slate-900 bg-[#01050e] shadow-[inset_0_0_40px_rgba(0,0,0,0.9)] md:w-24"
+			<section class="cover">
+				<img src="/Tourism/municipyo/municipyo-1.jpg" alt="" />
+				<div class="shade" aria-hidden="true"></div>
+				<div class="cover-text relative mx-auto w-full max-w-7xl px-6">
+					<h1 class="font-serif text-[clamp(2.75rem,11vw,10rem)] leading-[0.95] font-bold">
+						Elected officials
+					</h1>
+					<p class="mt-6 max-w-2xl text-lg leading-relaxed md:mt-8 md:text-xl">
+						Dedicated public servants shaping a legacy of service, transparency, and progressive
+						governance for every Tanauanon.
+					</p>
+					<p class="mt-8 font-semibold text-gold">Scroll down to meet them</p>
+				</div>
+			</section>
+
+			<div class="track" bind:this={track} onfocusin={follow}>
+				<section class="panel wide branch">
+					<h2 class="font-serif text-4xl leading-none font-bold md:text-[clamp(3.5rem,8vw,8rem)]">
+						The Executive Branch
+					</h2>
+					<p class="mt-6 max-w-2xl text-lg leading-relaxed md:mt-8 md:text-xl">
+						Mandated under Republic Act 7160 to enforce all laws and municipal ordinances, execute
+						the municipal budget, and direct the delivery of basic services to all 54 barangays.
+					</p>
+				</section>
+
+				{@render leader(officials.mayor)}
+
+				<section class="panel wide branch">
+					<h2 class="font-serif text-4xl leading-none font-bold md:text-[clamp(3.5rem,8vw,8rem)]">
+						The Legislative Branch
+					</h2>
+					<p class="mt-5 max-w-2xl leading-relaxed md:mt-8 md:text-xl">
+						The Sangguniang Bayan is the official policy-making body of the Municipality of Tanauan,
+						headed by the Municipal Vice Mayor and composed of regular and ex-officio councilors.
+					</p>
+					<ul
+						class="mt-5 grid max-w-5xl grid-cols-2 gap-x-4 text-sm md:mt-8 md:grid-cols-3 md:gap-x-10 md:text-base"
 					>
-						<!-- Subtle texture and glowing line for premium feel -->
-						<div
-							class="absolute inset-0 bg-[url('/Tourism/municipyo/municipyo-1.jpg')] bg-cover bg-center opacity-[0.05]"
-						></div>
-						<div
-							class="h-1/3 w-[1px] bg-gradient-to-b from-transparent via-amber-400/30 to-transparent"
-						></div>
-					</div>
-				{/if}
-
-				<!-- ===================== COVER SECTION ===================== -->
-				{#if page.type === 'cover'}
-					<section
-						use:inview
-						style="width: {innerWidth}px;"
-						class="relative flex h-full shrink-0 items-center justify-center overflow-hidden border-r border-slate-800 bg-slate-900"
-					>
-						<img
-							src="/Tourism/municipyo/municipyo-1.jpg"
-							alt="Municipyo"
-							class="absolute inset-0 h-full w-full scale-110 object-cover opacity-20 transition-transform duration-[3s] ease-out [.is-inview_&]:scale-100"
-						/>
-						<div
-							class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/90 to-blue-950/80"
-						></div>
-
-						<div class="relative z-10 w-full max-w-5xl px-8">
-							<div
-								class="flex flex-col items-start justify-between gap-12 md:flex-row md:items-end"
-							>
-								<div class="flex-1">
-									<div
-										class="mb-8 flex -translate-x-12 items-center gap-3 opacity-0 transition-all delay-300 duration-1000 ease-out [.is-inview_&]:translate-x-0 [.is-inview_&]:opacity-100"
-									>
-										<div class="flex h-[2px] w-12 overflow-hidden rounded-full shadow-sm">
-											<div class="w-1/3 bg-[#0038a8]"></div>
-											<div class="w-1/3 bg-[#fcd116]"></div>
-											<div class="w-1/3 bg-[#ce1126]"></div>
-										</div>
-										<span
-											class="font-heading text-xs font-bold tracking-[0.3em] text-amber-400 uppercase"
-											>Republic of the Philippines</span
-										>
-									</div>
-
-									<h1
-										class="font-heading mb-8 translate-y-16 text-5xl leading-[0.9] font-black tracking-tight text-white uppercase opacity-0 transition-all delay-500 duration-1000 ease-out sm:text-7xl lg:text-[6rem] [.is-inview_&]:translate-y-0 [.is-inview_&]:opacity-100"
-									>
-										Elected <br /><span
-											class="text-[#0038a8] drop-shadow-[0_0_15px_rgba(0,56,168,0.5)]"
-											>Officials</span
-										>
-									</h1>
-
-									<p
-										class="font-fancy max-w-2xl translate-y-8 border-l-2 border-slate-700 pl-5 text-lg leading-relaxed font-light text-slate-300 italic opacity-0 transition-all delay-[700ms] duration-1000 ease-out sm:pl-6 sm:text-2xl [.is-inview_&]:translate-y-0 [.is-inview_&]:opacity-100"
-									>
-										"Dedicated public servants shaping a legacy of service, transparency, and
-										progressive governance for every Tanauanon."
-									</p>
-
-								</div>
-
-								<!-- Scroll Indicator -->
-								<div
-									class="flex shrink-0 flex-col items-center gap-4 pb-4 opacity-0 transition-opacity delay-1000 duration-1000 [.is-inview_&]:opacity-100"
-								>
-									<div
-										class="h-24 w-[1px] bg-gradient-to-b from-transparent via-amber-400 to-amber-400"
-									></div>
-									<span
-										class="rotate-180 text-[10px] font-bold tracking-[0.3em] text-amber-400 uppercase [writing-mode:vertical-rl]"
-										>Scroll to Explore</span
-									>
-								</div>
-							</div>
-						</div>
-					</section>
-
-					<!-- ===================== CATEGORY INTRO SECTION ===================== -->
-				{:else if page.type === 'category'}
-					<section
-						use:inview
-						style="width: {innerWidth}px;"
-						class="group relative flex h-full shrink-0 items-center justify-center overflow-hidden border-r border-slate-900 bg-[#020b1e]"
-					>
-						<!-- Subtle background layer -->
-						<img
-							src="/Tourism/municipyo/municipyo-1.jpg"
-							alt="Municipyo"
-							class="absolute inset-0 h-full w-full scale-125 object-cover opacity-10 transition-transform duration-[3s] ease-out [.is-inview_&]:scale-105"
-						/>
-						<div
-							class="absolute inset-0 bg-gradient-to-t from-[#01050e] via-transparent to-[#01050e]"
-						></div>
-
-						<!-- Typography -->
-						<div class="relative z-10 w-full max-w-4xl px-8 text-center">
-							<div
-								class="mb-8 flex -translate-y-8 items-center justify-center gap-6 opacity-0 transition-all delay-300 duration-1000 ease-out [.is-inview_&]:translate-y-0 [.is-inview_&]:opacity-100"
-							>
-								<div class="h-[1px] w-16 bg-gradient-to-r from-transparent to-amber-400/50"></div>
-								<span
-									class="font-heading text-[10px] font-bold tracking-[0.4em] text-amber-400 uppercase sm:text-xs"
-								>
-									{page.subtitle}
-								</span>
-								<div class="h-[1px] w-16 bg-gradient-to-l from-transparent to-amber-400/50"></div>
-							</div>
-
-							<h2
-								class="font-heading scale-95 text-4xl leading-[1.1] font-black text-white uppercase opacity-0 drop-shadow-2xl transition-all delay-500 duration-1000 ease-out sm:text-6xl md:text-7xl lg:text-8xl [.is-inview_&]:scale-100 [.is-inview_&]:opacity-100"
-							>
-								{page.title}
-							</h2>
-
-							{#if page.desc}
-								<p
-									class="mt-6 max-w-2xl mx-auto text-sm leading-relaxed text-slate-300 font-light opacity-0 transition-all delay-700 duration-1000 ease-out [.is-inview_&]:opacity-100 sm:text-base"
-								>
-									{page.desc}
-								</p>
-							{/if}
-						</div>
-					</section>
-
-					<!-- ===================== OFFICIAL SECTION ===================== -->
-				{:else if page.type === 'official'}
-					<section
-						use:inview
-						style="width: {innerWidth}px;"
-						class="group relative flex h-full shrink-0 flex-col overflow-hidden bg-white md:flex-row"
-					>
-						<!-- Massive typography watermark in background -->
-						<div
-							class="font-heading pointer-events-none absolute -right-10 -bottom-10 z-0 translate-x-32 text-[14rem] leading-none font-black text-slate-50 opacity-0 transition-all duration-[1.5s] ease-out select-none md:text-[20rem] lg:text-[30rem] [.is-inview_&]:translate-x-0 [.is-inview_&]:opacity-100"
-						>
-							{page.indexStr}
-						</div>
-
-						<!-- LEFT: Portrait Photography (45% height on mobile, 45% width on md) -->
-						<div
-							class="relative z-10 h-[45%] w-full shrink-0 overflow-hidden border-b border-slate-200 bg-slate-100 shadow-[10px_0_30px_rgba(0,0,0,0.05)] md:h-[100dvh] md:w-[45%] md:border-r md:border-b-0"
-						>
-							<!-- Image scale reveal -->
-							<img
-								src={page.data.img}
-								alt={page.data.name}
-								class="h-full w-full scale-[1.15] object-cover object-top contrast-125 grayscale-[20%] transition-transform duration-[2s] ease-out [.is-inview_&]:scale-100"
-								loading="lazy"
-							/>
-
-							<!-- Elegant dark gradient overlay at bottom of photo -->
-							<div
-								class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent md:h-48"
-							></div>
-
-							<!-- Quick info pinned to photo -->
-							<div
-								class="absolute bottom-6 left-6 translate-y-12 pr-6 opacity-0 transition-all delay-500 duration-1000 ease-out sm:left-12 md:bottom-10 md:pr-8 [.is-inview_&]:translate-y-0 [.is-inview_&]:opacity-100"
-							>
-								<span
-									class="font-heading mb-2 inline-block rounded-sm border border-amber-400/30 bg-amber-400/20 px-3 py-1 text-[9px] font-bold tracking-[0.2em] text-amber-300 uppercase backdrop-blur-md md:mb-3 md:text-[10px]"
-								>
-									{page.data.role}
-								</span>
-								<h2
-									class="font-fancy text-2xl leading-tight font-bold text-white drop-shadow-lg sm:text-4xl lg:text-5xl"
-								>
-									{page.data.name}
-								</h2>
-							</div>
-						</div>
-
-						<!-- RIGHT: Information & Details (55% height on mobile, 55% width on md) -->
-						<div
-							class="custom-scrollbar relative z-10 flex h-[55%] w-full flex-col justify-center overflow-y-auto bg-transparent p-6 sm:p-12 md:h-[100dvh] md:w-[55%] lg:p-24"
-						>
-							<div class="max-w-2xl pt-2 md:pt-0">
-								<!-- Committee Badge for Councilors -->
-								{#if page.data.committee}
-									<div
-										class="mb-6 inline-flex -translate-y-4 items-center gap-3 text-[#0038a8] opacity-0 transition-all delay-[600ms] duration-700 ease-out md:mb-10 [.is-inview_&]:translate-y-0 [.is-inview_&]:opacity-100"
-									>
-										<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-											><path
-												stroke-linecap="round"
-												stroke-linejoin="round"
-												stroke-width="2"
-												d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-											/></svg
-										>
-										<span class="font-heading text-xs font-bold tracking-[0.25em] uppercase"
-											>{page.data.committee}</span
-										>
-									</div>
-								{/if}
-
-								<!-- Personal Quote / Tagline -->
-								{#if page.data.tagline}
-									<blockquote
-										class="relative mb-8 translate-y-8 opacity-0 transition-all delay-[700ms] duration-1000 ease-out md:mb-12 [.is-inview_&]:translate-y-0 [.is-inview_&]:opacity-100"
-									>
-										<span
-											class="pointer-events-none absolute -top-3 -left-4 font-serif text-5xl text-slate-200 md:-top-4 md:-left-6 md:text-6xl"
-											>"</span
-										>
-										<p
-											class="font-fancy relative z-10 text-xl leading-relaxed font-light text-slate-800 italic sm:text-2xl lg:text-3xl"
-										>
-											{page.data.tagline}
-										</p>
-									</blockquote>
-								{/if}
-
-								<!-- Key Initiatives List -->
-								<div
-									class="opacity-0 transition-opacity delay-[900ms] duration-1000 [.is-inview_&]:opacity-100"
-								>
-									<h4
-										class="font-heading mb-6 flex items-center gap-4 text-[10px] font-bold tracking-[0.25em] text-slate-400 uppercase md:mb-8 md:text-xs"
-									>
-										<div class="h-[1px] w-8 bg-slate-300 md:w-12"></div>
-										Key Initiatives
-									</h4>
-									<div class="space-y-4 md:space-y-6">
-										{#each page.data.achievements as achievement, idx}
-											<div
-												class="flex translate-x-8 items-start gap-4 opacity-0 transition-all duration-700 ease-out md:gap-5 [.is-inview_&]:translate-x-0 [.is-inview_&]:opacity-100"
-												style="transition-delay: {1000 + idx * 150}ms;"
-											>
-												<span
-													class="font-heading flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-[9px] font-bold text-slate-400 md:h-8 md:w-8 md:text-[10px]"
-												>
-													0{idx + 1}
-												</span>
-												<p
-													class="font-fancy pt-0.5 text-base leading-relaxed text-slate-600 md:text-lg"
-												>
-													{achievement}
-												</p>
-											</div>
-										{/each}
-									</div>
-								</div>
-							</div>
-						</div>
-					</section>
-
-					<!-- ===================== OUTRO SECTION ===================== -->
-				{:else if page.type === 'outro'}
-					<section
-						use:inview
-						style="width: {innerWidth}px;"
-						class="relative flex h-full shrink-0 items-center justify-center border-l border-slate-800 bg-slate-900 text-white"
-					>
-						<div class="px-8 text-center">
-							<svg
-								class="mx-auto mb-8 h-20 w-20 scale-50 text-[#0038a8] opacity-0 transition-all delay-300 duration-1000 ease-out [.is-inview_&]:scale-100 [.is-inview_&]:opacity-80"
-								fill="currentColor"
-								viewBox="0 0 24 24"
-							>
-								<path
-									d="M13 14.725c0-5.141 3.892-10.519 10-11.725l.944 2c-3.077 1.183-4.944 3.388-5.654 6h5.71v9.725h-11v-6zm-13 0c0-5.141 3.892-10.519 10-11.725l.944 2c-3.077 1.183-4.944 3.388-5.654 6h5.71v9.725h-11v-6z"
-								/>
-							</svg>
-
-							<h2
-								class="font-heading mb-6 translate-y-8 text-4xl font-bold tracking-wider uppercase opacity-0 drop-shadow-md transition-all delay-500 duration-1000 ease-out sm:text-5xl [.is-inview_&]:translate-y-0 [.is-inview_&]:opacity-100"
-							>
-								End of Chapter
-							</h2>
-
-							<p
-								class="font-fancy mx-auto mb-12 max-w-xl translate-y-8 text-xl leading-relaxed text-slate-300 italic opacity-0 transition-all delay-[700ms] duration-1000 ease-out sm:text-2xl [.is-inview_&]:translate-y-0 [.is-inview_&]:opacity-100"
-							>
-								"Leadership is not a position or a title, it is action and example. Together, we
-								move Tanauan forward."
-							</p>
-
-							<div
-								class="opacity-0 transition-opacity delay-1000 duration-1000 [.is-inview_&]:opacity-100"
-							>
+						{#each [officials.viceMayor, ...officials.councilors] as person, i}
+							<li>
 								<button
-									onclick={scrollToTop}
-									class="group font-heading inline-flex items-center gap-4 rounded-sm border border-amber-400/50 bg-transparent px-8 py-4 text-xs font-bold tracking-[0.2em] text-amber-400 uppercase transition-all duration-300 hover:bg-amber-400 hover:text-slate-900"
+									type="button"
+									onclick={() => goTo(track.querySelectorAll('.person')[i + 1])}
+									class="cursor-pointer py-1.5 text-left font-medium decoration-gold decoration-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+									>{person.name}</button
 								>
-									<svg
-										class="h-5 w-5 transition-transform group-hover:-translate-y-1"
-										fill="none"
-										stroke="currentColor"
-										viewBox="0 0 24 24"
-										><path
-											stroke-linecap="round"
-											stroke-linejoin="round"
-											stroke-width="2"
-											d="M5 10l7-7m0 0l7 7m-7-7v18"
-										/></svg
-									>
-									Return to Beginning
-								</button>
-							</div>
+							</li>
+						{/each}
+					</ul>
+				</section>
+
+				{@render leader(officials.viceMayor)}
+
+				{#each officials.councilors as person}
+					<section class="panel person">
+						{@render portrait(person)}
+						<div class="details">
+							{@render name(person, 'text-2xl md:text-[clamp(2rem,3.4vw,3.5rem)]')}
+							<p class="follow mt-1 text-lg font-medium text-gold md:mt-3 md:text-xl">
+								{person.role}
+							</p>
+							<p class="follow mt-3 font-semibold md:mt-6">Chairs the committees on</p>
+							<ul class="mt-1.5 space-y-1.5 text-sm leading-snug md:space-y-2.5 md:text-base">
+								{#each committees(person) as item}<li class="follow">{item}</li>{/each}
+							</ul>
+							{#each otherWork(person) as item}
+								<p class="follow mt-3 text-sm leading-snug md:mt-5 md:text-base">{item}</p>
+							{/each}
 						</div>
 					</section>
-				{/if}
-			{/each}
+				{/each}
+
+				<section class="panel wide finale">
+					<div class="last-sun" aria-hidden="true"></div>
+					<div class="glint" aria-hidden="true"></div>
+					<p
+						class="quote font-serif text-3xl leading-snug font-bold text-balance md:text-[clamp(2.5rem,4.6vw,4.75rem)] md:leading-tight"
+					>
+						{#each closing.split(' ') as word}<span class="word">{word}</span>{' '}{/each}
+					</p>
+				</section>
+
+				<!-- In front of the portraits, behind the text -->
+				<div class="water" aria-hidden="true"></div>
+			</div>
+
+			<div class="wake" aria-hidden="true"></div>
+			<svg class="boat" viewBox="0 0 64 56" aria-hidden="true">
+				<path fill="var(--color-gold)" d="M31 4c14 8 21 20 22 34L31 40z" />
+				<path fill="#fff" d="M28 12c-8 8-14 17-16 26l16 2z" />
+				<path fill="#fff" d="M2 42h60c-5 7-11 10-19 10H20C12 52 6 49 2 42z" />
+			</svg>
 		</div>
 	</div>
+
+	<NextPage href="/Barangays" title="Barangays" />
 </div>
+
+<style>
+	/* Stacked by default: used for reduced motion and very short screens */
+	.scene,
+	.wake,
+	.boat,
+	.water {
+		display: none;
+	}
+	.cover {
+		position: relative;
+		display: flex;
+		align-items: center;
+		min-height: 100svh;
+		padding-top: 5.25rem;
+		overflow: hidden;
+	}
+	.cover img,
+	.shade {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.shade {
+		background:
+			linear-gradient(to right, rgb(6 32 44 / 0.85), rgb(6 32 44 / 0.3) 85%),
+			linear-gradient(to top, rgb(6 32 44 / 0.7), transparent 60%);
+	}
+	.panel {
+		max-width: 80rem;
+		margin-inline: auto;
+		padding: 4rem 1.5rem;
+		scroll-margin-top: 5rem;
+	}
+	.person {
+		display: grid;
+		gap: 2rem;
+	}
+	/* The photos carry the municipal seal as a disc: cut along it, it reads as the sun */
+	.sun {
+		position: relative;
+		width: min(100%, 26rem);
+		aspect-ratio: 1;
+	}
+	.sun::before {
+		content: '';
+		position: absolute;
+		inset: -38%;
+		background: radial-gradient(
+			closest-side,
+			rgb(255 205 110 / 0.95) 53%,
+			rgb(250 165 70 / 0.4) 62%,
+			rgb(236 140 70 / 0.14) 78%,
+			transparent
+		);
+	}
+	.sun img {
+		position: relative;
+		width: 100%;
+		height: 100%;
+		clip-path: circle(47% at 50% 49.5%);
+	}
+	.glint {
+		display: none;
+	}
+	/* Room for descenders inside the clipped box the name rises from */
+	.mask {
+		display: inline-block;
+		overflow: hidden;
+		overflow: clip;
+		vertical-align: top;
+		padding-bottom: 0.08em;
+	}
+	.rise {
+		display: inline-block;
+	}
+	@media (min-width: 768px) {
+		.person {
+			grid-template-columns: 1fr 1fr;
+			align-items: center;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+		.ride {
+			--water: 56svh;
+			height: 1400vh;
+		}
+		.stage {
+			position: sticky;
+			top: 0;
+			height: 100vh;
+			height: 100svh;
+			overflow: hidden;
+			overflow: clip;
+			isolation: isolate;
+		}
+
+		.scene {
+			display: block;
+			position: absolute;
+			inset: 0;
+		}
+		.sky {
+			position: absolute;
+			inset: 0 0 var(--water);
+		}
+		.sky-night {
+			background: linear-gradient(#06202c 20%, #0f4c5c);
+		}
+		.sky-day {
+			background: linear-gradient(#0b3444 10%, #24697a 90%);
+		}
+		.sky-dawn {
+			background: linear-gradient(#0b2a3c 25%, #1f5668 65%, #d98f35);
+		}
+		.hills {
+			position: absolute;
+			left: 0;
+			bottom: calc(var(--water) - 1px);
+		}
+		.hills-far {
+			width: 170vw;
+			height: 17svh;
+			fill: #174f60;
+			opacity: 0.75;
+		}
+		.hills-near {
+			width: 260vw;
+			height: 8svh;
+			fill: #0c3a49;
+		}
+
+		.cover {
+			position: absolute;
+			inset: 0;
+			z-index: 5;
+			will-change: clip-path;
+		}
+
+		.track {
+			position: relative;
+			display: flex;
+			width: max-content;
+			height: 100%;
+			will-change: transform;
+		}
+		.panel {
+			position: relative;
+			width: 100vw;
+			max-width: none;
+			height: 100%;
+			flex-shrink: 0;
+			margin: 0;
+			padding: 5.25rem 1.5rem 0;
+		}
+		.branch {
+			z-index: 3;
+			display: flex;
+			flex-direction: column;
+			justify-content: end;
+			padding-bottom: 3.5rem;
+		}
+		.person {
+			display: block;
+		}
+		.sun {
+			position: absolute;
+			z-index: 1;
+			left: 50%;
+			bottom: calc(var(--water) - 4svh);
+			width: 36svh;
+			margin-left: -18svh;
+			will-change: transform;
+		}
+		.water {
+			display: block;
+			position: absolute;
+			z-index: 2;
+			inset: auto 0 0;
+			height: var(--water);
+			background: linear-gradient(#0a2c3b, #06202c 60%);
+			border-top: 1px solid rgb(244 183 64 / 0.3);
+		}
+		.details {
+			position: absolute;
+			z-index: 3;
+			inset: calc(100% - var(--water) + 0.9rem) 1.5rem auto;
+		}
+		.finale {
+			padding: 0 1.5rem;
+		}
+		.last-sun {
+			position: absolute;
+			z-index: 1;
+			left: 50%;
+			bottom: calc(var(--water) - 14svh);
+			width: 28svh;
+			height: 28svh;
+			margin-left: -14svh;
+			border-radius: 50%;
+			background: var(--color-gold);
+			box-shadow: 0 0 12svh 4svh rgb(244 183 64 / 0.5);
+		}
+		.quote {
+			position: absolute;
+			z-index: 3;
+			inset: calc(100% - var(--water) + 2.5rem) 1.5rem auto;
+		}
+
+		/* The boat's wake is the progress line */
+		.wake {
+			display: block;
+			position: absolute;
+			z-index: 4;
+			inset: auto 0 0;
+			height: 3px;
+			background: var(--color-gold);
+			transform-origin: left;
+		}
+		.boat {
+			display: block;
+			position: absolute;
+			z-index: 4;
+			left: 0;
+			bottom: 1px;
+			width: 1.75rem;
+		}
+
+		@media (min-width: 768px) and (orientation: landscape) {
+			.ride {
+				--water: 17svh;
+			}
+			.panel {
+				padding-inline: 7vw;
+			}
+			.branch {
+				justify-content: center;
+				padding-bottom: calc(var(--water) + 1rem);
+			}
+			/* Broken light on the sea under each sun */
+			.glint {
+				display: block;
+				position: absolute;
+				z-index: 3;
+				left: 4vw;
+				bottom: 0;
+				width: min(80svh, 44vw);
+				height: var(--water);
+				background: repeating-linear-gradient(
+					rgb(255 196 100 / 0.85) 0 2px,
+					transparent 2px 6px,
+					rgb(255 196 100 / 0.5) 6px 7px,
+					transparent 7px 13px
+				);
+				mask-image: radial-gradient(50% 95% at 50% 0, #000, transparent);
+				animation: officials-glint 3.5s ease-in-out infinite alternate;
+			}
+			.person:not(.wide) .glint {
+				width: min(74svh, 38vw);
+			}
+			.finale .glint {
+				left: 62%;
+				width: 48svh;
+			}
+			.panel.person:not(.wide) {
+				width: max(50rem, 82vw);
+			}
+			.sun {
+				--size: min(80svh, 44vw);
+				left: 4vw;
+				bottom: calc(var(--water) - 7svh);
+				width: var(--size);
+				margin-left: 0;
+			}
+			.person:not(.wide) .sun {
+				--size: min(74svh, 38vw);
+			}
+			.details {
+				inset: 0 5vw var(--water) auto;
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				width: 42vw;
+			}
+			.person:not(.wide) .details {
+				width: max(22rem, 34vw);
+			}
+			.hills-far {
+				height: 26svh;
+			}
+			.hills-near {
+				height: 12svh;
+			}
+			.last-sun {
+				left: 62%;
+				bottom: calc(var(--water) - 24svh);
+				width: 48svh;
+				height: 48svh;
+				margin: 0;
+			}
+			.quote {
+				inset: 15svh 7vw auto;
+				max-width: 78vw;
+			}
+			.boat {
+				width: 3rem;
+			}
+		}
+	}
+	@keyframes -global-officials-glint {
+		from {
+			opacity: 0.35;
+			transform: scaleX(0.82);
+		}
+		to {
+			opacity: 0.8;
+			transform: scaleX(1);
+		}
+	}
+</style>

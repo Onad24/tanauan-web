@@ -9,65 +9,102 @@
 
 	let container;
 	let ctx;
+	let activeEvent = 0;
+
+	const yearsOfHistory = new Date().getFullYear() - 1701;
+
+	const culturalHeritage = [
+		{
+			title: 'Pottery & Crafts',
+			image: '/Tourism/history/pottery-1.jpg',
+			content:
+				'Barangay Canramos is renowned for its talented potters and as a source of quality clay, keeping traditional craftsmanship alive.'
+		},
+		{
+			title: 'Pasaka Festival',
+			image: '/Tourism/history/history_pasaka.jpg',
+			content:
+				'Derived from the Waray word for "assumption," this festival celebrates Nuestra Señora de la Asuncion every August 15th.'
+		},
+		{
+			title: 'Skimboarding',
+			image: '/Tourism/history/history_skimboarding.jpg',
+			content:
+				'Popular in the summer months when the waves are ideal, skimboarding combines elements of surfing and skateboarding. The town has produced skilled riders who compete in local and regional events.'
+		},
+		{
+			title: 'Balinsasayaw Singers',
+			image: '/images/singers.png',
+			content:
+				'With Danny Basas as musical director and composer of the Tanauan Hymn, they continue to entertain local and international visitors.'
+		}
+	];
 
 	const timelineEvents = [
 		{
 			year: '1661',
 			title: 'The Arrival',
 			content:
-				'Juanillo Siengco, a Chinese mestizo from Sugbo (Cebu), journeyed with his wife Susana Baga and companions to the eastern coast of Leyte, navigating the Binahaan River in search of fertile farmlands.',
-			icon: ''
+				'Juanillo Siengco and his companions reached the eastern coast of Leyte and settled beside the families already living there.'
 		},
 		{
 			year: '1687',
 			title: 'Faith Takes Root',
 			content:
-				'Jesuit missionaries visited the settlement, planting the seeds of Christianity that would grow into the deep spiritual heritage Tanauan holds today.',
-			icon: ''
+				'Jesuit missionaries visited the settlement, planting the seeds of Christianity that would grow into the deep spiritual heritage Tanauan holds today.'
 		},
 		{
 			year: '1701',
 			title: 'Birth of a Municipality',
 			content:
-				'Tanauan was formally established with its first town officials appointed under Spanish colonial rule, marking the beginning of organized governance.',
-			icon: ''
+				'Tanauan was formally established with its first town officials appointed under Spanish colonial rule, marking the beginning of organized governance.'
 		},
 		{
 			year: '1704',
 			title: 'Church of Our Lady',
 			content:
 				'The Church of Our Lady of the Assumption was completed, becoming one of the oldest and most historically significant religious structures in Leyte.',
-			icon: ''
+			image: '/Tourism/church/church-2.jpg',
+			alt: 'Bell tower and facade of the Church of Our Lady of the Assumption'
 		},
 		{
 			year: '1852',
 			title: "Tolosa's Independence",
 			content:
-				'The adjacent town of Tolosa, once part of Tanauan, gained its autonomy through a petition to the Spanish government.',
-			icon: ''
+				'The adjacent town of Tolosa, once part of Tanauan, gained its autonomy through a petition to the Spanish government.'
 		},
 		{
 			year: '1906',
 			title: 'Rise of Intellectuals',
 			content:
-				"Don Jaime C. de Veyra became the first Filipino Governor of Leyte, cementing Tanauan's reputation as the 'Cradle of Intellectuals' (Bungto Han Kamag-araman).",
-			icon: ''
+				"Don Jaime C. de Veyra became the first Filipino Governor of Leyte, cementing Tanauan's reputation as the 'Cradle of Intellectuals' (Bungto Han Kamag-araman)."
 		},
 		{
 			year: '1944',
 			title: 'Liberation Day',
-			content:
-				"Following General MacArthur's landing, the US Sixth Army established headquarters in Tanauan. A vital airfield was built, instrumental in liberating the Philippines.",
-			icon: ''
+			content: 'Tanauan became a base for the US Sixth Army during the liberation of Leyte.'
 		},
 		{
 			year: '2013',
 			title: 'Rising from Yolanda',
 			content:
-				'Typhoon Yolanda devastated the municipality, but the resilient spirit of Tanauananons shone through as the community rebuilt stronger than ever.',
-			icon: ''
+				'Typhoon Yolanda devastated the municipality, but the resilient spirit of Tanauananons shone through as the community rebuilt stronger than ever.'
 		}
 	];
+
+	// Split so each word can light up as the reader scrolls; `key` marks local terms
+	const nameStory = [
+		{
+			text: 'The town derived its name from a majestic Molave tree that served as a natural lookout tower for early inhabitants. From this vantage point, a sentinel would keep watch for Moro pirates who frequently raided coastal communities. A hollow trunk called a'
+		},
+		{ text: '“bayog”', key: true },
+		{
+			text: 'was hung from the tree and struck to signal danger, prompting residents to seek refuge in a stone-walled fort known as a'
+		},
+		{ text: '“cuta.”', key: true }
+	].flatMap(({ text, key }) => text.split(' ').map((word) => ({ word, key })));
+
+	const quote = 'The spirit of the Tanauananon cannot be broken—only strengthened.'.split(' ');
 
 	const notableFigures = [
 		{
@@ -95,610 +132,637 @@
 
 	onMount(() => {
 		ctx = gsap.context(() => {
-			// Hero section parallax
-			gsap.to('.history-hero-bg', {
-				yPercent: 50,
-				ease: 'none',
-				scrollTrigger: {
-					trigger: '.history-hero',
-					start: 'top top',
-					end: 'bottom top',
-					scrub: true
-				}
-			});
-
-			// Hero text animation
-			gsap.from('.history-hero-content > *', {
-				y: 100,
-				opacity: 0,
-				duration: 1.5,
-				stagger: 0.2,
-				ease: 'power4.out'
-			});
-
-			// Origin story section
-			gsap.from('.origin-card', {
-				scrollTrigger: {
-					trigger: '.origin-section',
-					start: 'top 80%',
-					toggleActions: 'play none none reverse'
-				},
-				y: 80,
-				opacity: 0,
-				duration: 1,
-				ease: 'power3.out'
-			});
-
-			// Etymology animation
-			gsap.from('.etymology-word', {
-				scrollTrigger: {
-					trigger: '.etymology-section',
-					start: 'top 70%'
-				},
-				scale: 0.8,
-				opacity: 0,
-				duration: 1.2,
-				ease: 'back.out(1.7)'
-			});
-
-			// Timeline events stagger animation
-			gsap.utils.toArray('.timeline-event').forEach((event, i) => {
-				const direction = i % 2 === 0 ? -100 : 100;
-
-				gsap.from(event, {
-					scrollTrigger: {
-						trigger: event,
-						start: 'top 85%',
-						toggleActions: 'play none none reverse'
-					},
-					x: direction,
-					opacity: 0,
-					duration: 1,
-					ease: 'power3.out'
+			// Current timeline year: runs for everyone, including reduced motion
+			gsap.utils.toArray('.era').forEach((era, i) => {
+				ScrollTrigger.create({
+					trigger: era,
+					start: 'top 55%',
+					end: 'bottom 55%',
+					onToggle: (self) => self.isActive && (activeEvent = i)
 				});
 			});
 
-			// Timeline line drawing
-			gsap.from('.timeline-line', {
-				scrollTrigger: {
-					trigger: '.timeline-section',
-					start: 'top 60%',
-					end: 'bottom 80%',
-					scrub: 1
-				},
-				scaleY: 0,
-				transformOrigin: 'top center'
-			});
+			const mm = gsap.matchMedia();
 
-			// Notable figures cards
-			gsap.from('.figure-card', {
-				scrollTrigger: {
-					trigger: '.figures-section',
-					start: 'top 75%'
-				},
-				y: 60,
-				opacity: 0,
-				duration: 0.8,
-				stagger: 0.15,
-				ease: 'power2.out'
-			});
+			mm.add('(prefers-reduced-motion: no-preference)', () => {
+				const hero = container.querySelector('.hero');
 
-			// Cultural heritage horizontal scroll
-			const culturalItems = gsap.utils.toArray('.cultural-item');
-			gsap.to(culturalItems, {
-				xPercent: -100 * (culturalItems.length - 1),
-				ease: 'none',
-				scrollTrigger: {
-					trigger: '.cultural-scroll-container',
-					pin: true,
-					scrub: 1,
-					snap: 1 / (culturalItems.length - 1),
-					end: () => '+=' + document.querySelector('.cultural-scroll-wrapper').offsetWidth
-				}
-			});
+				// Hero: daybreak on load
+				gsap
+					.timeline({ defaults: { ease: 'power3.out' } })
+					.from('.sun', { attr: { cy: 640 }, duration: 2.4 }, 0)
+					.from('.hero-tree-art', { xPercent: 14, opacity: 0, duration: 1.6 }, 0.1)
+					.from('.hero-line', { yPercent: 110, duration: 1.2, stagger: 0.12 }, 0.3)
+					.from('.hero-lead', { opacity: 0, duration: 1 }, 0.9);
 
-			// Floating elements animation
-			gsap.to('.float-element', {
-				y: -20,
-				duration: 2,
-				ease: 'power1.inOut',
-				yoyo: true,
-				repeat: -1,
-				stagger: {
-					each: 0.3,
-					from: 'random'
-				}
-			});
+				// Hero: each layer falls away at its own depth
+				gsap.utils.toArray('.hero [data-depth]').forEach((layer) => {
+					gsap.to(layer, {
+						y: () => hero.offsetHeight * Number(layer.dataset.depth),
+						ease: 'none',
+						scrollTrigger: {
+							trigger: hero,
+							start: 'top top',
+							end: 'bottom top',
+							scrub: true,
+							invalidateOnRefresh: true
+						}
+					});
+				});
 
-			// Counter animation
-			gsap.utils.toArray('.stat-number').forEach((stat) => {
-				const target = parseInt(stat.dataset.target);
-				gsap.from(stat, {
+				// Words light up as they are read
+				gsap.utils.toArray('.read-along').forEach((block) => {
+					gsap.from(block.querySelectorAll('.word'), {
+						opacity: 0.18,
+						stagger: 0.1,
+						ease: 'none',
+						scrollTrigger: { trigger: block, start: 'top 80%', end: 'bottom 45%', scrub: 0.4 }
+					});
+				});
+				gsap.from('.name-word', {
+					xPercent: -12,
+					ease: 'none',
 					scrollTrigger: {
-						trigger: stat,
-						start: 'top 85%'
-					},
-					textContent: 0,
-					duration: 2,
-					ease: 'power1.out',
-					snap: { textContent: 1 },
-					onUpdate: function () {
-						stat.textContent = Math.ceil(this.targets()[0].textContent);
+						trigger: '.name-word',
+						start: 'top bottom',
+						end: 'top 45%',
+						scrub: 0.6
 					}
 				});
+
+				// Two families flow into one
+				const union = gsap.timeline({
+					scrollTrigger: { trigger: '.rivers', start: 'top 75%', end: 'bottom 60%', scrub: 0.6 }
+				});
+				union
+					.from('.river', { strokeDashoffset: 1, ease: 'none', duration: 1 })
+					.from('.union', { opacity: 0, scale: 0.8, duration: 0.3 }, 0.85);
+
+				// Timeline thread
+				gsap.from('.era-thread', {
+					scaleY: 0,
+					transformOrigin: 'top',
+					ease: 'none',
+					scrollTrigger: { trigger: '.eras', start: 'top 55%', end: 'bottom 55%', scrub: true }
+				});
+
+				// Photos drift inside their frames
+				gsap.utils.toArray('.drift').forEach((photo) => {
+					gsap.fromTo(
+						photo,
+						{ yPercent: -11 },
+						{
+							yPercent: 11,
+							ease: 'none',
+							scrollTrigger: {
+								trigger: photo.parentElement,
+								start: 'top bottom',
+								end: 'bottom top',
+								scrub: true
+							}
+						}
+					);
+				});
+
+				gsap.utils.toArray('.stat-number').forEach((stat) => {
+					const counter = { value: 0 };
+					gsap.to(counter, {
+						value: Number(stat.dataset.target),
+						duration: 1.8,
+						ease: 'power2.out',
+						scrollTrigger: { trigger: stat, start: 'top 90%' },
+						onUpdate: () => (stat.textContent = Math.round(counter.value))
+					});
+				});
+
+				gsap.from('.person-rule', {
+					scaleX: 0,
+					transformOrigin: 'left',
+					duration: 1.1,
+					stagger: 0.15,
+					ease: 'power3.inOut',
+					scrollTrigger: { trigger: '.people', start: 'top 80%' }
+				});
 			});
+
+			// Wide screens: the two photo columns pass each other
+			mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+				gsap.utils.toArray('[data-column]').forEach((column) => {
+					const shift = Number(column.dataset.column);
+					gsap.fromTo(
+						column,
+						{ y: shift },
+						{
+							y: -shift,
+							ease: 'none',
+							scrollTrigger: {
+								trigger: '.culture-grid',
+								start: 'top bottom',
+								end: 'bottom top',
+								scrub: 0.5
+							}
+						}
+					);
+				});
+			});
+
+			// Mouse only: the scene shifts slightly with the pointer
+			mm.add(
+				'(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+				() => {
+					const hero = container.querySelector('.hero');
+					const movers = gsap.utils.toArray('.hero [data-sway]').map((layer) => ({
+						to: gsap.quickTo(layer, 'x', { duration: 0.9, ease: 'power3' }),
+						amount: Number(layer.dataset.sway)
+					}));
+					const onMove = (event) => {
+						const offset = event.clientX / window.innerWidth - 0.5;
+						movers.forEach(({ to, amount }) => to(offset * amount));
+					};
+					hero.addEventListener('pointermove', onMove);
+					return () => hero.removeEventListener('pointermove', onMove);
+				}
+			);
 		}, container);
+
+		// Web fonts change text height, so re-measure once they arrive
+		document.fonts?.ready.then(() => ctx && ScrollTrigger.refresh());
 	});
 
 	onDestroy(() => {
 		if (ctx) ctx.revert();
+		ctx = null;
 	});
 </script>
 
-<section bind:this={container} class="history-container bg-stone-50">
-	<!-- Hero Section -->
-	<div class="history-hero relative h-screen overflow-hidden">
-		<div
-			class="history-hero-bg absolute inset-0 bg-cover bg-center"
-			style="background-image: url('/Tourism/history/history_header.jpg');"
-		>
-			<div
-				class="absolute inset-0 bg-gradient-to-b from-stone-900/70 via-stone-900/50 to-stone-900/80"
-			></div>
+<section bind:this={container} class="history bg-white text-[#0b2a3c]">
+	<!-- Hero: the view from the lookout tree -->
+	<div class="hero relative h-[70vh] min-h-[560px] overflow-hidden">
+		<div class="absolute inset-0" data-depth="0.5" aria-hidden="true">
+			<svg class="scene" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice">
+				<defs>
+					<radialGradient id="sun-glow">
+						<stop offset="0" stop-color="#fff3cf" />
+						<stop offset="0.18" stop-color="#fbd27a" />
+						<stop offset="1" stop-color="#f4b740" stop-opacity="0" />
+					</radialGradient>
+				</defs>
+				<circle class="sun" cx="800" cy="470" r="230" fill="url(#sun-glow)" />
+			</svg>
 		</div>
 
-		<div
-			class="history-hero-content relative z-10 flex h-full flex-col items-center justify-center px-4 text-center"
-		>
-			<span class="mb-4 text-sm font-medium tracking-[0.3em] text-amber-400 uppercase"
-				>Est. 1701</span
+		<!-- Sea, with raiders' sails on the horizon -->
+		<div class="absolute inset-0" data-depth="0.38" aria-hidden="true">
+			<svg
+				class="scene"
+				viewBox="0 0 1440 800"
+				preserveAspectRatio="xMidYMax slice"
+				data-sway="-10"
 			>
-			<h1 class="mb-6 font-serif text-5xl leading-tight text-white md:text-7xl lg:text-8xl">
-				The History of<br />
-				<span class="text-amber-400">Tanauan</span>
-			</h1>
-			<p class="max-w-2xl text-lg leading-relaxed text-stone-300 md:text-xl">
-				A journey through centuries of resilience, faith, and the indomitable spirit of the people
-				of Leyte
-			</p>
-			<div class="mt-12 animate-bounce">
-				<svg class="h-8 w-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-					<path
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						stroke-width="2"
-						d="M19 14l-7 7m0 0l-7-7m7 7V3"
-					/>
+				<defs>
+					<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+						<stop offset="0" stop-color="#5f9a9c" />
+						<stop offset="0.35" stop-color="#24697a" />
+						<stop offset="1" stop-color="#0f4354" />
+					</linearGradient>
+				</defs>
+				<rect x="-60" y="520" width="1560" height="300" fill="url(#sea)" />
+				<g stroke="#ffe3a3" stroke-width="2" stroke-linecap="round" opacity="0.7">
+					<path d="M745 532h110M765 544h74M728 558h60M812 558h56M770 574h70M790 592h34" />
+				</g>
+				<g fill="#123f4e">
+					<path d="M640 521h46l-7 8h-32zM661 519v-42l22 38z" />
+					<path d="M716 521h32l-5 6h-22zM731 519v-30l16 27z" />
+					<path d="M590 521h24l-4 5h-16zM601 519v-22l12 20z" />
+				</g>
+			</svg>
+		</div>
+
+		<div class="absolute inset-0" data-depth="0.28" aria-hidden="true">
+			<svg
+				class="scene"
+				viewBox="0 0 1440 800"
+				preserveAspectRatio="xMidYMax slice"
+				data-sway="-18"
+			>
+				<path
+					fill="#1c5566"
+					d="M-60 560C40 520 120 440 220 452c70 8 110 60 190 78 80 18 150 26 240 44 90 20 130 60 150 246H-60zM860 820c10-180 50-226 130-246 100-24 160-78 240-102 90-24 160 10 270-20v368z"
+				/>
+			</svg>
+		</div>
+
+		<!-- Title sits between the hills, so the nearer ones rise over it -->
+		<div class="absolute inset-0 flex items-start md:items-center" data-depth="0.42">
+			<div class="mx-auto w-full max-w-6xl px-6 pt-28 md:pt-8 md:pb-24">
+				<h1
+					class="font-serif text-[clamp(2.75rem,7.5vw,6.5rem)] leading-[0.95] font-bold text-white drop-shadow-[0_2px_18px_rgba(6,32,44,0.45)]"
+				>
+					<span class="block overflow-hidden"><span class="hero-line block">The history</span></span
+					>
+					<span class="block overflow-hidden"><span class="hero-line block">of Tanauan</span></span>
+				</h1>
+				<p
+					class="hero-lead mt-5 max-w-56 text-lg leading-relaxed text-white drop-shadow-[0_1px_8px_rgba(6,32,44,0.8)] md:max-w-lg"
+				>
+					A journey through centuries of resilience, faith, and the indomitable spirit of the people
+					of Leyte, since 1701.
+				</p>
+			</div>
+		</div>
+
+		<div class="pointer-events-none absolute inset-0" data-depth="0.12" aria-hidden="true">
+			<svg
+				class="scene"
+				viewBox="0 0 1440 800"
+				preserveAspectRatio="xMidYMax slice"
+				data-sway="-30"
+			>
+				<path
+					fill="#0f3d4c"
+					d="M-60 690c120-50 230-60 360-34 150 30 260 60 420 40 180-22 280-90 440-92 130-2 220 40 340 30v200H-60z"
+				/>
+			</svg>
+		</div>
+
+		<!-- The Molave lookout: sentinel on the platform, bayog hanging below -->
+		<div class="hero-tree pointer-events-none absolute" data-depth="-0.08" aria-hidden="true">
+			<div class="hero-tree-art h-full">
+				<svg class="h-full w-auto" viewBox="0 0 620 900" data-sway="-46">
+					<g fill="#06202c">
+						<path
+							d="M292 900c34-190 34-330 26-480-6-80-28-120-70-172l20-10c36 40 62 72 70 104 2-54 14-104 42-152l22 6c-30 64-30 146-24 236 8 150 18 310 68 468z"
+						/>
+						<path d="M322 424c-52-26-122-34-208-28l-2 12c86-4 148 12 206 54z" />
+						<path d="M374 400c40-34 84-52 150-60l2 10c-60 12-104 40-144 84z" />
+						<ellipse cx="240" cy="196" rx="156" ry="74" />
+						<ellipse cx="400" cy="150" rx="164" ry="92" />
+						<ellipse cx="310" cy="84" rx="184" ry="84" />
+						<ellipse cx="134" cy="250" rx="98" ry="40" />
+						<ellipse cx="478" cy="252" rx="120" ry="66" />
+						<ellipse cx="500" cy="332" rx="78" ry="34" />
+						<path d="M112 384h132v9H112z" />
+						<!-- sentinel -->
+						<circle cx="160" cy="326" r="8" />
+						<path d="M150 338c4-4 16-4 20 0l4 26-6 2-2 18h-12l-2-20-6-4z" />
+						<path d="M140 304h3v80h-3zM141.500 292l5 14h-10z" />
+					</g>
+					<g fill="#0d3444">
+						<ellipse cx="270" cy="70" rx="96" ry="34" />
+						<ellipse cx="420" cy="122" rx="88" ry="32" />
+						<ellipse cx="206" cy="180" rx="78" ry="24" />
+						<ellipse cx="474" cy="236" rx="66" ry="22" />
+					</g>
+					<g class="bayog">
+						<path d="M214 404v52M238 408v48" stroke="#06202c" stroke-width="3" />
+						<rect x="204" y="454" width="44" height="96" rx="12" fill="#06202c" />
+						<rect x="222" y="472" width="8" height="60" rx="4" fill="#24697a" />
+					</g>
 				</svg>
 			</div>
 		</div>
 
-		<!-- Decorative floating elements -->
-		<div class="float-element absolute top-1/4 left-10 h-4 w-4 rounded-full bg-amber-400/30"></div>
-		<div class="float-element absolute top-1/3 right-20 h-6 w-6 rounded-full bg-amber-400/20"></div>
-		<div class="float-element absolute bottom-1/4 left-1/4 h-3 w-3 rounded-full bg-white/20"></div>
+		<div
+			class="pointer-events-none absolute inset-x-0 -bottom-px"
+			data-sway="-40"
+			aria-hidden="true"
+		>
+			<svg
+				class="-ml-[4%] block h-20 w-[108%] md:h-28"
+				viewBox="0 0 1440 120"
+				preserveAspectRatio="none"
+			>
+				<path fill="#06202c" d="M0 74C160 30 320 22 520 52s360 44 540 6 270-48 380-34v96H0z" />
+			</svg>
+		</div>
 	</div>
 
-	<!-- Etymology Section -->
-	<div class="etymology-section bg-white py-24 md:py-32">
-		<div class="mx-auto max-w-6xl px-4 text-center">
-			<span class="text-sm font-medium tracking-widest text-amber-600 uppercase">The Name</span>
-			<div class="etymology-word my-8">
-				<h2 class="mb-4 font-serif text-4xl text-stone-800 md:text-6xl">Tan-awan</h2>
-				<p class="text-xl text-stone-500 italic">/tan-a-wan/ — "lookout tower"</p>
-			</div>
-			<p class="mx-auto max-w-3xl text-lg leading-relaxed text-stone-600">
-				The town derived its name from a majestic Molave tree that served as a natural lookout tower
-				for early inhabitants. From this vantage point, a sentinel would keep watch for Moro pirates
-				who frequently raided coastal communities. A hollow trunk called a <strong
-					class="text-amber-700">"bayog"</strong
-				>
-				was hung from the tree and struck to signal danger, prompting residents to seek refuge in a stone-walled
-				fort known as a <strong class="text-amber-700">"cuta."</strong>
+	<!-- The name -->
+	<div id="the-name" class="overflow-hidden bg-[#06202c] pt-24 pb-32 text-white md:pt-36 md:pb-44">
+		<div class="mx-auto max-w-6xl px-6">
+			<h2 class="name-word font-serif text-[clamp(3rem,13vw,11rem)] leading-none font-bold">
+				Tan-awan
+			</h2>
+			<p class="mt-4 text-xl text-[#f4b740]">/tan-a-wan/, “lookout tower”</p>
+			<p
+				class="read-along mt-16 ml-auto max-w-3xl text-2xl leading-relaxed font-medium md:mt-24 md:text-4xl md:leading-snug"
+			>
+				{#each nameStory as { word, key }}<span class="word" class:text-[#f4b740]={key}>{word}</span
+					>{' '}{/each}
 			</p>
 		</div>
 	</div>
 
-	<!-- Origin Story Section -->
-	<div class="origin-section bg-gradient-to-br from-stone-100 to-amber-50 py-24">
-		<div class="mx-auto max-w-6xl px-4">
-			<div class="mb-16 text-center">
-				<span class="text-sm font-medium tracking-widest text-amber-600 uppercase"
-					>Our Ancestors</span
-				>
-				<h2 class="mt-4 font-serif text-3xl text-stone-800 md:text-5xl">The Founding Families</h2>
-			</div>
+	<!-- Founding families -->
+	<div id="founding" class=" overflow-hidden bg-white py-24 md:py-36">
+		<div class="mx-auto max-w-6xl px-6">
+			<h2 class="max-w-2xl font-serif text-4xl font-bold md:text-6xl">The founding families</h2>
 
 			<div
-				class="origin-card relative overflow-hidden rounded-3xl bg-white p-8 shadow-2xl shadow-stone-200/50 md:p-12"
+				class="mt-14 grid gap-12 text-lg leading-relaxed text-[#0b2a3c]/80 md:grid-cols-2 md:gap-24"
 			>
-				<div
-					class="absolute top-0 right-0 h-64 w-64 translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-100 opacity-50"
-				></div>
-
-				<div class="relative z-10 grid gap-12 md:grid-cols-2">
-					<div class="space-y-6">
-						<h3 class="font-serif text-2xl text-stone-800">The First Settlers</h3>
-						<p class="leading-relaxed text-stone-600">
-							In the early days, the area was inhabited by the family of <strong>Calanao</strong>
-							(father),
-							<strong>Makasanay</strong> (mother), and their daughter <strong>Sangad</strong>, who
-							resided by the banks of the Bukid River at the base of Adil Hill.
-						</p>
-						<p class="leading-relaxed text-stone-600">
-							In 1661, <strong>Juanillo Siengco</strong>, a Chinese mestizo from Sugbo (Cebu), along
-							with his wife
-							<strong>Susana Baga</strong> and companions Cornelio and Elias, journeyed to the eastern
-							coast of Leyte, navigating the Binahaan River until they discovered fertile lands.
-						</p>
-					</div>
-
-					<div class="space-y-6">
-						<h3 class="font-serif text-2xl text-stone-800">A Union of Peoples</h3>
-						<p class="leading-relaxed text-stone-600">
-							The two groups forged a pact of friendship, living in harmony and sharing resources.
-							In time, Juanillo's son <strong>Josef</strong> married Calanao's daughter
-							<strong>Sangad</strong>, and their union bore five daughters and one son: Anurya,
-							Alimocon, Atalabong, Dolido, and Tombalasay.
-						</p>
-						<p class="leading-relaxed text-stone-600">
-							From these founding families, a tribe was formed—laying the groundwork for Tanauan's
-							first town officials and the vibrant community that exists today.
-						</p>
-					</div>
-				</div>
-
-				<!-- Family Tree Visualization -->
-				<div class="mt-12 border-t border-stone-200 pt-12">
-					<div class="flex flex-col items-center">
-						<!-- First Generation -->
-						<div class="mb-8 flex gap-8 md:gap-16">
-							<div class="text-center">
-								<div
-									class="mb-2 flex h-16 w-16 items-center justify-center rounded-full bg-amber-100"
-								>
-									<span class="text-xl font-semibold text-stone-700">Calanao</span>
-								</div>
-								<p class="text-sm text-stone-500">& Makasanay</p>
-							</div>
-							<div class="text-center">
-								<div
-									class="mb-2 flex h-16 w-16 items-center justify-center rounded-full bg-amber-100"
-								>
-									<span class="text-xl font-semibold text-stone-700">Juanillo</span>
-								</div>
-								<p class="text-sm text-stone-500">& Susana</p>
-							</div>
-						</div>
-
-						<!-- Connector -->
-						<div class="h-8 w-px bg-amber-300"></div>
-
-						<!-- Second Generation -->
-						<div class="mt-4 text-center">
-							<div
-								class="mb-2 flex h-20 w-20 items-center justify-center rounded-full bg-amber-200"
-							>
-								<span class="text-lg font-semibold text-stone-700">Josef & Sangad</span>
-							</div>
-							<p class="mt-1 text-sm text-stone-500">The Union</p>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<!-- Timeline Section -->
-	<div class="timeline-section relative overflow-hidden bg-stone-900 py-24 text-white md:py-32">
-		<div class="absolute inset-0 opacity-5">
-			<div
-				class="absolute inset-0"
-				style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"
-			></div>
-		</div>
-
-		<div class="relative z-10 mx-auto max-w-6xl px-4">
-			<div class="mb-20 text-center">
-				<span class="text-sm font-medium tracking-widest text-amber-400 uppercase"
-					>Through The Ages</span
-				>
-				<h2 class="mt-4 font-serif text-3xl md:text-5xl">A Journey Through Time</h2>
-			</div>
-
-			<div class="relative">
-				<!-- Central timeline line -->
-				<div
-					class="timeline-line absolute left-1/2 h-full w-1 -translate-x-1/2 transform rounded-full bg-gradient-to-b from-amber-400 via-amber-500 to-amber-600"
-				></div>
-
-				{#each timelineEvents as event, i}
-					<div
-						class="timeline-event relative mb-16 md:mb-24 {i % 2 === 0
-							? 'md:pr-1/2 md:text-right'
-							: 'md:pl-1/2 md:ml-auto'}"
-					>
-						<div class="md:w-[calc(50%-3rem)] {i % 2 === 0 ? 'md:mr-auto' : 'md:ml-auto'}">
-							<div
-								class="group rounded-2xl border border-stone-700/50 bg-stone-800/80 p-6 backdrop-blur-sm transition-all duration-500 hover:border-amber-500/50 md:p-8"
-							>
-								<div
-									class="mb-4 flex items-center gap-4 {i % 2 === 0 ? 'md:flex-row-reverse' : ''}"
-								>
-									<span class="text-4xl">{event.icon}</span>
-									<div>
-										<span class="text-2xl font-bold text-amber-400">{event.year}</span>
-										<h3 class="font-serif text-xl text-white">{event.title}</h3>
-									</div>
-								</div>
-								<p class="leading-relaxed text-stone-400">{event.content}</p>
-							</div>
-						</div>
-
-						<!-- Timeline dot -->
-						<div
-							class="absolute top-8 left-1/2 z-10 hidden h-5 w-5 -translate-x-1/2 transform rounded-full border-4 border-stone-900 bg-amber-400 md:block"
-						></div>
-					</div>
-				{/each}
-			</div>
-		</div>
-	</div>
-
-	<!-- Statistics Section -->
-	<div class="bg-amber-600 py-20">
-		<div class="mx-auto max-w-6xl px-4">
-			<div class="grid grid-cols-2 gap-8 text-center md:grid-cols-4">
-				<div>
-					<span class="stat-number text-5xl font-bold text-white md:text-6xl" data-target="324"
-						>315</span
-					>
-					<p class="mt-2 text-amber-100">Years of History</p>
-				</div>
-				<div>
-					<span class="stat-number text-5xl font-bold text-white md:text-6xl" data-target="47"
-						>47</span
-					>
-					<p class="mt-2 text-amber-100">Colonial Era Leaders</p>
-				</div>
-				<div>
-					<span class="stat-number text-5xl font-bold text-white md:text-6xl" data-target="54"
-						>54</span
-					>
-					<p class="mt-2 text-amber-100">Barangays</p>
-				</div>
-				<div>
-					<span class="stat-number text-5xl font-bold text-white md:text-6xl" data-target="1704"
-						>1704</span
-					>
-					<p class="mt-2 text-amber-100">Church Founded</p>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<!-- Notable Figures Section -->
-	<div class="figures-section bg-white py-24 md:py-32">
-		<div class="mx-auto max-w-6xl px-4">
-			<div class="mb-16 text-center">
-				<span class="text-sm font-medium tracking-widest text-amber-600 uppercase"
-					>Bungto Han Kamag-araman</span
-				>
-				<h2 class="mt-4 font-serif text-3xl text-stone-800 md:text-5xl">Cradle of Intellectuals</h2>
-				<p class="mx-auto mt-4 max-w-2xl text-stone-600">
-					Since the Spanish colonial period, Tanauan has been known for producing remarkable
-					individuals who shaped Philippine history.
+				<p>
+					In the early days, the area was inhabited by the family of <strong>Calanao</strong>
+					(father), <strong>Makasanay</strong> (mother), and their daughter
+					<strong>Sangad</strong>, who resided by the banks of the Bukid River at the base of Adil
+					Hill.
+				</p>
+				<p>
+					In 1661, <strong>Juanillo Siengco</strong>, a Chinese mestizo from Sugbo (Cebu), along
+					with his wife <strong>Susana Baga</strong> and companions Cornelio and Elias, journeyed to
+					the eastern coast of Leyte, navigating the Binahaan River until they discovered fertile lands.
 				</p>
 			</div>
 
-			<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-				{#each notableFigures as figure}
-					<div class="figure-card group">
-						<div
-							class="h-full rounded-2xl border border-stone-200 bg-gradient-to-br from-stone-50 to-amber-50 p-6 transition-all duration-500 hover:border-amber-300 hover:shadow-xl hover:shadow-amber-100/50"
+			<div
+				class="mt-16 grid grid-cols-2 text-center font-serif text-lg font-bold md:mt-24 md:text-3xl"
+			>
+				<p>Calanao &amp;<br />Makasanay</p>
+				<p>Juanillo &amp;<br />Susana</p>
+			</div>
+			<svg
+				class="rivers mt-4 block h-56 w-full md:h-80"
+				viewBox="0 0 1000 320"
+				preserveAspectRatio="none"
+				fill="none"
+				aria-hidden="true"
+			>
+				<path
+					class="river"
+					pathLength="1"
+					stroke="#24697a"
+					d="M250 0C250 110 330 90 400 150S494 220 494 320"
+				/>
+				<path
+					class="river"
+					pathLength="1"
+					stroke="#f4b740"
+					d="M750 0C750 90 690 100 610 150S506 220 506 320"
+				/>
+			</svg>
+			<p class="union mt-4 text-center font-serif text-4xl font-bold md:text-6xl">
+				Josef &amp; Sangad
+			</p>
+
+			<div class="mx-auto mt-12 max-w-2xl space-y-6 text-lg leading-relaxed text-[#0b2a3c]/80">
+				<p>
+					The two groups forged a pact of friendship, living in harmony and sharing resources. In
+					time, Juanillo's son <strong>Josef</strong> married Calanao's daughter
+					<strong>Sangad</strong>, and their union bore five daughters and one son: Anurya,
+					Alimocon, Atalabong, Dolido, and Tombalasay.
+				</p>
+				<p>
+					From these founding families, a tribe was formed—laying the groundwork for Tanauan's first
+					town officials and the vibrant community that exists today.
+				</p>
+			</div>
+		</div>
+	</div>
+
+	<!-- Timeline: the year stays in view while its events pass -->
+	<div id="timeline" class=" bg-[#e6f0f1] py-24 md:py-36">
+		<div class="mx-auto max-w-6xl px-6">
+			<h2 class="font-serif text-4xl font-bold md:text-6xl">A journey through time</h2>
+
+			<div class="mt-16 md:grid md:grid-cols-2 md:gap-16">
+				<div class="hidden md:block" aria-hidden="true">
+					<div class="sticky top-[34vh] pb-[12vh]">
+						{#key activeEvent}
+							<p
+								class="year-swap font-serif text-[clamp(6rem,14vw,12rem)] leading-none font-bold text-[#0f4c5c]"
+							>
+								{timelineEvents[activeEvent].year}
+							</p>
+						{/key}
+					</div>
+				</div>
+
+				<div class="eras relative pl-8 md:pl-12">
+					<div class="absolute inset-y-0 left-0 w-0.5 bg-[#0b2a3c]/15"></div>
+					<div class="era-thread absolute inset-y-0 left-0 w-0.5 bg-[#0f4c5c]"></div>
+
+					{#each timelineEvents as event, i}
+						<article
+							class="era py-10 transition-opacity duration-500 md:flex md:min-h-[46vh] md:flex-col md:justify-center {activeEvent ===
+							i
+								? ''
+								: 'md:opacity-55'}"
 						>
-							<h3 class="mb-1 font-serif text-xl text-stone-800">{figure.name}</h3>
-							<p class="mb-3 text-sm font-medium text-amber-600">{figure.title}</p>
-							<p class="text-sm leading-relaxed text-stone-500">{figure.achievements}</p>
+							<p class="font-serif text-5xl font-bold text-[#0f4c5c] md:sr-only">{event.year}</p>
+							<h3 class="mt-2 font-serif text-2xl font-bold md:mt-0 md:text-4xl">{event.title}</h3>
+							<p class="mt-4 max-w-md text-lg leading-relaxed text-[#0b2a3c]/80">{event.content}</p>
+							{#if event.image}
+								<div class="relative mt-6 aspect-[3/2] max-w-md overflow-hidden rounded-lg">
+									<img src={event.image} alt={event.alt} loading="lazy" class="drift" />
+								</div>
+							{/if}
+						</article>
+					{/each}
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Figures over the town from the air -->
+	<div class="relative overflow-hidden bg-[#06202c] py-28 text-white md:py-44">
+		<img
+			src="/AERIAL DRONE SHOTS/Tanauan Arial View.webp"
+			alt=""
+			loading="lazy"
+			class="drift opacity-45"
+		/>
+		<dl class="relative mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-14 px-6 md:grid-cols-4">
+			{#each [[yearsOfHistory, 'Years of history'], [47, 'Colonial era leaders'], [54, 'Barangays'], [1704, 'Church founded']] as [value, label]}
+				<div class="flex flex-col-reverse justify-end">
+					<dt class="mt-2 text-lg">{label}</dt>
+					<dd
+						class="stat-number font-serif text-5xl font-bold tabular-nums md:text-7xl"
+						data-target={value}
+					>
+						{value}
+					</dd>
+				</div>
+			{/each}
+		</dl>
+	</div>
+
+	<!-- Notable people -->
+	<div id="notable-people" class=" bg-white py-24 md:py-36">
+		<div class="mx-auto max-w-6xl px-6">
+			<h2 class="font-serif text-4xl font-bold md:text-6xl">Cradle of intellectuals</h2>
+			<p class="mt-6 max-w-2xl text-lg leading-relaxed text-[#0b2a3c]/80">
+				Since the Spanish colonial period, Tanauan has been known as <em>Bungto Han Kamag-araman</em
+				>
+				for producing remarkable individuals who shaped Philippine history.
+			</p>
+
+			<ul class="people mt-16">
+				{#each notableFigures as figure}
+					<li class="relative grid gap-x-12 gap-y-2 py-8 md:grid-cols-2 md:py-10">
+						<span class="person-rule absolute inset-x-0 top-0 h-px bg-[#0b2a3c]/25"></span>
+						<h3 class="font-serif text-2xl font-bold md:text-4xl">{figure.name}</h3>
+						<div>
+							<p class="text-lg font-semibold text-[#0f4c5c]">{figure.title}</p>
+							<p class="mt-1 max-w-md leading-relaxed text-[#0b2a3c]/80">{figure.achievements}</p>
 						</div>
+					</li>
+				{/each}
+			</ul>
+		</div>
+	</div>
+
+	<!-- Culture -->
+	<div id="culture" class=" overflow-hidden bg-[#0f4c5c] py-24 text-white md:pt-36 md:pb-52">
+		<div class="mx-auto max-w-6xl px-6">
+			<h2 class="font-serif text-4xl font-bold md:text-6xl">Living traditions</h2>
+
+			<div class="culture-grid mt-16 grid gap-14 md:mt-24 md:grid-cols-2 md:gap-20">
+				{#each [0, 1] as column}
+					<div
+						class="space-y-14 md:space-y-28 {column ? 'md:pt-40' : ''}"
+						data-column={column ? 110 : -20}
+					>
+						{#each culturalHeritage.filter((_, i) => i % 2 === column) as item}
+							<figure>
+								<div class="relative aspect-[4/5] overflow-hidden rounded-lg">
+									<img src={item.image} alt={item.title} loading="lazy" class="drift" />
+								</div>
+								<figcaption>
+									<h3 class="mt-6 font-serif text-2xl font-bold md:text-3xl">{item.title}</h3>
+									<p class="mt-3 max-w-md text-lg leading-relaxed text-white/85">{item.content}</p>
+								</figcaption>
+							</figure>
+						{/each}
 					</div>
 				{/each}
 			</div>
 		</div>
 	</div>
 
-	<!-- Cultural Heritage Horizontal Scroll -->
-	<div class="cultural-scroll-container h-screen overflow-hidden bg-stone-900">
-		<div class="cultural-scroll-wrapper flex h-full">
-			<!-- Pottery & Crafts -->
-			<div
-				class="cultural-item relative flex h-full w-screen min-w-screen items-center justify-center p-8"
-			>
-				<img
-					src="/Tourism/history/pottery-1.jpg"
-					alt="Pottery"
-					class="absolute inset-0 z-0 h-full w-full object-cover opacity-20"
-				/>
-				<div class="relative z-10 max-w-4xl text-center text-white">
-					<h3 class="mb-4 font-serif text-3xl md:text-4xl">Pottery & Crafts</h3>
-					<p class="text-lg text-stone-400">
-						Barangay Canramos is renowned for its talented potters and as a source of quality clay,
-						keeping traditional craftsmanship alive.
-					</p>
-				</div>
-			</div>
-
-			<!-- Pasaka Festival -->
-			<div
-				class="cultural-item relative flex h-full w-screen min-w-screen items-center justify-center p-8"
-			>
-				<img
-					src="/Tourism/history/history_pasaka.jpg"
-					alt="Festival"
-					class="absolute inset-0 z-0 h-full w-full object-cover opacity-20"
-				/>
-				<div class="relative z-10 max-w-4xl text-center text-white">
-					<h3 class="mb-4 font-serif text-3xl md:text-4xl">Pasaka Festival</h3>
-					<p class="text-lg text-stone-400">
-						Derived from the Waray word for "assumption," this festival celebrates Nuestra Señora de
-						la Asuncion every August 15th.
-					</p>
-				</div>
-			</div>
-
-			<!-- Skimboarding Capital of Tanauan -->
-			<div
-				class="cultural-item relative flex h-full w-screen min-w-screen items-center justify-center p-8"
-			>
-				<img
-					src="/Tourism/history/history_skimboarding.jpg"
-					alt="Tanauan Skimboarding"
-					class="absolute inset-0 z-0 h-full w-full object-cover opacity-20"
-				/>
-
-				<div class="relative z-10 max-w-4xl text-center text-white">
-					<h3 class="mb-4 font-serif text-3xl md:text-4xl">Skimboarding</h3>
-
-					<p class="text-lg text-stone-400">
-						Skimboarding is a popular water sport in Tanauan, Leyte, especially during the summer
-						months when waves are ideal for this thrilling activity. Known for its energetic coastal
-						culture, the town has produced skilled skimboarders who compete in local and regional
-						events. The sport combines elements of surfing and skateboarding, requiring speed,
-						balance, and agility as riders glide across the water’s surface.
-					</p>
-				</div>
-			</div>
-
-			<!-- Balinsasayaw Singers -->
-			<div
-				class="cultural-item relative flex h-full w-screen min-w-screen items-center justify-center p-8"
-			>
-				<img
-					src="/images/singers.png"
-					alt="Balinsasayaw Singers"
-					class="absolute inset-0 z-0 h-full w-full object-cover opacity-20"
-				/>
-				<div class="relative z-10 max-w-4xl text-center text-white">
-					<h3 class="mb-4 font-serif text-3xl md:text-4xl">Balinsasayaw Singers</h3>
-					<p class="text-lg text-stone-400">
-						With Danny Basas as musical director and composer of the Tanauan Hymn, they continue to
-						entertain local and international visitors.
-					</p>
-				</div>
-			</div>
-		</div>
-
-		<!-- Scroll indicator -->
-		<div class="absolute bottom-8 left-1/2 -translate-x-1/2 transform text-sm text-stone-500">
-			<span class="flex items-center gap-2">
-				<svg class="h-5 w-5 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-					<path
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						stroke-width="2"
-						d="M14 5l7 7m0 0l-7 7m7-7H3"
-					/>
-				</svg>
-				Scroll to explore
-			</span>
-		</div>
-	</div>
-
-	<!-- WWII Section -->
-	<div class="relative bg-gradient-to-br from-stone-800 to-stone-900 py-24 text-white md:py-32">
-		<div class="mx-auto max-w-6xl px-4">
-			<div class="grid items-center gap-12 md:grid-cols-2">
-				<div>
-					<span class="text-sm font-medium tracking-widest text-amber-400 uppercase"
-						>World War II</span
-					>
-					<h2 class="mt-4 mb-6 font-serif text-3xl md:text-5xl">A Crucial Chapter in Liberation</h2>
-					<p class="mb-6 leading-relaxed text-stone-400">
+	<!-- World War II -->
+	<div id="world-war-ii" class=" bg-[#06202c] py-24 text-white md:py-36">
+		<div class="mx-auto max-w-6xl px-6">
+			<h2 class="max-w-3xl font-serif text-4xl font-bold md:text-6xl">
+				A crucial chapter in liberation
+			</h2>
+			<div class="mt-14 grid gap-12 md:grid-cols-[3fr_2fr] md:gap-20">
+				<div class="space-y-6 text-lg leading-relaxed text-white/85">
+					<p>
 						Following General Douglas MacArthur's iconic landing on Red Beach in Palo on October 20,
 						1944, Tanauan became a crucial strategic site. The US Sixth Army established its
-						headquarters here, and a vital airfield was constructed.
+						headquarters here, and a vital airfield was constructed. The 312th Bombardment Group
+						also operated in the area.
 					</p>
-					<p class="mb-6 leading-relaxed text-stone-400">
+					<p>
 						Mayor Pedro A. Villegas and his Secretary Janario Perez refused to serve Japanese
 						forces, joining the guerrilla resistance—a testament to the unwavering spirit of
 						Tanauananons.
 					</p>
-					<div class="flex gap-4">
-						<div class="rounded-xl bg-amber-500/20 p-4 text-center">
-							<span class="block text-2xl font-bold text-amber-400">1944</span>
-							<span class="text-sm text-stone-500">Liberation</span>
-						</div>
-						<div class="rounded-xl bg-amber-500/20 p-4 text-center">
-							<span class="block text-2xl font-bold text-amber-400">312th</span>
-							<span class="text-sm text-stone-500">Bombardment Group</span>
-						</div>
-					</div>
 				</div>
-
-				<div class="relative">
-					<div class="aspect-[4/3] overflow-hidden rounded-2xl bg-stone-700/50">
-						<!-- Placeholder for WWII historical image -->
-						<div class="absolute inset-0 flex items-center justify-center text-stone-500">
-							<img
-								src="/Tourism/Cultural Heritage/images-2.webp"
-								alt="WW2 Historical Image"
-								class="h-full w-full object-contain"
-							/>
-						</div>
+				<figure class="w-full max-w-sm">
+					<div class="relative aspect-[3/2] overflow-hidden rounded-sm bg-white">
+						<img
+							src="/Tourism/Cultural Heritage/images-2.webp"
+							alt="Aerial view of the Tanauan airstrip beside the coast"
+							loading="lazy"
+							class="absolute inset-0 h-full w-full object-contain"
+						/>
 					</div>
-					<div class="absolute -bottom-6 -left-6 rounded-xl bg-amber-600 p-4 shadow-xl">
-						<p class="font-serif text-white italic">"The Return"</p>
-						<p class="text-sm text-amber-100">October 20, 1944</p>
-					</div>
-				</div>
+					<figcaption class="mt-3 text-white/75">The wartime airstrip at Tanauan</figcaption>
+				</figure>
 			</div>
 		</div>
 	</div>
 
-	<!-- Resilience Section -->
-	<div class="bg-gradient-to-br from-amber-50 to-white py-24 md:py-32">
-		<div class="mx-auto max-w-6xl px-4 text-center">
-			<span class="text-sm font-medium tracking-widest text-amber-600 uppercase">Resilience</span>
-			<h2 class="mt-4 mb-6 font-serif text-3xl text-stone-800 md:text-5xl">
-				Rising After Every Storm
-			</h2>
-
-			<div class="mx-auto max-w-3xl">
-				<p class="mb-8 text-lg leading-relaxed text-stone-600">
-					From the tidal wave of 1897 that the historic church withstood, to the devastating Typhoon
-					Yolanda (Haiyan) in November 2013, Tanauan has repeatedly demonstrated its capacity for
-					recovery and rebuilding.
-				</p>
-
-				<div class="rounded-3xl border border-amber-100 bg-white p-8 shadow-xl md:p-12">
-					<blockquote class="mb-4 font-serif text-2xl text-stone-700 italic md:text-3xl">
-						"The spirit of the Tanauananon cannot be broken—only strengthened."
-					</blockquote>
-					<p class="text-stone-500">— A testament to resilience</p>
-				</div>
-			</div>
+	<!-- Resilience: open sea and sky -->
+	<div
+		id="resilience"
+		class="relative flex min-h-screen items-center overflow-hidden bg-[#0b2a3c] py-32 text-white"
+	>
+		<img src="/Tourism/beach/home_footer.jpg" alt="" loading="lazy" class="drift opacity-50" />
+		<div class="relative mx-auto w-full max-w-6xl px-6">
+			<h2 class="font-serif text-2xl font-bold md:text-3xl">Rising after every storm</h2>
+			<blockquote
+				class="read-along mt-8 max-w-5xl font-serif text-4xl leading-tight font-bold md:text-7xl"
+			>
+				{#each quote as word}<span class="word">{word}</span>{' '}{/each}
+			</blockquote>
+			<p class="mt-12 max-w-2xl text-lg leading-relaxed">
+				From the tidal wave of 1897 that the historic church withstood, to the devastating Typhoon
+				Yolanda (Haiyan) in November 2013, Tanauan has repeatedly demonstrated its capacity for
+				recovery and rebuilding.
+			</p>
 		</div>
 	</div>
 </section>
 
 <style>
-	.min-w-screen {
-		min-width: 100vw;
+	.hero {
+		background: linear-gradient(#0c3a52 0%, #2f7284 38%, #e9b765 66%, #f6d79a 74%);
 	}
-
-	/* Custom scrollbar for the section */
-	.history-container {
-		scroll-behavior: smooth;
+	/* Wider than the hero so pointer sway never shows an edge */
+	.scene {
+		position: absolute;
+		inset: 0 auto 0 -4%;
+		width: 108%;
+		height: 100%;
 	}
-
-	/* Responsive timeline adjustments */
-	@media (max-width: 768px) {
-		.timeline-event {
-			padding-left: 2rem;
+	.hero-tree {
+		right: -4rem;
+		bottom: -6%;
+		height: 60%;
+	}
+	@media (min-width: 768px) {
+		.hero-tree {
+			right: 1%;
+			bottom: -14%;
+			height: 116%;
 		}
+	}
+	.bayog {
+		transform-origin: 226px 404px;
+		animation: swing 5s ease-in-out infinite alternate;
+	}
+	@keyframes swing {
+		from {
+			transform: rotate(-3deg);
+		}
+		to {
+			transform: rotate(3deg);
+		}
+	}
 
-		.timeline-line {
-			left: 1rem;
+	/* Taller than its frame, leaving room to drift without exposing an edge */
+	.drift {
+		position: absolute;
+		top: -15%;
+		left: 0;
+		width: 100%;
+		max-width: none;
+		height: 130%;
+		object-fit: cover;
+	}
+
+	.river {
+		stroke-width: 6;
+		stroke-dasharray: 1;
+		vector-effect: none;
+	}
+
+	.year-swap {
+		animation: year-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	@keyframes year-in {
+		from {
+			opacity: 0;
+			transform: translateY(0.25em);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.bayog,
+		.year-swap {
+			animation: none;
 		}
 	}
 </style>
