@@ -1,144 +1,41 @@
 <script>
 	import { onMount } from 'svelte';
-	import { gsap } from 'gsap';
-	import { ScrollTrigger } from 'gsap/ScrollTrigger';
 	import Modal from '$lib/Modal.svelte';
-	import HeroRippleCanvas from '$lib/Components/HeroRippleCanvas.svelte';
+	import DayHero from '$lib/home/DayHero.svelte';
 	import LiveSky from '$lib/home/LiveSky.svelte';
-	import { drift, parallax } from '$lib/municipality/motion.js';
-
-	gsap.registerPlugin(ScrollTrigger);
+	import Places from '$lib/home/Places.svelte';
+	import { scenes, sceneAt, manilaMinutes } from '$lib/home/day.js';
+	import { holidayAt, themes } from '$lib/home/holidays.js';
+	import Trim from '$lib/home/holiday/Trim.svelte';
+	import Parol from '$lib/home/holiday/Parol.svelte';
+	import plazaNight from '$lib/home/photos/plaza-night.webp';
+	import flagPhoto from '$lib/home/photos/flag.webp';
+	import hopePhoto from '$lib/home/photos/hope.webp';
+	import { page } from '$app/stores';
+	import { dev } from '$app/environment';
+	import { drift } from '$lib/municipality/motion.js';
 
 	let { data } = $props();
 
 	/* ── Hero ── */
-	const heroContent = [
-		{
-			image: '/Tourism/church/chruch-1.jpg',
-			headline: 'Historic Our Lady Of Assumption Church',
-			subtext: 'A testament to our rich cultural heritage and faith'
-		},
-		{
-			image: '/Tourism/skimboarding/skimboarding archive/dagat-5.jpg',
-			headline: 'Pristine Coastal Waters',
-			subtext: "Experience the beauty of Tanauan's stunning coastline"
-		},
-		{
-			image: '/Tourism/municipyo/municipyo-1.jpg',
-			headline: 'Serving Our Community',
-			subtext: 'Committed to transparent and efficient governance'
-		},
-		{
-			image: '/Tourism/plaza/plaza-1.jpg',
-			headline: 'Heart of Tanauan',
-			subtext: 'Where history meets modern community life'
-		}
-	];
 	const heroShortcuts = [
 		{ label: 'Business permits', href: '/citizens-charter/business-permit' },
 		{ label: 'Birth and marriage records', href: '/citizens-charter/civil-registrar' },
 		{ label: 'All services', href: '/citizens-charter' },
 		{ label: 'News', href: '/News/Local and Abroad' }
 	];
-	const SLIDE_TIME = 6000;
-
-	let currentSlide = $state(0);
-	let previousSlide = $state(-1);
-	let isAutoPlaying = $state(true);
-	let isTransitioning = false;
-	let heroTimer;
-
-	function startHeroTimer() {
-		clearInterval(heroTimer);
-		heroTimer = setInterval(() => {
-			if (isAutoPlaying && document.visibilityState === 'visible') {
-				goToSlide((currentSlide + 1) % heroContent.length);
-			}
-		}, SLIDE_TIME);
-	}
-
-	function goToSlide(index) {
-		if (index === currentSlide || isTransitioning) return;
-		isTransitioning = true;
-		previousSlide = currentSlide;
-		currentSlide = index;
-		startHeroTimer(); // a full interval for every photo
-		setTimeout(() => (isTransitioning = false), 1300);
-	}
-
-	function toggleAutoPlay() {
-		isAutoPlaying = !isAutoPlaying;
-		startHeroTimer(); // in step with the progress bar
-	}
-
-	/* ── One scroll moves between the hero and the page below it ── */
-	let heroSection;
-	let nextSection;
-	let isJumping = false;
-
-	function jumpTo(top) {
-		isJumping = true;
-		window.scrollTo({ top, behavior: 'smooth' });
-		setTimeout(() => (isJumping = false), 850);
-	}
-
-	function handleWheel(e) {
-		if (isJumping || document.body.style.overflow === 'hidden') return;
-		const heroHeight = heroSection.offsetHeight;
-		const y = window.scrollY;
-		if (y < heroHeight * 0.35 && e.deltaY > 12) {
-			e.preventDefault();
-			jumpTo(nextSection.offsetTop);
-		} else if (y >= heroHeight * 0.7 && y <= heroHeight + 50 && e.deltaY < -12) {
-			e.preventDefault();
-			jumpTo(0);
-		}
-	}
-
-	let touchX = 0;
-	let touchY = 0;
-	function handleTouchStart(e) {
-		touchX = e.touches[0].clientX;
-		touchY = e.touches[0].clientY;
-	}
-	function handleTouchMove(e) {
-		if (isJumping || document.body.style.overflow === 'hidden') return;
-		const deltaX = e.touches[0].clientX - touchX;
-		const deltaY = e.touches[0].clientY - touchY;
-		if (Math.abs(deltaY) < Math.abs(deltaX) * 1.2) return;
-		const heroHeight = heroSection.offsetHeight;
-		const y = window.scrollY;
-		if (y < 40 && deltaY < -28) {
-			if (e.cancelable) e.preventDefault();
-			jumpTo(nextSection.offsetTop);
-		} else if (y <= heroHeight + 60 && y >= heroHeight * 0.6 && deltaY > 28) {
-			if (e.cancelable) e.preventDefault();
-			jumpTo(0);
-		}
-	}
+	// The page takes a light tint from the time of day in Tanauan
+	const holiday = holidayAt($page.url);
+	const theme = themes[holiday];
+	const canPreview = dev || $page.url.searchParams.has('theme');
+	const timeOfDay = scenes[sceneAt(manilaMinutes())].id;
 
 	onMount(() => {
-		const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		if (calm) {
-			isAutoPlaying = false;
-			isAnnouncementPaused = true;
-		} else {
-			window.addEventListener('wheel', handleWheel, { passive: false });
-			window.addEventListener('touchstart', handleTouchStart, { passive: true });
-			window.addEventListener('touchmove', handleTouchMove, { passive: false });
-		}
-		startHeroTimer();
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) isAnnouncementPaused = true;
 		const announcementTimer = setInterval(() => {
 			if (!isAnnouncementPaused) stepAnnouncement(1);
 		}, 5500);
-
-		return () => {
-			clearInterval(heroTimer);
-			clearInterval(announcementTimer);
-			window.removeEventListener('wheel', handleWheel);
-			window.removeEventListener('touchstart', handleTouchStart);
-			window.removeEventListener('touchmove', handleTouchMove);
-		};
+		return () => clearInterval(announcementTimer);
 	});
 
 	/* ── Announcements ── */
@@ -254,6 +151,15 @@
 	}
 
 	/* ── Places ── */
+	const christmasPlace = {
+		name: 'Christmas at the plaza',
+		text: 'The giant tree, the tunnel of lights and the church shine together in the town center.',
+		image: plazaNight,
+		alt: 'The lit Christmas tree, church and tunnel of lights in the Tanauan plaza at night',
+		href: '/Tourism/Tourist-Spots',
+		link: 'See the tourist spots',
+		focus: 72
+	};
 	const places = [
 		{
 			name: 'Skimboarding',
@@ -283,42 +189,48 @@
 			name: 'The old church',
 			text: 'Our Lady of the Assumption Church has stood at the center of town life for generations.',
 			image: '/Tourism/church/church-2.jpg',
+			focus: 30, // where the bell tower stands, in percent from the left
 			alt: 'The bell tower and front of Our Lady of the Assumption Church',
 			href: '/Tourism/Cultural Heritage',
 			link: 'See the heritage sites'
 		}
 	];
+	const flagPlace = {
+		name: 'The town plaza',
+		text: 'The flag flies over the wide open plaza, in front of the monument at the center of town.',
+		image: flagPhoto,
+		alt: 'The Philippine flag above the monument in the Tanauan plaza',
+		href: '/Tourism/Tourist-Spots',
+		link: 'See the tourist spots',
+		focus: 65
+	};
+	const hopePlace = {
+		name: 'Surge of Hope',
+		text: 'The memorial to the lives lost in Super Typhoon Yolanda.',
+		image: hopePhoto,
+		alt: 'The Surge of Hope memorial, figures reaching upward between blue waves',
+		href: '/Tourism/Tourist-Spots',
+		link: 'See the tourist spots',
+		focus: 67
+	};
+	// On a holiday, the place that belongs to it opens first
+	const first = (name) => [...places].sort((a, b) => (b.name === name) - (a.name === name));
+	const shownPlaces =
+		{
+			christmas: [christmasPlace, ...places],
+			newyear: [christmasPlace, ...places],
+			holyweek: first('The old church'),
+			independence: [flagPlace, ...places],
+			pasaka: first('Pasaka Festival'),
+			undas: first('The old church'),
+			yolanda: [hopePlace, ...places]
+		}[holiday] ?? places;
 
-	/** Each photo slides over the one before it, which sinks back and darkens. */
-	function stack(node) {
-		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return {};
-		const context = gsap.context(() => {
-			const panels = gsap.utils.toArray('.place');
-			panels.forEach((panel, i) => {
-				const arriving = { trigger: panel, start: 'top bottom', end: 'top top', scrub: true };
-				gsap.fromTo(
-					panel.querySelector('img'),
-					{ yPercent: -14, scale: 1.18 },
-					{ yPercent: 0, scale: 1, ease: 'none', scrollTrigger: arriving }
-				);
-				gsap.from(panel.querySelectorAll('.rise'), {
-					yPercent: 110,
-					duration: 1,
-					stagger: 0.08,
-					ease: 'power3.out',
-					scrollTrigger: { trigger: panel, start: 'top 45%' }
-				});
-				if (i) {
-					gsap.to(panels[i - 1].querySelector('.place-inner'), {
-						scale: 0.93,
-						opacity: 0.35,
-						ease: 'none',
-						scrollTrigger: { ...arriving }
-					});
-				}
-			});
-		}, node);
-		return { destroy: () => context.revert() };
+	/** A soft light follows the mouse across the services. */
+	function followLight(e) {
+		const box = e.currentTarget.getBoundingClientRect();
+		e.currentTarget.style.setProperty('--x', `${e.clientX - box.left}px`);
+		e.currentTarget.style.setProperty('--y', `${e.clientY - box.top}px`);
 	}
 
 	/* ── News ── */
@@ -353,132 +265,30 @@
 	<title>Municipality of Tanauan, Leyte | Official Website</title>
 </svelte:head>
 
-<div class="font-inter relative bg-white text-ink">
-	<!-- Hero -->
-	<section
-		bind:this={heroSection}
-		class="relative h-screen min-h-[640px] overflow-hidden bg-deep text-white"
-	>
-		<div class="absolute inset-0" use:parallax={0.25}>
-			{#each heroContent as content, index (content.image)}
-				<div
-					class="slide absolute inset-0 overflow-hidden"
-					class:current={currentSlide === index}
-					class:previous={previousSlide === index}
-					class:first={previousSlide === -1}
-					aria-hidden={currentSlide !== index}
-				>
-					<img
-						src={content.image}
-						alt={content.headline}
-						loading={index === 0 ? 'eager' : 'lazy'}
-						decoding={index === 0 ? 'sync' : 'async'}
-						class="h-full w-full object-cover"
-					/>
-				</div>
-			{/each}
-		</div>
-		<div class="hero-shade pointer-events-none absolute inset-0 z-[3]"></div>
-		<div class="absolute inset-0 z-[4]"><HeroRippleCanvas /></div>
+<div class="font-inter relative bg-white text-ink" data-holiday={holiday}>
+	<DayHero shortcuts={heroShortcuts} {holiday} />
 
-		<div
-			class="pointer-events-none absolute inset-0 z-20 mx-auto flex max-w-[92rem] flex-col justify-end px-6 pb-8 md:px-12 md:pb-10"
-		>
-			<h1 class="font-serif font-bold">
-				<span class="line text-[clamp(1.5rem,3.2vw,3rem)]"><span>Welcome to</span></span>
-				<span class="line hero-name leading-[0.95]"
-					><span style="animation-delay:0.12s">Tanauan, <br class="sm:hidden" />Leyte</span></span
-				>
-			</h1>
-
-			<div
-				class="hero-foot mt-7 flex flex-col gap-6 md:mt-9 lg:flex-row lg:items-end lg:justify-between lg:gap-16"
-			>
-				<div class="pointer-events-auto w-full max-w-2xl">
-					<button
-						type="button"
-						onclick={() => window.dispatchEvent(new CustomEvent('open-site-search'))}
-						class="search flex w-full cursor-pointer items-center gap-3 rounded-full bg-white py-2 pr-2 pl-6 text-left text-base text-slate-600 md:text-lg"
+	{#if canPreview}
+		<details class="preview">
+			<summary>Theme</summary>
+			<nav aria-label="Preview a theme">
+				{#each [['everyday', 'Everyday'], ...Object.entries(themes).map( ([id, { label }]) => [id, label] )] as [id, label] (id)}
+					<a
+						href="/?theme={id}"
+						data-sveltekit-reload
+						aria-current={(holiday ?? 'everyday') === id ? 'true' : undefined}>{label}</a
 					>
-						<span class="flex-1">What do you need help with?</span>
-						<span
-							class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold text-deep"
-						>
-							<svg
-								class="h-5 w-5"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="2.4"
-								viewBox="0 0 24 24"
-								aria-hidden="true"
-							>
-								<path stroke-linecap="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-							</svg>
-						</span>
-					</button>
-					<ul class="mt-3 flex flex-wrap gap-x-6 text-sm font-medium md:text-base">
-						{#each heroShortcuts as { label, href } (href)}
-							<li><a {href} class="plain-link inline-block py-2">{label}</a></li>
-						{/each}
-					</ul>
-				</div>
-
-				<div class="pointer-events-auto max-w-[17rem] lg:mr-20 lg:w-80 lg:max-w-none">
-					{#key currentSlide}
-						<div class="caption">
-							<p class="leading-snug font-semibold">{heroContent[currentSlide].headline}</p>
-							<p class="mt-1 hidden text-sm text-white/90 md:block">
-								{heroContent[currentSlide].subtext}
-							</p>
-						</div>
-					{/key}
-					<div class="mt-1 flex items-center">
-						<div class="flex flex-1 gap-2">
-							{#each heroContent as content, index (content.image)}
-								<button
-									type="button"
-									onclick={() => goToSlide(index)}
-									class="group flex h-11 flex-1 cursor-pointer items-center"
-									aria-label="Show photo {index + 1}: {content.headline}"
-									aria-current={currentSlide === index}
-								>
-									<span
-										class="relative block h-1 w-full overflow-hidden rounded-full bg-white/45 transition-colors group-hover:bg-white/75"
-									>
-										{#if currentSlide === index}
-											{#key isAutoPlaying}
-												<span
-													class="absolute inset-0 rounded-full bg-gold"
-													class:slide-progress={isAutoPlaying}
-												></span>
-											{/key}
-										{/if}
-									</span>
-								</button>
-							{/each}
-						</div>
-						<button
-							type="button"
-							onclick={toggleAutoPlay}
-							class="ml-3 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-white/20"
-							aria-label={isAutoPlaying ? 'Pause slideshow' : 'Play slideshow'}
-						>
-							<svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-								{#if isAutoPlaying}
-									<path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z" />
-								{:else}
-									<path d="M8 5l11 7-11 7z" />
-								{/if}
-							</svg>
-						</button>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
+				{/each}
+			</nav>
+		</details>
+	{/if}
 
 	<!-- Main column and sidebar -->
-	<section bind:this={nextSection} class="bg-slate-50 pt-28 pb-20 md:pt-32 md:pb-28">
+	<section
+		class="paper relative z-10 rounded-t-[1.75rem] pt-24 pb-20 md:rounded-t-[2.5rem] md:pt-28 md:pb-28"
+		data-time={timeOfDay}
+	>
+		{#if theme}<Trim kind={theme.trim} colors={theme.colors} />{/if}
 		<div
 			class="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-16 px-6 lg:grid-cols-[minmax(0,1fr)_23rem] xl:gap-x-16"
 		>
@@ -535,7 +345,7 @@
 
 				<section class="mt-14 md:mt-16" aria-labelledby="services-title">
 					<div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
-						<h2 id="services-title" class="font-serif text-3xl font-bold md:text-[2.6rem]">
+						<h2 id="services-title" class="font-serif text-3xl font-bold md:text-5xl">
 							Municipal services
 						</h2>
 						<p class="flex gap-6 font-semibold text-lagoon">
@@ -546,25 +356,33 @@
 					<p class="mt-3 max-w-xl text-lg leading-relaxed text-slate-700">
 						See the requirements, fees and steps before you go to the municipal hall.
 					</p>
-					<div class="mt-4">
-						<ul class="services grid sm:grid-cols-2 sm:gap-x-10">
-							{#each services as { name, detail, href } (href)}
-								<li>
-									<a {href} class="service block py-6">
-										<span class="font-serif text-2xl font-bold md:text-[1.7rem]">{name}</span>
-										<span class="mt-1.5 block text-slate-700">{detail}</span>
-									</a>
-								</li>
-							{/each}
-						</ul>
-					</div>
+					<ul
+						class="services relative mt-8 grid overflow-hidden rounded-2xl bg-white sm:grid-cols-2"
+						onpointermove={followLight}
+					>
+						{#each services as { name, detail, href } (href)}
+							<li class="relative">
+								<a
+									{href}
+									class="cell flex h-full flex-col justify-end px-6 py-6 sm:min-h-44 md:px-8 md:py-7"
+								>
+									<span
+										class="cell-name font-serif text-2xl leading-tight font-bold md:text-[1.7rem]"
+										>{name}</span
+									>
+									<span class="mt-2 block text-slate-700">{detail}</span>
+									{#if theme?.trim === 'lights'}
+										<span class="ornament"><Parol tails={false} /></span>
+									{/if}
+								</a>
+							</li>
+						{/each}
+					</ul>
 				</section>
 
 				<section id="news" class="mt-16 scroll-mt-28 md:mt-20" aria-labelledby="news-title">
 					<div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
-						<h2 id="news-title" class="font-serif text-3xl font-bold md:text-[2.6rem]">
-							Latest news
-						</h2>
+						<h2 id="news-title" class="font-serif text-3xl font-bold md:text-5xl">Latest news</h2>
 						<a href="/News/Local and Abroad" class="plain-link py-2 font-semibold text-lagoon"
 							>All local and abroad news</a
 						>
@@ -758,13 +576,14 @@
 	</section>
 
 	<!-- Places -->
-	<section class="bg-deep text-white" aria-labelledby="places-title" use:stack>
+	<section class="relative z-10 bg-deep text-white" aria-labelledby="places-title">
+		{#if theme}<Trim kind={theme.trim} colors={theme.colors} sides={false} dark />{/if}
 		<div
-			class="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-x-12 gap-y-6 px-6 py-20 md:py-28"
+			class="mx-auto flex max-w-[110rem] flex-wrap items-end justify-between gap-x-12 gap-y-6 px-6 pt-20 pb-10 md:px-12 md:pt-28 md:pb-14"
 		>
 			<h2
 				id="places-title"
-				class="max-w-3xl font-serif text-4xl leading-[1.08] font-bold text-balance md:text-6xl"
+				class="font-serif text-[clamp(2.6rem,7.4vw,8rem)] leading-[0.98] font-bold text-balance"
 			>
 				Come and see Tanauan
 			</h2>
@@ -774,34 +593,7 @@
 				>All tourist spots</a
 			>
 		</div>
-		{#each places as { name, text, image, alt, href, link } (name)}
-			<div class="place sticky top-0 h-svh min-h-[34rem] overflow-hidden bg-deep">
-				<div class="place-inner absolute inset-0 overflow-hidden">
-					<img
-						src={image}
-						{alt}
-						loading="lazy"
-						class="absolute inset-0 h-full w-full object-cover"
-					/>
-					<div class="place-shade absolute inset-0"></div>
-					<div
-						class="absolute inset-x-0 bottom-0 mx-auto max-w-[92rem] px-6 pb-14 md:px-12 md:pb-20"
-					>
-						<h3
-							class="overflow-hidden pb-[0.08em] font-serif text-[clamp(2.4rem,8.5vw,8.5rem)] leading-none font-bold"
-						>
-							<span class="rise block">{name}</span>
-						</h3>
-						<div class="mt-4 overflow-hidden md:mt-6">
-							<div class="rise max-w-xl pr-16 md:pr-0">
-								<p class="text-lg leading-relaxed md:text-xl">{text}</p>
-								<a {href} class="plain-link mt-3 inline-block py-2 font-semibold">{link}</a>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		{/each}
+		<Places places={shownPlaces} />
 	</section>
 </div>
 
@@ -838,77 +630,133 @@
 </Modal>
 
 <style>
-	/* Hero photos: the new one wipes in over the one before it */
-	.slide {
-		visibility: hidden;
+	/* Paper and light of the time of day */
+	.paper {
+		--paper: #f6f9fa;
+		--light: 255 214 120;
+		background: var(--paper);
 	}
-	.slide.previous {
-		visibility: visible;
-		z-index: 1;
+	.paper[data-time='dawn'] {
+		--paper: #fbf6f0;
+		--light: 255 190 105;
 	}
-	.slide.current {
-		visibility: visible;
-		z-index: 2;
-		animation: wipe 1.25s cubic-bezier(0.76, 0, 0.24, 1);
+	.paper[data-time='dusk'] {
+		--paper: #f7f4f8;
+		--light: 255 176 140;
 	}
-	.slide.first {
-		animation: none;
+	.paper[data-time='night'] {
+		--paper: #eff4f7;
+		--light: 255 204 96;
 	}
-	.slide.current img {
-		animation: settle 7s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+	/* Christmas and New Year: pine green, lantern red and gold through the whole page */
+	:is([data-holiday='christmas'], [data-holiday='newyear']) {
+		--color-deep: #08261d;
+		--color-ink: #12291f;
+		--color-lagoon: #17573d;
+		--color-mist: #e7f0e8;
 	}
-	@keyframes wipe {
-		from {
-			clip-path: inset(0 0 0 100%);
-		}
-		to {
-			clip-path: inset(0);
-		}
+	:is([data-holiday='christmas'], [data-holiday='newyear']) .paper {
+		--paper: #f7faf5;
+		--light: 255 206 110;
 	}
-	@keyframes settle {
-		from {
-			transform: scale(1.12);
-		}
+	/* Holy Week: the violet of the season */
+	[data-holiday='holyweek'] {
+		--color-deep: #26183a;
+		--color-ink: #2a1f3a;
+		--color-lagoon: #5a3d85;
+		--color-mist: #ede8f4;
 	}
-	.hero-shade {
-		background:
-			linear-gradient(to bottom, rgb(6 32 44 / 0.65), transparent 24%),
-			linear-gradient(to top, rgb(6 32 44 / 0.92), rgb(6 32 44 / 0.55) 42%, transparent 80%);
+	[data-holiday='holyweek'] .paper {
+		--paper: #f8f6fb;
+		--light: 226 205 255;
 	}
-	@media (max-width: 639px) {
-		.hero-shade {
-			background:
-				linear-gradient(to bottom, rgb(6 32 44 / 0.65), transparent 20%),
-				linear-gradient(to top, rgb(6 32 44 / 0.94), rgb(6 32 44 / 0.62) 72%, transparent);
-		}
+	/* Independence Day: the blue and yellow of the flag */
+	[data-holiday='independence'] {
+		--color-deep: #0b1f56;
+		--color-ink: #111d42;
+		--color-lagoon: #1b45a8;
+		--color-mist: #e6ecfa;
 	}
-	.hero-name {
-		font-size: clamp(3.4rem, 17vw, 7rem);
+	[data-holiday='independence'] .paper {
+		--paper: #f6f8fd;
+		--light: 255 218 92;
+	}
+	/* Pasaka: the magenta and gold of the festival */
+	[data-holiday='pasaka'] {
+		--color-deep: #3d0832;
+		--color-ink: #331029;
+		--color-lagoon: #a80f5b;
+		--color-mist: #fce8f1;
+	}
+	[data-holiday='pasaka'] .paper {
+		--paper: #fef8fb;
+		--light: 255 208 74;
+	}
+	/* Undas and the Yolanda remembrance: quiet night blue and candlelight */
+	:is([data-holiday='undas'], [data-holiday='yolanda']) {
+		--color-deep: #0c1a2c;
+		--color-ink: #17253a;
+		--color-lagoon: #2c4f74;
+		--color-mist: #e8eef4;
+	}
+	:is([data-holiday='undas'], [data-holiday='yolanda']) .paper {
+		--paper: #f5f7f9;
+		--light: 255 214 140;
+	}
+	.ornament {
+		display: none;
+		position: absolute;
+		top: 1.25rem;
+		right: 1.25rem;
+		width: 2.25rem;
+		filter: saturate(0.55) opacity(0.55);
+		transition:
+			filter 0.35s,
+			transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+	}
+	.cell:hover .ornament,
+	.cell:focus-visible .ornament {
+		filter: drop-shadow(0 0 10px rgb(244 183 64 / 0.9));
+		transform: rotate(72deg) scale(1.15);
 	}
 	@media (min-width: 640px) {
-		.hero-name {
-			font-size: min(9.6vw, 9.5rem);
-			white-space: nowrap;
+		.ornament {
+			display: block;
 		}
 	}
-	.line {
-		display: block;
+	@media (hover: none) {
+		.ornament {
+			filter: none;
+		}
+	}
+
+	/* Only while building, or when the address asks for a theme */
+	.preview {
+		position: fixed;
+		top: 58%;
+		right: 0;
+		z-index: 40;
 		overflow: hidden;
-		padding-block: 0.06em;
+		border-radius: 0.75rem 0 0 0.75rem;
+		background: #fff;
+		font-size: 0.875rem;
+		font-weight: 600;
+		box-shadow: 0 6px 24px rgb(0 0 0 / 0.3);
 	}
-	.line > span {
+	.preview summary {
+		cursor: pointer;
+		list-style: none;
+		padding: 0.6rem 0.75rem;
+	}
+	.preview a {
 		display: block;
-		animation: rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+		padding: 0.6rem 1.25rem 0.6rem 0.75rem;
 	}
-	@keyframes rise {
-		from {
-			transform: translateY(110%);
-		}
+	.preview a[aria-current] {
+		background: var(--color-lagoon);
+		color: #fff;
 	}
-	.hero-foot {
-		animation: appear 0.9s 0.5s both;
-	}
-	.caption,
+
 	.notice {
 		animation: appear 0.6s both;
 	}
@@ -917,20 +765,43 @@
 			opacity: 0;
 		}
 	}
-	.search {
-		transition: box-shadow 0.25s;
+
+	/* One sheet of services, lit by the mouse */
+	.services::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: radial-gradient(
+			20rem circle at var(--x, 50%) var(--y, 50%),
+			rgb(var(--light) / 0.75),
+			transparent
+		);
+		opacity: 0;
+		transition: opacity 0.4s;
 	}
-	.search:hover {
-		box-shadow: 0 0 0 5px rgb(244 183 64 / 0.45);
-	}
-	.slide-progress {
-		transform-origin: left;
-		animation: fill 6s linear both;
-	}
-	@keyframes fill {
-		from {
-			transform: scaleX(0);
+	@media (hover: hover) {
+		.services:hover::before {
+			opacity: 1;
 		}
+	}
+	.services li {
+		box-shadow:
+			1px 0 0 #dbe5e8,
+			0 1px 0 #dbe5e8;
+	}
+	.cell-name {
+		align-self: flex-start;
+		background: linear-gradient(var(--color-gold), var(--color-gold)) 0 100% / 0 3px no-repeat;
+		padding-bottom: 0.12em;
+		transition: background-size 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+	.cell:hover .cell-name,
+	.cell:focus-visible .cell-name {
+		background-size: 100% 3px;
+	}
+	.cell:focus-visible {
+		outline: 3px solid var(--color-lagoon);
+		outline-offset: -3px;
 	}
 
 	.plain-link {
@@ -979,26 +850,8 @@
 			align-self: start;
 		}
 	}
-	.place-shade {
-		background: linear-gradient(
-			to top,
-			rgb(6 32 44 / 0.92),
-			rgb(6 32 44 / 0.5) 38%,
-			transparent 72%
-		);
-	}
-	.place-inner {
-		transform-origin: center bottom;
-	}
-
 	@media (prefers-reduced-motion: reduce) {
-		.slide.current,
-		.slide.current img,
-		.line > span,
-		.hero-foot,
-		.caption,
-		.notice,
-		.slide-progress {
+		.notice {
 			animation: none;
 		}
 	}

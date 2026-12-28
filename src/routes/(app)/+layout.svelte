@@ -8,6 +8,9 @@
 	// The chat assistant is hidden while it cannot answer. Set to true to bring it back.
 	const showChat = false;
 	import { defaultNavDepartments } from '$lib/config';
+	import { holidayAt, themes } from '$lib/home/holidays.js';
+	import Trim from '$lib/home/holiday/Trim.svelte';
+	import { backdropFor } from '$lib/home/day.js';
 	import { currentLang, languages, translations } from '$lib/i18n';
 	import '../../app.css';
 
@@ -106,6 +109,10 @@
 	let _ticking = false;
 
 	const isHome = derived(page, ($page) => $page.url.pathname === '/');
+	// The homepage dresses up on holidays, from its loading screen to the footer
+	$: holiday = $isHome ? holidayAt($page.url) : null;
+	$: theme = themes[holiday];
+	$: backdrop = backdropFor(holiday);
 	// Pages that open with a full-width photo header the menu bar sits on top of
 	const photoHeaderPages = [
 		'/Mission and Vision',
@@ -412,17 +419,30 @@
 <svelte:head>
 	<title>Tanauan, Leyte Bungto han Kamag-araman</title>
 	{#if $isHome}
-		<link rel="preload" as="image" href="/AERIAL DRONE SHOTS/Tanauan Arial View.webp" />
+		<link
+			rel="preload"
+			as="image"
+			href={backdrop ?? '/AERIAL DRONE SHOTS/Tanauan Arial View.webp'}
+		/>
 	{/if}
 </svelte:head>
 
 {#if showLoader && $isHome}
-	<div class="loader fixed inset-0 z-50 overflow-hidden text-white" role="status">
+	<div
+		class="loader fixed inset-0 z-50 overflow-hidden text-white"
+		class:festive={theme?.trim === 'lights'}
+		data-holiday={holiday}
+		role="status"
+	>
 		<span class="sr-only">Loading the Municipality of Tanauan website</span>
 
 		<!-- Upper half: seal and name stand on the horizon -->
 		<div class="loader-half loader-top" aria-hidden="true">
-			<img src="/AERIAL DRONE SHOTS/Tanauan Arial View.webp" alt="" class="loader-photo" />
+			<img
+				src={backdrop ?? '/AERIAL DRONE SHOTS/Tanauan Arial View.webp'}
+				alt=""
+				class="loader-photo"
+			/>
 			<div class="absolute inset-x-0 bottom-0 flex flex-col items-center pb-5 md:pb-7">
 				<img
 					src="/images/tanauan-logo.jpg"
@@ -433,7 +453,7 @@
 					class="flex overflow-hidden font-heading text-[clamp(2.75rem,12vw,8rem)] leading-none font-bold tracking-[0.06em]"
 				>
 					{#each 'TANAUAN' as letter, i}
-						<span class="loader-letter" style="animation-delay: {i * 45}ms">{letter}</span>
+						<span class="loader-letter" style="--i: {i}; animation-delay: {i * 45}ms">{letter}</span>
 					{/each}
 				</p>
 			</div>
@@ -441,7 +461,11 @@
 
 		<!-- Lower half -->
 		<div class="loader-half loader-bottom" aria-hidden="true">
-			<img src="/AERIAL DRONE SHOTS/Tanauan Arial View.webp" alt="" class="loader-photo" />
+			<img
+				src={backdrop ?? '/AERIAL DRONE SHOTS/Tanauan Arial View.webp'}
+				alt=""
+				class="loader-photo"
+			/>
 			<p class="loader-tagline font-fancy absolute inset-x-0 top-5 text-center text-xl md:top-7 md:text-2xl">
 				Bungto han Kamag-araman
 			</p>
@@ -1967,18 +1991,24 @@
 		{/if}
 	</div>
 
-	<footer class="animate-footer relative py-8 text-white">
+	<footer
+		class="animate-footer relative py-8 text-white"
+		class:pt-24={theme?.trim === 'pennants' || theme?.trim === 'palm'}
+	>
 		<!-- Background image with darker overlay for high contrast -->
 		<div class="absolute inset-0">
 			<img
-				src="/Tourism/beach/home_footer.jpg"
+				src={backdrop ?? '/Tourism/beach/home_footer.jpg'}
 				alt="Footer Background"
-				class="h-full w-full object-cover"
+				class="h-full w-full object-cover {holiday ? 'object-top' : ''}"
 			/>
 			<div
-				class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/85 to-black/70"
+				class="absolute inset-0 bg-gradient-to-t {holiday
+					? 'from-slate-950/85 via-slate-950/65 to-slate-950/25'
+					: 'from-slate-950/95 via-slate-950/85 to-black/70'}"
 			></div>
 		</div>
+		{#if theme && theme.trim !== 'candles'}<Trim kind={theme.trim} colors={theme.colors} sides={false} dark />{/if}
 
 		<div class="relative container mx-auto max-w-7xl px-4 text-center">
 			<!-- Official Seals Row with enhanced Tanauan Seal -->
@@ -2093,6 +2123,40 @@
 	}
 	.loader-letter {
 		animation: loaderRise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+	}
+
+	/* On holidays the letters switch on one after another, like a string of lights */
+	.festive .loader-letter {
+		animation: loaderLight 0.5s calc(var(--i) * 0.11s) both;
+		text-shadow: 0 0 0.35em rgb(255 196 92 / 0.75);
+	}
+	.festive .loader-half {
+		background: #08261d;
+	}
+	.loader[data-holiday='pasaka'] .loader-half {
+		background: #3d0832;
+	}
+	.loader[data-holiday='independence'] .loader-half {
+		background: #0b1f56;
+	}
+	.loader[data-holiday='holyweek'] .loader-half {
+		background: #26183a;
+	}
+	.loader:is([data-holiday='undas'], [data-holiday='yolanda']) .loader-half {
+		background: #0c1a2c;
+	}
+	@keyframes loaderLight {
+		0%,
+		35% {
+			color: rgb(255 255 255 / 0.18);
+			text-shadow: none;
+		}
+		45% {
+			color: #ffe9b8;
+		}
+		60% {
+			color: rgb(255 255 255 / 0.35);
+		}
 	}
 
 	/* Creeps towards 90% while loading, then .done completes it */
