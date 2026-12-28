@@ -9,11 +9,13 @@
 	let { scenes = [] } = $props();
 
 	let canvas;
-	let state = { from: 0, to: 0, t: 0 };
+	let view = { from: 0, to: 0, t: 0 };
 	let dirty = true;
+	// Until the first frame the canvas would be black, so the color behind it shows instead
+	let drawn = $state(false);
 
 	export function set(from, to, t) {
-		state = { from, to, t };
+		view = { from, to, t };
 		dirty = true;
 	}
 	$effect(() => {
@@ -166,7 +168,7 @@
 		return {
 			/** False while a photo it needs is still loading, so it is drawn again. */
 			draw(w, h, ratio) {
-				let { from, to, t } = state;
+				let { from, to, t } = view;
 				if (t >= 1) [from, t] = [to, 0];
 				const area = photoArea(w, h);
 				gl.viewport(0, 0, canvas.width, canvas.height);
@@ -189,7 +191,7 @@
 		const ctx = canvas.getContext('2d');
 		return {
 			draw(w, h, ratio) {
-				const s = scenes[state.t < 0.5 ? state.from : state.to];
+				const s = scenes[view.t < 0.5 ? view.from : view.to];
 				const [x, y, aw, ah] = photoArea(w, h);
 				ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 				ctx.fillStyle = s.panel;
@@ -233,7 +235,10 @@
 		sizeWatch.observe(canvas);
 		function loop() {
 			frame = visible ? requestAnimationFrame(loop) : 0;
-			if (dirty && w && h && scenes.length && painter.draw(w, h, ratio)) dirty = false;
+			if (dirty && w && h && scenes.length) {
+				if (painter.draw(w, h, ratio)) dirty = false;
+				drawn = true;
+			}
 		}
 		const seen = new IntersectionObserver(([entry]) => {
 			visible = entry.isIntersecting;
@@ -250,7 +255,7 @@
 	});
 </script>
 
-<canvas bind:this={canvas} aria-hidden="true"></canvas>
+<canvas bind:this={canvas} style:opacity={drawn ? 1 : 0} aria-hidden="true"></canvas>
 
 <style>
 	canvas {

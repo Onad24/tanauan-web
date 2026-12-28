@@ -122,7 +122,9 @@
 		'/Awards and Citations',
 		'/Tax and Fees',
 		'/Tourism/Skimboarding',
-		'/Tourism/Our Products'
+		'/Tourism/Our Products',
+		'/Tourism/Cultural Heritage',
+		'/Tourism/Tourist-Spots'
 	];
 	const hasPhotoHeader = derived(page, ($page) =>
 		photoHeaderPages.includes(decodeURIComponent($page.url.pathname))
