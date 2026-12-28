@@ -1,5 +1,5 @@
 <script>
-	/** Pinned climb: into the real tower, past eight windows, and out beside the bell. */
+	/** Pinned climb: into the real tower, past seven windows, and out beside the bell. */
 	import { onMount } from 'svelte';
 	import { gsap } from 'gsap';
 	import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -357,7 +357,7 @@
 
 	@media (prefers-reduced-motion: no-preference) {
 		.tower:not(.flat) {
-			height: 1500svh;
+			height: 1360svh;
 
 			.stage {
 				position: sticky;

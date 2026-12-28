@@ -132,15 +132,6 @@ export const floors = [
 			{ src: surgeFigures, caption: 'Figures at the Surge of Hope monument' },
 			{ src: surgeBack, caption: 'The back of the monument, with its plaque and candle stand' }
 		]
-	},
-	{
-		id: 'bride',
-		title: 'Hanging Bride',
-		note: 'Tradition of Barangay Balud',
-		text: [
-			'A fascinating and rare tradition where stories and rituals come alive through local folklore, capturing the imagination of visitors and locals alike.',
-			'This event reflects Barangay Balud’s rich cultural tapestry, preserving ancestral practices and keeping heritage alive for future generations.'
-		]
 	}
 ];
 
