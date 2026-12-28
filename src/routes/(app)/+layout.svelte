@@ -120,7 +120,9 @@
 		'/Community Hazard & Preparedness Interactive Map',
 		'/Facts and Figures',
 		'/Awards and Citations',
-		'/Tax and Fees'
+		'/Tax and Fees',
+		'/Tourism/Skimboarding',
+		'/Tourism/Our Products'
 	];
 	const hasPhotoHeader = derived(page, ($page) =>
 		photoHeaderPages.includes(decodeURIComponent($page.url.pathname))
