@@ -4,6 +4,9 @@
 	import { derived, get } from 'svelte/store';
 	import { slide } from 'svelte/transition';
 	import GeminiChatbox from '$lib/GeminiChatbox.svelte';
+
+	// The chat assistant is hidden while it cannot answer. Set to true to bring it back.
+	const showChat = false;
 	import { defaultNavDepartments } from '$lib/config';
 	import { currentLang, languages, translations } from '$lib/i18n';
 	import '../../app.css';
@@ -1955,7 +1958,9 @@
 
 	<div class={$isHome || $hasPhotoHeader ? 'pt-0' : 'pt-[76px] md:pt-[84px]'}>
 		<slot />
-		<GeminiChatbox />
+		{#if showChat}
+			<GeminiChatbox />
+		{/if}
 	</div>
 
 	<footer class="animate-footer relative py-8 text-white">
