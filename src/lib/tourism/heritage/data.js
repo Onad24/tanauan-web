@@ -1,4 +1,7 @@
 // Everything the Cultural Heritage page says.
+import surgeBack from '../spots/photos/surge-back.webp';
+import surgeFigures from '../spots/photos/surge-figures.webp';
+
 // `photo` is a file in ./photos and becomes the view from that window. Leave it out and the
 // window stays closed behind capiz shutters until a real photo is added.
 const files = import.meta.glob('./photos/*.webp', { eager: true, import: 'default' });
@@ -119,9 +122,15 @@ export const floors = [
 		id: 'surge',
 		title: 'Surge of Hope',
 		note: 'Community resilience project',
+		photo: 'surge',
+		focus: 0.42,
 		text: [
 			'A heartwarming initiative where the community comes together to support those in need, symbolizing hope, unity, and shared responsibility.',
 			'The project highlights the spirit of Tanauan, where collective efforts transform challenges into opportunities for growth and compassion.'
+		],
+		more: [
+			{ src: surgeFigures, caption: 'Figures at the Surge of Hope monument' },
+			{ src: surgeBack, caption: 'The back of the monument, with its plaque and candle stand' }
 		]
 	},
 	{

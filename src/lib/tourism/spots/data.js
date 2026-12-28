@@ -1,9 +1,9 @@
 // Everything the Tourist Spots page shows.
 const files = import.meta.glob(
-	['./photos/*.webp', '../heritage/photos/{church,hall,pasaka}.webp'],
+	['./photos/*.webp', '../heritage/photos/{church,hall,pasaka,surge}.webp'],
 	{ eager: true, query: '?url', import: 'default' }
 );
-const shared = { 'church-close': 'church', hall: 'hall', pasaka: 'pasaka' };
+const shared = { 'church-close': 'church', hall: 'hall', pasaka: 'pasaka', surge: 'surge' };
 export const photo = (name) =>
 	files[shared[name] ? `../heritage/photos/${shared[name]}.webp` : `./photos/${name}.webp`];
 
@@ -212,39 +212,35 @@ export const places = [
 		],
 		gallery: [
 			{
-				src: '/tourist-spots-web/tanauan-shoreline/Tanauan_Leyte_Beach_4.webp',
-				title: 'Golden Shoreline',
-				caption: 'Gentle waves rolling onto the Tanauan coast during radiant morning light'
+				src: photo('shore-cruz'),
+				title: 'Sta. Cruz beach',
+				caption: 'The beach in Sta. Cruz, with cottages under the palms'
 			},
 			{
-				src: '/tourist-spots-web/tanauan-shoreline/Hidden_Beach_Resort.webp',
+				src: photo('shore-cruz-swing'),
+				title: 'Swing by the sea',
+				caption: 'A swing between two palms in Sta. Cruz'
+			},
+			{
+				src: photo('shore-cruz-chair'),
+				title: 'Lookout chair',
+				caption: 'A tall white lookout chair on the sand in Sta. Cruz'
+			},
+			{
+				src: photo('shore-hidden'),
 				title: 'Hidden Beach Resort',
-				caption: 'Welcoming beachfront recreation area and cottage facilities in Bislig'
+				caption: 'Swimmers at Hidden Beach Resort. Photo by Bbtart’s D Wanderer'
 			},
 			{
-				src: '/tourist-spots-web/tanauan-shoreline/Hidden_Beach_Resort_2.webp',
-				title: 'Seaside Cottages',
-				caption: 'Traditional open-air beach cottages shaded by native palms'
+				src: photo('shore-hidden-above'),
+				title: 'Hidden Beach Resort from above',
+				caption:
+					'Cottages and trees along the sand at Hidden Beach Resort. Photo by Bbtart’s D Wanderer'
 			},
 			{
-				src: '/tourist-spots-web/tanauan-shoreline/Hidden_Beach_Resort_3.webp',
-				title: 'Resort Pavilion',
-				caption: 'Community event and seaside dining pavilions along the shore'
-			},
-			{
-				src: '/tourist-spots-web/tanauan-shoreline/Shaira_s_Beach_Resort.webp',
-				title: "Shaira's Beach Resort",
-				caption: 'Relaxing coastal accommodations along Tanauan shoreline'
-			},
-			{
-				src: '/tourist-spots-web/tanauan-shoreline/Tanauan_Leyte_Beach_Sta__Cruz.webp',
-				title: 'Sta. Cruz Beachfront',
-				caption: 'Serene natural coastline in Barangay Sta. Cruz'
-			},
-			{
-				src: '/tourist-spots-web/tanauan-shoreline/Tanauan_Leyte_Beach_Sta__Cruz_2.webp',
-				title: 'Coastal Vista',
-				caption: 'Pristine shoreline views stretching towards the Pacific horizon'
+				src: photo('shore-shaira'),
+				title: 'Shaira’s Beach Resort',
+				caption: 'Nipa cottages at Shaira’s Beach Resort'
 			}
 		]
 	},
@@ -282,19 +278,19 @@ export const places = [
 				caption: 'The bell tower and facade'
 			},
 			{
-				src: '/tourist-spots-web/our-lady-of-the-assumption-parish-church/_MG_1665_JPG.webp',
-				title: 'Church Facade & Belfry',
-				caption: 'The distinguished stone and masonry exterior of the parish church'
+				src: photo('church-front'),
+				title: 'The church gate',
+				caption: 'The church and its bell tower from the front gate'
 			},
 			{
-				src: '/tourist-spots-web/our-lady-of-the-assumption-parish-church/_MG_1668_JPG.webp',
-				title: 'Historic Belfry Tower',
-				caption: 'The bell tower rising gracefully above the Poblacion skyline'
+				src: photo('church-garden'),
+				title: 'The church garden',
+				caption: 'The stone front of the church, seen from the garden'
 			},
 			{
-				src: '/tourist-spots-web/our-lady-of-the-assumption-parish-church/_MG_1672_JPG.webp',
-				title: 'Parish Courtyard',
-				caption: 'Serene plaza and open grounds fronting the church complex'
+				src: photo('church-tower'),
+				title: 'The bell tower',
+				caption: 'The bell tower beside the church'
 			}
 		]
 	},
@@ -303,8 +299,9 @@ export const places = [
 		group: 'Monuments',
 		name: 'Jaime C. de Veyra Historical Marker',
 		line: 'Honoring Tanauan’s native son, first Filipino Governor of Leyte, and father of the National Language',
+		view: { photo: 'veyra', x: 0.5, y: 0.5 },
 		story:
-			'Tanauan is the proud cradle of Don Jaime Carlos de Veyra (1873–1963)—one of the most eminent patriots, scholars, and public servants in Philippine history. This official Level II National Historical Commission of the Philippines (NHCP) marker and sculpted bronze bust commemorate de Veyra’s extraordinary contributions: serving as the first Filipino Governor of Leyte (1906), Philippine Resident Commissioner to the United States Congress (1917–1923), and the founding Director of the Institute of National Language (Surian ng Wikang Pambansa).',
+			'Tanauan is the proud cradle of Don Jaime Carlos de Veyra (1873–1963)—one of the most eminent patriots, scholars, and public servants in Philippine history. This official Level II National Historical Commission of the Philippines (NHCP) marker commemorates de Veyra’s extraordinary contributions: serving as the first Filipino Governor of Leyte (1906), Philippine Resident Commissioner to the United States Congress (1917–1923), and the founding Director of the Institute of National Language (Surian ng Wikang Pambansa).',
 		where:
 			'Tanauan Public Plaza Promenade (along Real Street), Barangay Poblacion, Tanauan, Leyte 6502',
 		there:
@@ -313,38 +310,23 @@ export const places = [
 		doing: 'Historical Discovery, Educational Tourism & Civic Tribute',
 		when: 'Daytime Visits (7:00 AM – 5:30 PM) for Guided Historical Walks',
 		cost: 'Free Public Access (Located in Public Plaza Grounds)',
-		tip: 'Read the official bilingual NHCP marker bronze plaque mounted on the monument base to discover how this Tanauan native shaped the modern Filipino national language.',
+		tip: 'Read the official NHCP plaque, written in Filipino, to discover how this Tanauan native shaped the modern Filipino national language.',
 		love: [
-			'Official NHCP historical marker and distinguished bronze bust portrait unveiled to honor de Veyra’s legacy',
+			'Official NHCP historical marker honoring de Veyra’s legacy',
 			'Celebrates his monumental role in institutionalizing Tagalog as the foundation of the Filipino national language',
-			'Nestled among landscaped garden beds and shaded walkways in the Tanauan Public Plaza',
+			'Stands in the open beside a row of flags at the Tanauan Public Plaza',
 			'An essential stop for cultural heritage scholars, students, and history enthusiasts touring Leyte'
 		],
 		gallery: [
 			{
-				src: '/tourist-spots-web/jaime-c-de-veyra-historical-marker/photo_2026-09-15_10-53-04.webp',
-				title: 'Official NHCP Marker Plaque',
-				caption: 'Official historical narrative plaque honoring Don Jaime C. de Veyra'
+				src: photo('veyra-plaque'),
+				title: 'The plaque',
+				caption: 'The National Historical Commission plaque, in Filipino'
 			},
 			{
-				src: '/tourist-spots-web/jaime-c-de-veyra-historical-marker/photo_2026-09-15_10-53-00.webp',
-				title: 'Commemorative Monument',
-				caption: 'Full view of the monument within the public plaza landscaped setting'
-			},
-			{
-				src: '/tourist-spots-web/jaime-c-de-veyra-historical-marker/photo_2026-09-15_10-53-02.webp',
-				title: 'Sculpted Bronze Bust',
-				caption: 'Sculpted likeness of the revered statesman, linguist, and historian'
-			},
-			{
-				src: '/tourist-spots-web/jaime-c-de-veyra-historical-marker/photo_2026-09-15_10-53-05.webp',
-				title: 'Garden Plaza Setting',
-				caption: 'Manicured civic surroundings reflecting historical reverence'
-			},
-			{
-				src: '/tourist-spots-web/jaime-c-de-veyra-historical-marker/photo_2026-09-15_10-53-06.webp',
-				title: 'Monument Pedestal Detail',
-				caption: 'Close-up perspective of the granite memorial pedestal'
+				src: photo('veyra-field'),
+				title: 'The marker and the field',
+				caption: 'The marker with flags and an open field behind it'
 			}
 		]
 	},
@@ -353,6 +335,7 @@ export const places = [
 		group: 'Monuments',
 		name: 'Surge of Hope Monument',
 		line: 'A breathtaking coastal sculpture celebrating unyielding resilience, global solidarity, and rebirth',
+		view: { photo: 'surge', x: 0.42, y: 0.5 },
 		story:
 			'Rising boldly against the horizon of the Leyte Gulf, the Surge of Hope monument is Tanauan’s most stirring civic memorial. Built in sacred remembrance of the lives lost during Super Typhoon Yolanda (Haiyan) and in gratitude for the global outpouring of compassion, its soaring sculptural wave captures the journey from profound heartbreak to triumphant resurrection. It stands as an eternal tribute to the courage, solidarity, and indomitable spirit of the Waray people.',
 		where: 'Coastal Embankment Promenade, Barangay Calogcog / Bislig, Tanauan, Leyte 6502',
@@ -371,39 +354,19 @@ export const places = [
 		],
 		gallery: [
 			{
-				src: '/tourist-spots-web/surge-of-hope/_MG_1716_JPG.webp',
-				title: 'Surge of Hope Against Sea & Sky',
-				caption: 'Monumental wave sculpture looking out towards the waters of the Leyte Gulf'
+				src: photo('surge-figures'),
+				title: 'Figures beside the wave',
+				caption: 'Figures carrying a child, a candle, a book, and flowers'
 			},
 			{
-				src: '/tourist-spots-web/surge-of-hope/_MG_1706_JPG.webp',
-				title: 'Sculptural Wave Base',
-				caption: 'Artistic wave contours reflecting the surge and the rising spirit'
+				src: photo('surge-side'),
+				title: 'The wave from the side',
+				caption: 'One of the two blue waves, seen from the garden'
 			},
 			{
-				src: '/tourist-spots-web/surge-of-hope/_MG_1707_JPG.webp',
-				title: 'Memorial Plaza Overlook',
-				caption: 'Wide perspective of the seaside memorial and public viewing terrace'
-			},
-			{
-				src: '/tourist-spots-web/surge-of-hope/_MG_1717_JPG.webp',
-				title: 'Horizon Perspective',
-				caption: 'Dramatic framing of the Leyte Gulf through the memorial structure'
-			},
-			{
-				src: '/tourist-spots-web/surge-of-hope/_MG_1719_JPG.webp',
-				title: 'Monument Architecture',
-				caption: 'Clean structural lines crafted to withstand coastal elements'
-			},
-			{
-				src: '/tourist-spots-web/surge-of-hope/_MG_1724_JPG.webp',
-				title: 'Coastal Walkway',
-				caption: 'Paved shoreline promenade popular with visitors and evening strollers'
-			},
-			{
-				src: '/tourist-spots-web/surge-of-hope/_MG_1726_JPG.webp',
-				title: 'Sunset Glow',
-				caption: 'Warm golden light bathing the monument during twilight'
+				src: photo('surge-back'),
+				title: 'The back of the monument',
+				caption: 'The back of the monument, with its plaque and candle stand'
 			}
 		]
 	},
@@ -412,6 +375,7 @@ export const places = [
 		group: 'A place to stay',
 		name: 'Haiyan Hotel and Resort',
 		line: 'Modern comforts, refreshing swimming pools, and signature Leyteño hospitality',
+		view: { photo: 'haiyan', x: 0.4, y: 0.6 },
 		story:
 			'Experience premier comfort and welcoming Leyte hospitality at Haiyan Hotel and Resort. Designed for vacationing families, business delegates, and celebratory gatherings, this full-service property features well-appointed guestrooms, an inviting tropical outdoor swimming pool, and banquet convention halls. Combining peaceful suburban ambiance with immediate access to Tanauan’s key tourist attractions, it is the municipal anchor of local tourism hospitality.',
 		where: 'Maharlika Highway (Pan-Philippine Hwy), Barangay Bislig, Tanauan, Leyte 6502',
@@ -430,34 +394,14 @@ export const places = [
 		],
 		gallery: [
 			{
-				src: '/tourist-spots-web/haiyan-hotel-and-resort/_MG_3033_JPG.webp',
-				title: 'Resort Facade & Entrance',
-				caption: 'Welcoming front entrance and porte-cochere of Haiyan Hotel and Resort'
+				src: photo('haiyan-entrance'),
+				title: 'The entrance',
+				caption: 'The front entrance and covered driveway'
 			},
 			{
-				src: '/tourist-spots-web/haiyan-hotel-and-resort/_MG_3034_JPG.webp',
-				title: 'Hotel Grounds & Driveway',
-				caption: 'Spacious landscaped arrival driveway and guest parking area'
-			},
-			{
-				src: '/tourist-spots-web/haiyan-hotel-and-resort/_MG_3035_JPG.webp',
-				title: 'Accommodation Wing',
-				caption: 'Multi-level accommodation wings featuring modern balcony architecture'
-			},
-			{
-				src: '/tourist-spots-web/haiyan-hotel-and-resort/_MG_3037_JPG.webp',
-				title: 'Tropical Landscaping',
-				caption: 'Lush greenery and ornamental palms bordering the hotel grounds'
-			},
-			{
-				src: '/tourist-spots-web/haiyan-hotel-and-resort/_MG_3038_JPG.webp',
-				title: 'Courtyard & Leisure Area',
-				caption: 'Open-air courtyard ideal for morning coffee and evening gatherings'
-			},
-			{
-				src: '/tourist-spots-web/haiyan-hotel-and-resort/_MG_3039_JPG.webp',
-				title: 'Architectural View',
-				caption: 'Clean structural aesthetics reflecting modern hospitality standards'
+				src: photo('haiyan-front'),
+				title: 'The hotel building',
+				caption: 'The hotel building from the pool side'
 			}
 		]
 	},
@@ -486,19 +430,19 @@ export const places = [
 		],
 		gallery: [
 			{
-				src: '/tourist-spots-web/tanauan-leyte-public-plaza-freedom-park/_MG_1657_JPG.webp',
-				title: 'Freedom Park Greenery',
-				caption: 'Vibrant green lawns, pedestrian paths, and canopy trees in the town plaza'
+				src: photo('plaza-above'),
+				title: 'The plaza from above',
+				caption: 'The plaza, the church and the sea beyond. Photo by Ryan Rahen V. Deang'
 			},
 			{
-				src: '/tourist-spots-web/tanauan-leyte-public-plaza-freedom-park/_MG_1660_JPG.webp',
-				title: 'Plaza Pavilion & Promenade',
-				caption: 'Covered central gathering space and civic assembly grounds'
+				src: photo('plaza-flag'),
+				title: 'The open plaza',
+				caption: 'The open plaza, with the flag and the monument'
 			},
 			{
-				src: '/tourist-spots-web/tanauan-leyte-public-plaza-freedom-park/_MG_1661_JPG.webp',
-				title: 'Heritage Trees & Pathways',
-				caption: 'Mature shade trees providing a cool, welcoming retreat in the center of town'
+				src: photo('plaza-monument'),
+				title: 'The monument',
+				caption: 'The monument and flagpole, with the covered stage behind'
 			}
 		]
 	},
@@ -527,29 +471,24 @@ export const places = [
 		],
 		gallery: [
 			{
-				src: '/tourist-spots-web/i-love-tanauan-marker/_MG_1758_JPG.webp',
-				title: 'I Love Tanauan Monument',
-				caption: 'Full front perspective of the vibrant civic letters and heart sculpture'
+				src: photo('sign-front'),
+				title: 'The sign from the front',
+				caption: 'The “I love Tanauan” sign from the front'
 			},
 			{
-				src: '/tourist-spots-web/i-love-tanauan-marker/_MG_1759_JPG.webp',
-				title: 'Plaza Landmark Setting',
-				caption: 'The letters positioned proudly against the open plaza backdrop'
+				src: photo('sign-seal'),
+				title: 'The municipal seal',
+				caption: 'The municipal seal beside the sign'
 			},
 			{
-				src: '/tourist-spots-web/i-love-tanauan-marker/_MG_1762_JPG.webp',
-				title: 'Golden Afternoon View',
-				caption: 'Sunlight highlighting the colorful pattern-filled letter design'
+				src: photo('sign-side'),
+				title: 'The painted letters',
+				caption: 'The painted letters from the right'
 			},
 			{
-				src: '/tourist-spots-web/i-love-tanauan-marker/_MG_1765_JPG.webp',
-				title: 'Plaza Gardens Frame',
-				caption: 'Landscaped floral beds framing the popular civic photo destination'
-			},
-			{
-				src: '/tourist-spots-web/i-love-tanauan-marker/_MG_1769_JPG.webp',
-				title: 'Angle Perspective',
-				caption: 'Dynamic view showcasing the depth and craftsmanship of the installation'
+				src: photo('sign-star'),
+				title: 'The star lantern',
+				caption: 'A red star lantern beside the sign'
 			}
 		]
 	},
@@ -577,6 +516,11 @@ export const places = [
 		],
 		gallery: [
 			{
+				src: photo('hall-pots'),
+				title: 'Giant pots',
+				caption: 'Large sculpted pots beside the municipal hall'
+			},
+			{
 				src: '/Tourism/municipyo/_MG_1774.JPG',
 				title: 'Municipal hall',
 				caption: 'The front of the municipal hall'
@@ -587,19 +531,14 @@ export const places = [
 				caption: 'The side of the municipal hall'
 			},
 			{
-				src: '/tourist-spots-web/tanauan-municipal-hall/Tanauan_Presidencia.webp',
-				title: 'Historic Presidencia Facade',
-				caption: 'The iconic Presidencia building with classical pediment and portico'
+				src: photo('hall-front'),
+				title: 'The entrance',
+				caption: 'The entrance of the municipal hall'
 			},
 			{
-				src: '/tourist-spots-web/tanauan-municipal-hall/Front_of_Tanauan_Municipal_Hall.webp',
-				title: 'Municipal Hall Complex',
-				caption: 'Main civic administrative building fronting the municipal grounds'
-			},
-			{
-				src: '/tourist-spots-web/tanauan-municipal-hall/Tanauan_Presidencia_.webp',
-				title: 'Architectural Details',
-				caption: 'Fine architectural craftsmanship on the restored Presidencia structure'
+				src: photo('hall-street'),
+				title: 'From across the road',
+				caption: 'The municipal hall from across the road'
 			}
 		]
 	},
@@ -607,59 +546,40 @@ export const places = [
 		id: 'heart-handshape-marker',
 		group: 'Around the plaza',
 		name: 'Heart Handshape Marker',
-		line: 'Two sculpted hands framing the Pacific horizon in an unforgettable celebration of love',
+		line: 'Two sculpted hands that meet to form a heart, given to the town as a symbol of love',
+		view: { photo: 'heart', x: 0.5, y: 0.6 },
 		story:
-			'Framing the boundless blue horizon of the Leyte Gulf, the Heart Handshape Marker is one of Tanauan’s most charming and romantic coastal landmarks. Crafted in the likeness of two white hands joining together to shape an open heart window over the sea, this touching sculpture bears the Waray inscription: “Simbolo han GUGMA han pamilya Merilo, donasyon ni Mayor Gina E. Merilo.” It has become an instant sensation for couples, families, and solo travelers wanting to frame the sea in love.',
+			'Two large golden hands rise from the pavement and meet to form an open heart, with a tall tree behind them and the municipal seal at the center. The plaque beside them says in Waray: “Simbolo han GUGMA han pamilya Merilo, para han iya ika-duha nga termino, donasyon ni Mayor Gina E. Merilo.” It is dated August 1, 2025. Couples, families, and solo travelers stop here for a photo with the heart.',
 		where:
 			'Tanauan Public Plaza Promenade (along Real Street), Barangay Poblacion, Tanauan, Leyte 6502',
 		there:
 			'Installed along the Tanauan Public Plaza Promenade on Real Street, framing the open sky and lush civic gardens in a touching symbol of love for the community.',
 		map: 'https://www.google.com/maps/search/?api=1&query=Tanauan+Public+Plaza+Promenade+along+Real+Street+Barangay+Poblacion+Tanauan+Leyte+6501',
-		doing: 'Creative Photography, Sunrise Viewing & Coastal Romance',
+		doing: 'Photos with Friends and Family',
 		when: 'Golden Sunrise (5:30 AM – 6:45 AM) & Late Afternoon Twilight',
 		cost: 'Free Public Access. Open 24/7',
-		tip: 'Stand slightly back and align your camera so that the morning sunrise or the ocean horizon is centered precisely inside the open heart formed by the sculpted hands.',
+		tip: 'Stand slightly back so both hands fit in your photo, with the municipal seal inside the open heart.',
 		love: [
-			'Interactive sculptural hands creating an open heart window overlooking the Leyte Gulf',
-			'Exceptional photo composition framing either the morning sunrise or distant ocean waves',
-			'Located along the refreshing, paved seawall promenade with continuous ocean breezes',
+			'Two sculpted hands that form an open heart, large enough to stand beside',
+			'The municipal seal of Tanauan, seen through the heart',
+			'Set on paved ground under tall, shady trees',
 			'Heartwarming symbol of municipal dedication, unity, and genuine Waray affection'
 		],
 		gallery: [
 			{
-				src: '/tourist-spots-web/heart-handshape-marker/_MG_1777_JPG.webp',
-				title: 'Heart Handshape by the Sea',
-				caption: 'The white sculptural hands forming a heart against the Leyte Gulf sky'
+				src: photo('heart-front'),
+				title: 'The heart from the front',
+				caption: 'The hands from the front, with the municipal seal behind them'
 			},
 			{
-				src: '/tourist-spots-web/heart-handshape-marker/_MG_1778_JPG.webp',
-				title: 'Ocean Framed in Love',
-				caption: 'Viewing the blue horizon and coastal waters through the heart opening'
+				src: photo('heart-side'),
+				title: 'The heart from the side',
+				caption: 'The heart from low on the paved ground'
 			},
 			{
-				src: '/tourist-spots-web/heart-handshape-marker/_MG_1779_JPG.webp',
-				title: 'Seaside Embankment Setting',
-				caption: 'The monument situated directly along the protective sea wall promenade'
-			},
-			{
-				src: '/tourist-spots-web/heart-handshape-marker/_MG_1780_JPG.webp',
-				title: 'Coastal Perspective',
-				caption: 'Sweeping coastal coastline visible behind the artistic sculpture'
-			},
-			{
-				src: '/tourist-spots-web/heart-handshape-marker/_MG_1782_JPG.webp',
-				title: 'Promenade Pathway',
-				caption: 'Paved seaside walkway welcoming evening visitors and romantic strolls'
-			},
-			{
-				src: '/tourist-spots-web/heart-handshape-marker/_MG_1784_JPG.webp',
-				title: 'Sunset Silhouette',
-				caption: 'The sculpture silhouetted against the radiant afternoon sun'
-			},
-			{
-				src: '/tourist-spots-web/heart-handshape-marker/_MG_1787_JPG.webp',
-				title: 'Photo-Op Perspective',
-				caption: 'Frontal composition perfect for keepsake visitor travel photos'
+				src: photo('heart-plaque'),
+				title: 'The plaque',
+				caption: 'The plaque in Waray, dated August 1, 2025'
 			}
 		]
 	},
