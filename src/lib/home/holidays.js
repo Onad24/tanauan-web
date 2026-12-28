@@ -89,7 +89,7 @@ function easter(year) {
 
 /** The theme for this address and date, or null on ordinary days. */
 export function holidayAt(url, date = new Date()) {
-	const asked = url?.searchParams.get('theme');
+	const asked = url?.searchParams.get('theme')?.toLowerCase();
 	if (asked === 'everyday') return null;
 	if (Object.hasOwn(themes, asked ?? '')) return asked;
 	const { year, month, day } = manilaDate(date);

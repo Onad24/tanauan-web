@@ -735,12 +735,17 @@
 		top: 58%;
 		right: 0;
 		z-index: 40;
-		overflow: hidden;
+		max-height: calc(100svh - 6rem);
+		overflow-y: auto;
 		border-radius: 0.75rem 0 0 0.75rem;
 		background: #fff;
 		font-size: 0.875rem;
 		font-weight: 600;
 		box-shadow: 0 6px 24px rgb(0 0 0 / 0.3);
+	}
+	/* The open list is taller than the space under the tab, so it hangs from below the menu */
+	.preview[open] {
+		top: 5rem;
 	}
 	.preview summary {
 		cursor: pointer;
