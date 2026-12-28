@@ -65,18 +65,18 @@
 			number: '02',
 			name: 'Our Lady of the Assumption Parish Church',
 			vibeBadge: 'Spiritual & Heritage Jewel',
-			tagline: 'Four centuries of steadfast Catholic devotion, historic masonry, and Waray resilience',
+			tagline: 'Centuries of steadfast Catholic devotion, historic masonry, and Waray resilience',
 			category: 'heritage',
 			categoryLabel: 'Faith & Heritage',
 			specificLocation: '4278+5XH, Asuncion, Tanauan, 6502 Leyte',
 			locationDetails: 'Positioned right along Real Street in Barangay Asuncion, directly across from the Tanauan Public Plaza Promenade and 150m south of the Municipal Hall.',
 			mapsUrl: 'https://www.google.com/maps/search/?api=1&query=4278%2B5XH%2C+Asuncion%2C+Tanauan%2C+6502+Leyte',
 			experience: 'Cultural Pilgrimage, Spanish-Era Architecture & Prayer',
-			bestTime: 'Daily Morning Services & Annual August 14–15 Patronal Feast',
+			bestTime: 'Daily Morning Services & Annual August 15 Patronal Feast',
 			admission: 'Free & Open to All Devotees and Respectful Visitors',
 			insiderTip: 'Step inside the church courtyard in the late afternoon to admire the intricate masonry work on the facade, then cross the street for sunset refreshments at the town plaza.',
 			description:
-				'Standing as the spiritual sanctuary and architectural crown of Tanauan, Our Lady of the Assumption Parish Church has anchored community faith for over 400 years. Originally founded during the Spanish colonial era, this majestic stone sanctuary has withstood typhoons, seismic tremors, and the tests of wartime history. With its dignified facade, soaring belfry, and tranquil landscaped courtyard, it serves as the sacred heart of the annual Pasaka Festival feast day.',
+				'Standing as the spiritual sanctuary and architectural crown of Tanauan, Our Lady of the Assumption Parish Church was completed in 1704, during the Spanish colonial era. This majestic stone sanctuary has withstood typhoons, seismic tremors, and the tests of wartime history. With its dignified facade, soaring belfry, and tranquil landscaped courtyard, it serves as the sacred heart of the annual Pasaka Festival feast day.',
 			highlights: [
 				'Historic Spanish-colonial stone belfry and architectural sanctuary commanding the Poblacion skyline',
 				'Sacred spiritual center of Tanauan’s patronal feast and grand Pasaka Festival each August',
@@ -335,11 +335,11 @@
 			locationDetails: 'Grand street dancing parade winds through Real Street (National Highway) and Poblacion avenues, culminating in the magnificent Grand Ritual Showdown at the Tanauan Civic Center and Freedom Park.',
 			mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Tanauan+Civic+Center+Tanauan+Leyte',
 			experience: 'Live Street Dancing, Fluvial Processions, Drumlines & Town Fiesta Feasting',
-			bestTime: 'Annual Celebration Every August 14 (Feast Day of Our Lady of the Assumption)',
+			bestTime: 'Annual Celebration Every August 15 (Feast Day of Our Lady of the Assumption)',
 			admission: 'Free Public Spectacle across the Municipality',
-			insiderTip: 'Book your accommodations weeks in advance for August 13–15; secure a grandstand seat at the Tanauan Civic Center by 1:00 PM on August 14 for the main competition showdown.',
+			insiderTip: 'Book your accommodations weeks in advance for August 15, and arrive early at the Tanauan Civic Center for a grandstand seat at the main competition.',
 			description:
-				'Every August 14, Tanauan bursts into radiant color, thundering percussion, and contagious joy during the Pasaka Festival—the municipality’s grandest annual socio-cultural and religious celebration. Derived from the Waray word meaning “to invite health, fortune, and progress into one’s home,” Pasaka is a vibrant thanksgiving to patroness Nuestra Señora de la Asunción. Featuring hundreds of costumed street dancers, dynamic brass bands, and deep Waray hospitality, it is an essential cultural immersion for every traveler in the Philippines.',
+				'Every August 15, Tanauan bursts into radiant color, thundering percussion, and contagious joy during the Pasaka Festival—the municipality’s grandest annual socio-cultural and religious celebration. Derived from the Waray word for “assumption,” Pasaka is a vibrant thanksgiving to patroness Nuestra Señora de la Asunción. Featuring hundreds of costumed street dancers, dynamic brass bands, and deep Waray hospitality, it is an essential cultural immersion for every traveler in the Philippines.',
 			highlights: [
 				'Spectacular street dance parade and grand ritual showdown featuring passionate barangay contingents',
 				'Intricate hand-crafted costumes and choreography honoring agriculture, coastal fishing, and Waray folklore',
@@ -368,7 +368,7 @@
 			img: '/tourist-spots-web/our-lady-of-the-assumption-parish-church/_MG_1665_JPG.webp',
 			label: 'Our Lady of the Assumption Parish',
 			category: 'Faith & Heritage',
-			subtitle: '400-year-old stone sanctuary and historic belfry in the heart of Poblacion'
+			subtitle: 'Stone church completed in 1704, with a historic belfry in the heart of Poblacion'
 		},
 		{
 			id: 'tanauan-shoreline',
@@ -428,6 +428,29 @@
 	let gsapInstance = null;
 	let activeHeroSlide = 0;
 	let heroInterval;
+
+	// Photos that loaded or failed, by address. Until a photo loads, the page shows a
+	// "Photo coming soon" box, so real photos appear on their own once the files are added.
+	let loaded = {};
+	let missing = {};
+
+	function trackPhoto(node, src) {
+		const onLoad = () => (loaded = { ...loaded, [src]: true });
+		const onError = () => (missing = { ...missing, [src]: true });
+		node.addEventListener('load', onLoad);
+		node.addEventListener('error', onError);
+		// The photo may have finished before the page became interactive.
+		if (node.complete && node.currentSrc) (node.naturalWidth > 0 ? onLoad : onError)();
+		return {
+			update(next) {
+				src = next;
+			},
+			destroy() {
+				node.removeEventListener('load', onLoad);
+				node.removeEventListener('error', onError);
+			}
+		};
+	}
 
 	// Initialize active image map
 	spots.forEach((spot) => {
@@ -561,7 +584,7 @@
 	/>
 </svelte:head>
 
-<div class="min-h-screen bg-stone-50 font-sans text-slate-800 antialiased selection:bg-teal-500 selection:text-white">
+<div class="min-h-screen overflow-x-clip bg-stone-50 font-sans text-slate-800 antialiased selection:bg-teal-500 selection:text-white">
 
 	<!-- ══════════════════════════════════════════════════════════════════════
 	     REVAMPED HERO: EDITORIAL TOURISM SHOWCASE (NO DUPLICATE NAVBAR)
@@ -591,7 +614,7 @@
 				<div class="hero-left-content lg:col-span-6 xl:col-span-6">
 					<!-- Official Tourism Office Card Chip with prominent logo -->
 					<div class="mb-6 inline-flex flex-wrap items-center gap-3.5 rounded-2xl border border-teal-200/80 bg-white/95 p-2.5 pr-5 shadow-xs backdrop-blur-md">
-						<img src="/tourist-spots-web/tourism_logo.png" alt="Municipal Tourism Office Seal" class="h-12 w-12 sm:h-14 sm:w-14 rounded-xl object-contain drop-shadow-sm ring-1 ring-teal-100" />
+						<img use:trackPhoto={'/tourist-spots-web/tourism_logo.png'} src="/tourist-spots-web/tourism_logo.png" alt="Municipal Tourism Office Seal" class:hidden={!loaded['/tourist-spots-web/tourism_logo.png']} class="h-12 w-12 sm:h-14 sm:w-14 rounded-xl object-contain drop-shadow-sm ring-1 ring-teal-100" />
 						<div class="flex flex-col">
 							<div class="flex items-center gap-2">
 								<span class="text-xs font-bold tracking-wider text-teal-900 uppercase sm:text-sm">Municipal Tourism Office</span>
@@ -603,8 +626,8 @@
 								<span>Municipality of Tanauan, Leyte</span>
 							</div>
 						</div>
-						<div class="ml-auto hidden sm:flex items-center pl-3 border-l border-stone-200">
-							<img src="/tourist-spots-web/love_ph.png" alt="Love The Philippines" class="h-6 w-auto object-contain" />
+						<div class="ml-auto hidden items-center pl-3 border-l border-stone-200 {loaded['/tourist-spots-web/love_ph.png'] ? 'sm:flex' : ''}">
+							<img use:trackPhoto={'/tourist-spots-web/love_ph.png'} src="/tourist-spots-web/love_ph.png" alt="Love The Philippines" class="h-6 w-auto object-contain" />
 						</div>
 					</div>
 
@@ -618,7 +641,7 @@
 
 					<!-- Persuasive Travel Lead -->
 					<p class="mt-5 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base font-normal">
-						Where gentle Pacific tides meet four centuries of sacred stone faith, triumphant coastal memorials, tree-canopied civic plazas, and the thunderous joy of the Pasaka Festival. Step into Eastern Visayas' most welcoming sanctuary.
+						Where gentle Pacific tides meet centuries of sacred stone faith, triumphant coastal memorials, tree-canopied civic plazas, and the thunderous joy of the Pasaka Festival. Step into Eastern Visayas' most welcoming sanctuary.
 					</p>
 
 					<!-- Action CTAs -->
@@ -669,11 +692,18 @@
 					<div class="relative overflow-hidden rounded-3xl border-4 border-white bg-stone-100 shadow-2xl shadow-teal-950/15">
 						<!-- Aspect ratio image stage -->
 						<div class="aspect-[16/11] sm:aspect-[4/3] w-full overflow-hidden relative">
+							{#if !loaded[heroSpots[activeHeroSlide].img]}
+								<div class="absolute inset-0 flex items-start justify-center gap-2 bg-teal-800 pt-14 text-white sm:flex-col sm:items-center sm:justify-start sm:pt-28">
+									<Camera class="h-5 w-5 sm:h-10 sm:w-10" aria-hidden="true" />
+									<p class="text-sm font-medium sm:mt-1 sm:text-base">Photo coming soon</p>
+								</div>
+							{/if}
 							{#each heroSpots as hs, idx}
 								<img
+									use:trackPhoto={hs.img}
 									src={hs.img}
 									alt={hs.label}
-									class="absolute inset-0 h-full w-full object-cover transition-opacity duration-[1200ms] ease-in-out {activeHeroSlide === idx ? 'opacity-100 scale-100' : 'opacity-0 scale-105'}"
+									class="absolute inset-0 h-full w-full object-cover transition-opacity duration-[1200ms] ease-in-out {activeHeroSlide === idx && loaded[hs.img] ? 'opacity-100 scale-100' : 'opacity-0 scale-105'}"
 								/>
 							{/each}
 						</div>
@@ -732,6 +762,7 @@
 					<!-- Thumbnail Selector Strip (Click any photo to jump to slide) -->
 					<div class="mt-3.5 flex items-center space-x-2 overflow-x-auto pb-1 no-scrollbar">
 						{#each heroSpots as hs, idx}
+							{#if loaded[hs.img]}
 							<button
 								on:click={() => (activeHeroSlide = idx)}
 								class="relative h-14 w-20 shrink-0 overflow-hidden rounded-xl border-2 transition-all duration-300 {activeHeroSlide === idx
@@ -745,6 +776,7 @@
 									{hs.label}
 								</span>
 							</button>
+							{/if}
 						{/each}
 					</div>
 				</div>
@@ -818,8 +850,9 @@
 				{#each filteredSpots as spot, index (spot.id)}
 					{@const activeIdx = activeImageMap[spot.id] ?? 0}
 					{@const isEven = index % 2 === 1}
-					{@const hasImages = spot.gallery && spot.gallery.length > 0}
-					{@const activePhoto = hasImages ? (spot.gallery[activeIdx] || spot.gallery[0]) : null}
+					{@const photos = spot.gallery.filter((item) => !missing[item.src])}
+					{@const activePhoto = photos[activeIdx] || photos[0]}
+					{@const hasImages = Boolean(activePhoto && loaded[activePhoto.src])}
 
 					<article
 						id={spot.id}
@@ -833,17 +866,27 @@
 							<!-- ──── IMAGE & GALLERY (7 cols) ──── -->
 							<div class="lg:col-span-7 {isEven ? 'lg:col-start-6' : ''}">
 
-								{#if hasImages && activePhoto}
+								{#if spot.gallery.length > 0}
 									<!-- Main Preview Frame -->
-									<div class="relative overflow-hidden rounded-2xl bg-stone-900 shadow-md">
-										<div class="aspect-[16/10] w-full overflow-hidden">
-											<img
-												src={activePhoto.src}
-												alt={activePhoto.title}
-												loading="lazy"
-												class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-											/>
+									<div class="relative overflow-hidden rounded-2xl {hasImages ? 'bg-stone-900' : 'bg-teal-50'} shadow-md">
+										<div class="relative aspect-[16/10] w-full overflow-hidden">
+											{#if !hasImages}
+												<div class="absolute inset-0 flex flex-col items-center justify-center text-teal-900">
+													<Camera class="h-10 w-10" aria-hidden="true" />
+													<p class="mt-3 text-base font-medium">Photo coming soon</p>
+												</div>
+											{/if}
+											{#if activePhoto}
+												<img
+													use:trackPhoto={activePhoto.src}
+													src={activePhoto.src}
+													alt={activePhoto.title}
+													loading="lazy"
+													class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02] {hasImages ? '' : 'opacity-0'}"
+												/>
+											{/if}
 										</div>
+										{#if hasImages}
 										<div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
 
 										<!-- Top Badges -->
@@ -852,7 +895,7 @@
 												<span>{spot.categoryLabel}</span>
 											</span>
 											<button
-												on:click={() => openLightbox(spot, activeIdx)}
+												on:click={() => openLightbox({ ...spot, gallery: photos }, photos.indexOf(activePhoto))}
 												class="inline-flex items-center space-x-1.5 rounded-full border border-white/20 bg-slate-950/75 px-3 py-1 text-xs font-medium text-white backdrop-blur-md transition-all hover:bg-white hover:text-slate-950"
 												title="View Fullscreen"
 											>
@@ -869,23 +912,24 @@
 											</div>
 											<div class="inline-flex items-center space-x-1 rounded-md bg-black/60 px-2 py-1 text-[11px] font-medium text-slate-300 backdrop-blur-sm">
 												<Camera class="h-3 w-3" />
-												<span>{activeIdx + 1}/{spot.gallery.length}</span>
+												<span>{photos.indexOf(activePhoto) + 1}/{photos.length}</span>
 											</div>
 										</div>
+										{/if}
 									</div>
 
 									<!-- Thumbnail Strip -->
-									{#if spot.gallery.length > 1}
+									{#if hasImages && photos.length > 1}
 										<div class="mt-3 flex items-center space-x-2 overflow-x-auto pb-1">
-											{#each spot.gallery as item, thumbIdx}
+											{#each photos as item, thumbIdx (item.src)}
 												<button
 													on:click={() => setActiveThumbnail(spot.id, thumbIdx)}
-													class="relative h-14 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-all duration-200 focus:outline-none {activeIdx === thumbIdx
+													class="relative h-14 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-all duration-200 focus:outline-none {activePhoto === item
 														? 'border-teal-500 ring-2 ring-teal-500/30'
 														: 'border-transparent opacity-60 hover:opacity-100'}"
 													aria-label="View photo {thumbIdx + 1}"
 												>
-													<img src={item.src} alt={item.title} loading="lazy" class="h-full w-full object-cover" />
+													<img use:trackPhoto={item.src} src={item.src} alt={item.title} loading="lazy" class="h-full w-full object-cover" />
 												</button>
 											{/each}
 										</div>
@@ -898,7 +942,7 @@
 												<PartyPopper class="h-10 w-10" />
 											</div>
 											<span class="mt-4 inline-block rounded-full bg-amber-500/10 px-3 py-1 text-xs font-bold tracking-wider text-amber-700 uppercase">
-												Annual August 14 Celebration
+												Annual August 15 Celebration
 											</span>
 											<p class="mt-2 font-serif text-2xl font-medium text-stone-900 sm:text-3xl">{spot.name}</p>
 											<p class="mt-2 max-w-md text-xs leading-relaxed text-stone-600 sm:text-sm font-light">
@@ -1041,11 +1085,11 @@
 
 									{#if hasImages}
 										<button
-											on:click={() => openLightbox(spot, activeIdx)}
+											on:click={() => openLightbox({ ...spot, gallery: photos }, photos.indexOf(activePhoto))}
 											class="inline-flex items-center space-x-1.5 rounded-xl border border-stone-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-slate-400 hover:bg-stone-50"
 										>
 											<Camera class="h-3.5 w-3.5 text-slate-500" />
-											<span>View Gallery ({spot.gallery.length} Photos)</span>
+											<span>View Gallery ({photos.length} {photos.length === 1 ? 'Photo' : 'Photos'})</span>
 										</button>
 									{/if}
 
@@ -1068,13 +1112,43 @@
 		{/if}
 	</main>
 
+	<!-- Wildlife, from the Comprehensive Land Use Plan -->
+	<section class="bg-teal-900 py-16 text-white sm:py-24">
+		<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+			<h2 class="font-serif text-3xl font-medium sm:text-4xl">Wildlife in San Pedro Bay</h2>
+			<dl class="mt-10 grid gap-10 md:grid-cols-3">
+				<div class="border-t border-white/30 pt-6">
+					<dt class="text-2xl font-semibold text-amber-300">Whale sharks</dt>
+					<dd class="mt-3 text-lg leading-relaxed">
+						They are often spotted near the port of the New Leyte Edible Oil Mill.
+					</dd>
+				</div>
+				<div class="border-t border-white/30 pt-6">
+					<dt class="text-2xl font-semibold text-amber-300">Sea turtles</dt>
+					<dd class="mt-3 text-lg leading-relaxed">
+						They are also seen in the bay.
+					</dd>
+				</div>
+				<div class="border-t border-white/30 pt-6">
+					<dt class="text-2xl font-semibold text-amber-300">Seafood</dt>
+					<dd class="mt-3 text-lg leading-relaxed">
+						The bay is rich in fish, shrimp, crabs, and oysters.
+					</dd>
+				</div>
+			</dl>
+			<p class="mt-12 text-white/85">
+				Source: Tanauan Comprehensive Land Use Plan 2025–2034.
+			</p>
+		</div>
+	</section>
+
 	<!-- ══════════════════════════════════════════════════════════════════════
 	     TOURISM RATIONALE & OFFICIAL MANDATE SECTION
 	══════════════════════════════════════════════════════════════════════ -->
 	<section id="tourism-rationale" class="border-t border-stone-200 bg-white py-16 sm:py-24">
 		<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 			<div class="text-center">
-				<div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-teal-50 p-2 text-teal-700">
+				<div class="mx-auto h-16 w-16 items-center justify-center rounded-2xl bg-teal-50 p-2 text-teal-700 {loaded['/tourist-spots-web/tourism_logo.png'] ? 'flex' : 'hidden'}">
 					<img src="/tourist-spots-web/tourism_logo.png" alt="Tanauan Seal" class="h-full w-full object-contain" />
 				</div>
 				<p class="mt-4 text-xs font-bold tracking-widest text-teal-700 uppercase">Official Municipal Statement</p>
@@ -1126,7 +1200,7 @@
 	</section>
 
 	<!-- Footer Ribbon -->
-	<div class="w-full"><img src="/tourist-spots-web/footer.png" alt="" class="h-3 w-full object-cover" /></div>
+	<div class="w-full"><img use:trackPhoto={'/tourist-spots-web/footer.png'} src="/tourist-spots-web/footer.png" alt="" class:hidden={!loaded['/tourist-spots-web/footer.png']} class="h-3 w-full object-cover" /></div>
 
 	<!-- ══════════════════════════════════════════════════════════════════════
 	     FULLSCREEN LIGHTBOX

@@ -18,6 +18,24 @@
 		}
 	];
 
+	// From the Comprehensive Land Use Plan, chapter 1
+	const churchHistory = [
+		{
+			date: '1595',
+			text: 'Devotion to Our Lady of the Assumption in Tanauan traces back to the Jesuits. It is one of the oldest Marian devotions in the province.'
+		},
+		{
+			date: '1687',
+			text: 'Jesuit missionaries had visited the settlement by this year. A church was built inside the “cuta,” the stone-walled fort.'
+		},
+		{ date: '1704', text: 'The Church of Our Lady of the Assumption was completed.' },
+		{
+			date: '1850s to 1860s',
+			text: 'Fr. Francisco de Paula Marquez enlarged the church and fortified it with watchtowers. It gave shelter during typhoons and pirate attacks.'
+		},
+		{ date: '1897', text: 'The church withstood the hurricane and tidal wave of that year.' }
+	];
+
 	const denominations = [
 		{
 			name: 'Roman Catholic',
@@ -144,6 +162,24 @@
 		</div>
 	</section>
 
+	<section class="bg-mist py-24 md:py-36">
+		<div class="mx-auto max-w-6xl px-6">
+			<h2 class="font-serif text-4xl font-bold md:text-6xl">How the church grew</h2>
+			<ol class="mt-14">
+				{#each churchHistory as item}
+					<li class="grid gap-2 border-t border-ink/20 py-7 md:grid-cols-[2fr_3fr] md:gap-12">
+						<p class="font-serif text-3xl font-bold text-lagoon">{item.date}</p>
+						<p class="text-lg leading-relaxed text-ink/80">{item.text}</p>
+					</li>
+				{/each}
+			</ol>
+			<p class="mt-8 max-w-3xl text-lg leading-relaxed text-ink/80">
+				Inside, visitors can see hand-carved wooden Stations of the Cross from the Spanish era. Only
+				two sets of this kind are known in the Philippines.
+			</p>
+		</div>
+	</section>
+
 	<section class="py-24 md:py-36">
 		<div class="mx-auto max-w-6xl px-6">
 			<h2 class="font-serif text-4xl font-bold md:text-6xl">Many congregations</h2>
@@ -173,7 +209,7 @@
 			</ol>
 			<p class="mt-14 text-ink/75">
 				Sources: Parish Archives of Our Lady of the Assumption, Municipal Planning and Development
-				Office, and PSA Eastern Visayas.
+				Office, PSA Eastern Visayas, and the Tanauan Comprehensive Land Use Plan 2025–2034.
 			</p>
 		</div>
 	</section>

@@ -46,6 +46,8 @@ static/images/*
 !static/images/accomplishments/**
 !static/images/barangays/
 !static/images/barangays/**
+!static/images/hazard-maps/
+!static/images/hazard-maps/**
 !static/HRMO/
 !static/HRMO/**
 !static/Vice-Mayor/

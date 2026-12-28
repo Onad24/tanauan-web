@@ -177,7 +177,7 @@
 					<dd class="mt-1 text-xl font-semibold">{selected.captain || 'To be updated'}</dd>
 				</div>
 				<div>
-					<dt class="text-ink/75">Estimated population</dt>
+					<dt class="text-ink/75">Population (2020 census)</dt>
 					<dd class="mt-1 text-xl font-semibold">{selected.population || 'To be updated'}</dd>
 				</div>
 			</dl>

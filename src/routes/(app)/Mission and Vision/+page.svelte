@@ -6,6 +6,33 @@
 	const vision =
 		'Tanauan by 2032, a 1st class municipality which is a premier tourism destination, education hub, and an investment haven in the province of Leyte — inhabited by a healthy and empowered citizenry living in peaceful and resilient communities; with a competitive, diversified, dynamic, and inclusive economy; a disaster-proof, quality, and adequate social support and infrastructure system; and an ecologically balanced, sustainable, and aesthetic environment — under an effective and efficient participatory and people-centered leadership with a strong political will.';
 
+	const goals = [
+		{
+			name: 'Economic development',
+			text: 'Positioning Tanauan as a competitive producer of marine and agricultural products in Leyte, driving commerce, trade, industry, and tourism.'
+		},
+		{
+			name: 'Human capital development',
+			text: 'Increasing the productive capacity and earning potential of our people through education and human capital development.'
+		},
+		{
+			name: 'Social development',
+			text: 'Enhancing access to essential social services and facilities, promoting health and well-being, and ensuring adaptability to new norms and inclusiveness.'
+		},
+		{
+			name: 'Citizens participation',
+			text: 'Encouraging active involvement from all stakeholders, including the LGU, residents, private sector, civil society, and NGOs, in the governance and development process.'
+		},
+		{
+			name: 'Environmental protection',
+			text: 'Developing and implementing policies and technologies that ensure ecological balance and sustainability.'
+		},
+		{
+			name: 'Disaster risk reduction management',
+			text: 'Promoting resilience through proactive disaster risk reduction strategies while preserving our culture and heritage.'
+		}
+	];
+
 	const values = [
 		{
 			name: 'Integrity',
@@ -85,11 +112,30 @@
 	<section class="py-24 md:py-36">
 		<div class="mx-auto grid max-w-6xl gap-8 px-6 md:grid-cols-[2fr_3fr] md:gap-20">
 			<h2 class="font-serif text-4xl font-bold md:text-6xl">Our mission</h2>
-			<p class="text-xl leading-relaxed md:text-2xl md:leading-relaxed">
-				The Municipal Government of Tanauan shall take the lead in the integration and
-				implementation of programs, projects, and activities; promote strong multi-sectoral level
-				partnerships; and mobilize resources through a strong political will and unity of purpose.
-			</p>
+			<div class="space-y-6 text-xl leading-relaxed md:text-2xl md:leading-relaxed">
+				<p>
+					The Municipal Government of Tanauan, Leyte, is dedicated to leading the integration and
+					implementation of comprehensive programs, projects, and activities. We aim to foster
+					robust multi-sectoral partnerships and effectively mobilize resources through strong
+					political will and unity of purpose.
+				</p>
+				<p>
+					Our commitment is to deliver excellent basic services and facilities that enhance the
+					quality of life for all. This will be achieved through the synergy and collaboration of
+					our people, leaders, civil society, and dedicated public servants.
+				</p>
+			</div>
+		</div>
+		<div class="mx-auto mt-20 max-w-6xl px-6 md:mt-28">
+			<h3 class="font-serif text-3xl font-bold md:text-4xl">We strive for</h3>
+			<dl class="mt-10 grid gap-x-14 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+				{#each goals as goal}
+					<div>
+						<dt class="text-xl font-semibold text-lagoon">{goal.name}</dt>
+						<dd class="mt-2 text-lg leading-relaxed text-ink/80">{goal.text}</dd>
+					</div>
+				{/each}
+			</dl>
 		</div>
 	</section>
 

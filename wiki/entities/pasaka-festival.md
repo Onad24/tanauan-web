@@ -9,10 +9,10 @@ url: /Tourism/Pasaka Festival
 
 # Pasaka Festival
 
-The **Pasaka Festival** is Tanauan's signature annual celebration. The name is derived from the **Waray word meaning "to invite,"** and honors the **Assumption of Our Lady** while commemorating Tanauan's cultural heritage. (Some heritage copy describes "Pasaka" as a term inviting progress, health, and good fortune.) It began in **1969** as a humble thanksgiving ritual and has grown into one of Eastern Visayas' most spectacular cultural events.
+The **Pasaka Festival** is Tanauan's signature annual celebration. The name is derived from the **Waray word for "assumption,"** and honors the **Assumption of Our Lady** while commemorating Tanauan's cultural heritage. It began in **1969** as a humble thanksgiving ritual and has grown into one of Eastern Visayas' most spectacular cultural events.
 
 ## When & where
-- **Every August 1–15** in Tanauan, Leyte (peak near the town fiesta on Aug 15).
+- **Every August 15** in Tanauan, Leyte, the same day as the town fiesta.
 - **55+ years** of tradition.
 
 ## Festival highlights

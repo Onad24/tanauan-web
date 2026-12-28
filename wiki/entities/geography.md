@@ -15,7 +15,7 @@ Tanauan is located in the **eastern part of Leyte**, facing the **Leyte Gulf**. 
 
 ## Land area & terrain
 
-- **Total land area:** 78.63 km² (the Demographics page cites ~78.4 km²)
+- **Total land area:** 78.41 km²
 - **Terrain:** mostly flat, with some rolling hills in the western part; both coastal and inland zones
 
 ## Administrative divisions

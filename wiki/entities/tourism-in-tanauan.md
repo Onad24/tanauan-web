@@ -11,7 +11,7 @@ url: /Tourism
 
 Tanauan, Leyte is a coastal municipality facing the Leyte Gulf that has grown into a tourism and cultural destination. Key attractions and experiences:
 
-- **[[Pasaka Festival]]** — the town's signature thanksgiving festival, every August 1–15
+- **[[Pasaka Festival]]** — the town's signature thanksgiving festival, every August 15
 - **[[Assumption of Our Lady Parish Church]]** — a 1704 Jesuit-built coral stone church
 - **[[Culture and Heritage of Tanauan]]** — heritage sites, the Balinsasayaw Singers, and traditional dances
 - **[[Traditional Products of Tanauan]]** — Binagol, moron, clay pottery, and sun-dried harvests

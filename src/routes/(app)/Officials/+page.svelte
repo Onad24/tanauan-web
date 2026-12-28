@@ -459,7 +459,7 @@
 		</div>
 	</div>
 
-	<NextPage href="/Barangays" title="Barangays" />
+	<NextPage href="/Mayors Corner" title="Mayor’s corner" />
 </div>
 
 <style>

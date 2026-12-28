@@ -112,6 +112,7 @@
 		'/Religion',
 		'/Language',
 		'/Officials',
+		'/Mayors Corner',
 		'/Barangays',
 		'/Community Hazard & Preparedness Interactive Map',
 		'/Facts and Figures',
@@ -146,6 +147,7 @@
 		{ name: 'Religion', href: '/Religion' },
 		{ name: 'Language', href: '/Language' },
 		{ name: 'Elected Officials', href: '/Officials' },
+		{ name: 'Mayor’s Corner', href: '/Mayors Corner' },
 		{ name: 'Barangays', href: '/Barangays' },
 		{ name: 'Hazard & Emergency Map', href: '/Community Hazard & Preparedness Interactive Map' },
 		{ name: 'Facts and Figures', href: '/Facts and Figures' },
@@ -608,6 +610,11 @@
 						href="/Officials"
 						class={`block rounded-lg px-3 py-2 text-[13px] transition-all duration-200 hover:bg-slate-50 hover:text-blue-900 ${$page.url.pathname === '/Officials' ? 'border-l-2 border-blue-900 bg-blue-50/50 pl-2 font-bold text-blue-900' : 'text-slate-600'}`}
 						>Elected Officials</a
+					>
+					<a
+						href="/Mayors Corner"
+						class={`block rounded-lg px-3 py-2 text-[13px] transition-all duration-200 hover:bg-slate-50 hover:text-blue-900 ${$page.url.pathname === '/Mayors Corner' ? 'border-l-2 border-blue-900 bg-blue-50/50 pl-2 font-bold text-blue-900' : 'text-slate-600'}`}
+						>Mayor’s Corner</a
 					>
 					<a
 						href="/Barangays"
@@ -1253,6 +1260,11 @@
 								href="/Officials"
 								class={`block rounded-lg px-3 py-1.5 text-[13px] transition-all hover:text-blue-900 ${$page.url.pathname === '/Officials' ? 'border-l border-blue-900 bg-blue-50/50 pl-2 font-bold text-blue-900' : 'text-slate-600'}`}
 								on:click={() => (isOpen = false)}>Elected Officials</a
+							>
+							<a
+								href="/Mayors Corner"
+								class={`block rounded-lg px-3 py-1.5 text-[13px] transition-all hover:text-blue-900 ${$page.url.pathname === '/Mayors Corner' ? 'border-l border-blue-900 bg-blue-50/50 pl-2 font-bold text-blue-900' : 'text-slate-600'}`}
+								on:click={() => (isOpen = false)}>Mayor’s Corner</a
 							>
 							<a
 								href="/Barangays"

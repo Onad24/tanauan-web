@@ -23,19 +23,32 @@
 	const windLevel = (kph) =>
 		kph < 10 ? 'Gentle coastal breeze' : kph < 25 ? 'Moderate wind' : 'Strong wind';
 
+	// Climate projections (CLUP 2025–2034, tables 15 and 16)
+	const seasons = [
+		{ name: 'December to February', temp: [26.4, 27.3, 28.2], rain: [689.5, 710.2, 754.3] },
+		{ name: 'March to May', temp: [27.8, 29.0, 30.1], rain: [342.0, 311.6, 277.4] },
+		{ name: 'June to August', temp: [28.0, 29.1, 30.2], rain: [568.7, 622.7, 679.6] },
+		{ name: 'September to November', temp: [27.7, 28.7, 29.6], rain: [725.5, 779.2, 867.0] }
+	];
+	const extremes = [
+		{ name: 'Days hotter than 35°C', days: ['52', '1,398', '2,495'] },
+		{ name: 'Days with more than 150 mm of rain', days: ['1', '10', '15'] },
+		{ name: 'Dry days, with less than 2.5 mm of rain', days: ['6,874', '5,199', '5,475'] }
+	];
+
 	const months = [
-		{ name: 'January', temp: 26.5, rain: 234, humidity: 86 },
-		{ name: 'February', temp: 26.8, rain: 178, humidity: 84 },
-		{ name: 'March', temp: 27.2, rain: 120, humidity: 81 },
-		{ name: 'April', temp: 28.1, rain: 98, humidity: 79 },
-		{ name: 'May', temp: 28.6, rain: 112, humidity: 80 },
-		{ name: 'June', temp: 28.3, rain: 152, humidity: 83 },
-		{ name: 'July', temp: 27.9, rain: 198, humidity: 85 },
-		{ name: 'August', temp: 28.0, rain: 190, humidity: 86 },
-		{ name: 'September', temp: 27.6, rain: 220, humidity: 87 },
-		{ name: 'October', temp: 27.2, rain: 245, humidity: 88 },
-		{ name: 'November', temp: 26.9, rain: 280, humidity: 89 },
-		{ name: 'December', temp: 26.6, rain: 310, humidity: 90 }
+		{ name: 'January', temp: 26.5, rain: 234, humidity: 83 },
+		{ name: 'February', temp: 26.8, rain: 178, humidity: 81 },
+		{ name: 'March', temp: 27.2, rain: 120, humidity: 80 },
+		{ name: 'April', temp: 28.1, rain: 98, humidity: 80 },
+		{ name: 'May', temp: 28.6, rain: 112, humidity: 78 },
+		{ name: 'June', temp: 28.3, rain: 152, humidity: 78 },
+		{ name: 'July', temp: 27.9, rain: 198, humidity: 78 },
+		{ name: 'August', temp: 28.0, rain: 190, humidity: 76 },
+		{ name: 'September', temp: 27.6, rain: 220, humidity: 77 },
+		{ name: 'October', temp: 27.2, rain: 245, humidity: 79 },
+		{ name: 'November', temp: 26.9, rain: 280, humidity: 81 },
+		{ name: 'December', temp: 26.6, rain: 310, humidity: 83 }
 	];
 </script>
 
@@ -128,7 +141,7 @@
 				</p>
 			</div>
 			<dl class="mt-16 grid gap-10 sm:grid-cols-3">
-				{#each [['27.5°C', 'average temperature'], ['2,337 mm', 'rain in a year'], ['85%', 'mean humidity']] as [value, label]}
+				{#each [['27.5°C', 'average temperature'], ['2,337 mm', 'rain in a year'], ['79%', 'mean humidity']] as [value, label]}
 					<div class="flex flex-col-reverse justify-end">
 						<dt class="mt-2 text-lg">{label}</dt>
 						<dd class="font-serif text-5xl font-bold text-lagoon">{value}</dd>
@@ -178,7 +191,81 @@
 			</table>
 			<p class="mt-8 text-ink/75">
 				Source: PAGASA Agrometeorological and Climatological Records for Region VIII (Eastern
-				Visayas).
+				Visayas). Humidity is from the Tanauan Comprehensive Land Use Plan 2025–2034.
+			</p>
+		</div>
+	</section>
+
+	<section class="bg-deep py-24 text-white md:py-36">
+		<div class="mx-auto max-w-6xl px-6">
+			<h2 class="font-serif text-4xl font-bold md:text-6xl">A hotter, wetter future</h2>
+			<p class="mt-6 max-w-2xl text-lg leading-relaxed">
+				Every season is expected to get warmer. Rain is expected to increase except from March to
+				May, which should become drier.
+			</p>
+
+			{#snippet outlook(caption, first, rows)}
+				<div class="mt-14">
+					<table class="w-full text-left tabular-nums md:text-lg">
+						<caption class="pb-5 text-left text-2xl font-semibold text-gold">{caption}</caption>
+						<thead class="text-sm text-white/80 md:text-base">
+							<tr>
+								<th scope="col" class="pb-3 font-medium">{first}</th>
+								<th scope="col" class="pb-3 pl-3 text-right align-bottom font-medium">1971–2000</th>
+								<th scope="col" class="pb-3 pl-3 text-right align-bottom font-medium">2020s</th>
+								<th scope="col" class="pb-3 pl-3 text-right align-bottom font-medium">2050s</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each rows as row}
+								<tr class="border-t border-white/25">
+									<th scope="row" class="py-3.5 font-semibold">{row.name}</th>
+									{#each row.values as value}
+										<td class="py-3.5 pl-3 text-right">{value}</td>
+									{/each}
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+			{/snippet}
+
+			{@render outlook(
+				'Average temperature',
+				'Season',
+				seasons.map((s) => ({ name: s.name, values: s.temp.map((t) => `${t.toFixed(1)}°C`) }))
+			)}
+			{@render outlook(
+				'Total rainfall in millimeters',
+				'Season',
+				seasons.map((s) => ({ name: s.name, values: s.rain.map((r) => r.toFixed(1)) }))
+			)}
+			{@render outlook(
+				'Extreme days in each 30-year period',
+				'Kind of day',
+				extremes.map((e) => ({ name: e.name, values: e.days }))
+			)}
+
+			<dl class="mt-20 grid gap-12 md:grid-cols-2 md:gap-20">
+				<div>
+					<dt class="text-2xl font-semibold text-gold">Sea level</dt>
+					<dd class="mt-3 text-lg leading-relaxed">
+						The sea east of Leyte and Samar rose 4.5 to 5 mm a year from 1993 to 2015. If emissions
+						stay high, it could be about 20 cm higher by the end of the century.
+					</dd>
+				</div>
+				<div>
+					<dt class="text-2xl font-semibold text-gold">Typhoons</dt>
+					<dd class="mt-3 text-lg leading-relaxed">
+						About as many typhoons are expected to make landfall as before, but slightly more of
+						them will be very strong, with winds above 170 km/h.
+					</dd>
+				</div>
+			</dl>
+			<p class="mt-16 max-w-3xl leading-relaxed text-white/80">
+				Source: climate projections in the Tanauan Comprehensive Land Use Plan 2025–2034. The
+				extreme days assume medium emissions; in that table, the 2020s cover 2006–2035 and the 2050s
+				cover 2036–2065.
 			</p>
 		</div>
 	</section>

@@ -265,7 +265,7 @@
 		},
 		{
 			name: 'Pasaka Festival',
-			text: 'Named after the Waray word meaning “to invite”, and held every August 1 to 15 in honor of Our Lady of the Assumption.',
+			text: 'Named after the Waray word for “assumption”, and held every August 15 in honor of Our Lady of the Assumption.',
 			image: '/Tourism/pasaka/665342580_3134866316904724_7322023335565184051_n.jpg',
 			alt: 'Pasaka Festival dancers in green and gold costumes',
 			href: '/Tourism/Pasaka Festival',
@@ -710,7 +710,7 @@
 						<a
 							href="/Mayors Corner"
 							class="mt-4 inline-block rounded-full bg-lagoon px-5 py-2.5 font-semibold text-white transition-colors hover:bg-deep"
-							>Read the mayor’s message</a
+							>Meet the mayor</a
 						>
 					</div>
 				</section>

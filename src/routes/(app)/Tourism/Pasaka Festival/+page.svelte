@@ -375,7 +375,7 @@
 					class="font-inter mt-6 space-y-3 text-base leading-relaxed text-stone-600 sm:mt-8 sm:space-y-4 sm:text-lg md:space-y-6"
 				>
 					<p>
-						The Pasaka Festival, derived from the Waray word meaning "to invite," is an annual
+						The Pasaka Festival, derived from the Waray word for "assumption," is an annual
 						celebration that pays homage to Assumption of Our Lady and commemorates the rich
 						cultural heritage of Tanauan, Leyte.
 					</p>
@@ -412,7 +412,7 @@
 						<div>
 							<p class="font-inter text-xs font-medium text-stone-500 sm:text-sm">When</p>
 							<p class="font-inter text-sm font-semibold text-stone-900 sm:text-base">
-								Every August 1-15
+								Every August 15
 							</p>
 						</div>
 					</div>

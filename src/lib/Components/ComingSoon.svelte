@@ -3,6 +3,10 @@
 	import { onMount } from 'svelte';
 	import { gsap } from 'gsap';
 
+	export let title = 'Stay Tuned for More Updates!';
+	export let message =
+		'This department’s page is currently being built. Our team is working hard to bring you detailed information and services soon.';
+
 	onMount(() => {
 		gsap.from('.fade-in', {
 			opacity: 0,
@@ -29,11 +33,10 @@
 	</div>
 
 	<h1 class="fade-in mb-3 text-2xl font-bold text-blue-800 md:text-3xl">
-		Stay Tuned for More Updates!
+		{title}
 	</h1>
 	<p class="fade-in max-w-md text-gray-600">
-		This department’s page is currently being built. Our team is working hard to bring you detailed
-		information and services soon.
+		{message}
 	</p>
 
 	<div class="fade-in mt-6 flex gap-4">

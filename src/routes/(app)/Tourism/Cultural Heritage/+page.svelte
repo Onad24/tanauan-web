@@ -423,7 +423,7 @@
 						Our Lady of the Assumption.
 					</p>
 					<p class="body-text">
-						The word "Pasaka" is a Waray term meaning to invite progress, health, and good fortune.
+						The name "Pasaka" comes from the Waray word for "assumption."
 						The festival is a spectacular showcase of street dancing, elaborate costumes, and
 						rhythmic drumbeats that tell the story of the town's rich culture, resilience, and
 						faith.
@@ -790,6 +790,54 @@
 					</div>
 				</div>
 			</div>
+		</div>
+	</section>
+
+	<!-- From the Comprehensive Land Use Plan. No photos of these are available yet. -->
+	<section class="bg-white py-20 md:py-28">
+		<div class="container">
+			<h2 class="text-4xl font-bold text-[#1e3a5f] md:text-5xl">More traditions and treasures</h2>
+			<dl class="mt-12 grid gap-10 md:grid-cols-2 md:gap-x-16">
+				<div class="border-t border-stone-300 pt-6">
+					<dt class="text-2xl font-semibold text-[#1e3a5f]">Tinikling</dt>
+					<dd class="mt-3 text-lg leading-relaxed text-stone-700">
+						Professor Agustin el O’ Mora of nearby Palo said that the national dance and its music came from Tanauan.
+					</dd>
+				</div>
+				<div class="border-t border-stone-300 pt-6">
+					<dt class="text-2xl font-semibold text-[#1e3a5f]">The Tanauan Hymn</dt>
+					<dd class="mt-3 text-lg leading-relaxed text-stone-700">
+						Danny Basas, musical director of the Balinsasayaw Singers, composed what is now the town’s official hymn.
+					</dd>
+				</div>
+				<div class="border-t border-stone-300 pt-6">
+					<dt class="text-2xl font-semibold text-[#1e3a5f]">Santa Cruz de Mayo</dt>
+					<dd class="mt-3 text-lg leading-relaxed text-stone-700">
+						Every year, groups across the town hold three nights of prayer and singing that end in a feast.
+					</dd>
+				</div>
+				<div class="border-t border-stone-300 pt-6">
+					<dt class="text-2xl font-semibold text-[#1e3a5f]">Stations of the Cross</dt>
+					<dd class="mt-3 text-lg leading-relaxed text-stone-700">
+						The parish church keeps carved wooden Stations of the Cross from the Spanish era. Only two sets of this kind are known in the Philippines.
+					</dd>
+				</div>
+				<div class="border-t border-stone-300 pt-6">
+					<dt class="text-2xl font-semibold text-[#1e3a5f]">The saint at the seashore</dt>
+					<dd class="mt-3 text-lg leading-relaxed text-stone-700">
+						Legend says Our Lady of the Assumption appeared at the seashore during a severe storm in the 17th century and stopped a tidal wave from reaching the town.
+					</dd>
+				</div>
+				<div class="border-t border-stone-300 pt-6">
+					<dt class="text-2xl font-semibold text-[#1e3a5f]">Pottery and weaving</dt>
+					<dd class="mt-3 text-lg leading-relaxed text-stone-700">
+						Canramos is known for its potters and as a source of clay. Mat weaving is another traditional craft of the town.
+					</dd>
+				</div>
+			</dl>
+			<p class="mt-12 text-stone-600">
+				Source: Tanauan Comprehensive Land Use Plan 2025–2034.
+			</p>
 		</div>
 	</section>
 </div>

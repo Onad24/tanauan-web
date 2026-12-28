@@ -635,6 +635,42 @@
 		</div>
 	</section>
 
+	<!-- From the Comprehensive Land Use Plan. No photos of these are available yet. -->
+	<section class="bg-white py-20 md:py-24">
+		<div class="site-container">
+			<h2 class="head-title">Also made in Tanauan</h2>
+			<dl class="mt-10 grid gap-10 md:grid-cols-2 md:gap-x-16">
+				<div class="border-t border-stone-300 pt-6">
+					<dt class="text-2xl font-semibold text-stone-900">Virgin coconut oil</dt>
+					<dd class="mt-3 text-lg leading-relaxed text-stone-700">
+						Made from local coconuts, and one of the products the town is recognized for.
+					</dd>
+				</div>
+				<div class="border-t border-stone-300 pt-6">
+					<dt class="text-2xl font-semibold text-stone-900">Bahalina tuba</dt>
+					<dd class="mt-3 text-lg leading-relaxed text-stone-700">
+						A local wine made by fermenting coconut sap. It goes well with lechon.
+					</dd>
+				</div>
+				<div class="border-t border-stone-300 pt-6">
+					<dt class="text-2xl font-semibold text-stone-900">Sarungsong</dt>
+					<dd class="mt-3 text-lg leading-relaxed text-stone-700">
+						A native delicacy, made in town along with binagol and moron.
+					</dd>
+				</div>
+				<div class="border-t border-stone-300 pt-6">
+					<dt class="text-2xl font-semibold text-stone-900">Brooms, bolos, and plows</dt>
+					<dd class="mt-3 text-lg leading-relaxed text-stone-700">
+						Local makers also produce soft brooms, bolo knives, plows, and ceramics.
+					</dd>
+				</div>
+			</dl>
+			<p class="mt-12 text-stone-600">
+				Source: Tanauan Comprehensive Land Use Plan 2025–2034.
+			</p>
+		</div>
+	</section>
+
 	<!-- ═══════════════════════════════════════════════════════════════════ -->
 	<!-- 6. APPETIZING PULL QUOTE SECTION                                   -->
 	<!-- ═══════════════════════════════════════════════════════════════════ -->

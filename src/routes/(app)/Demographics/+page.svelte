@@ -84,6 +84,81 @@
 		}
 	];
 
+	// Every barangay: 2020 census count and average yearly growth (CLUP 2025–2034, table 2)
+	const barangays = [
+		{ name: 'Ada', pop: 402, rate: 1.76 },
+		{ name: 'Amanluran', pop: 471, rate: 0.59 },
+		{ name: 'Arado', pop: 371, rate: 0.64 },
+		{ name: 'Atipolo', pop: 858, rate: 2.28 },
+		{ name: 'Balud', pop: 267, rate: 0.4 },
+		{ name: 'Bangon', pop: 832, rate: 0.86 },
+		{ name: 'Bantagan', pop: 429, rate: 0 },
+		{ name: 'Baras', pop: 429, rate: 0.7 },
+		{ name: 'Binolo', pop: 414, rate: 2.45 },
+		{ name: 'Binongto-an', pop: 513, rate: -0.37 },
+		{ name: 'Bislig', pop: 2103, rate: -8.56 },
+		{ name: 'Buntay', pop: 942, rate: -1.7 },
+		{ name: 'Cabalagnan', pop: 477, rate: 0.72 },
+		{ name: 'Cabarasan Guti', pop: 407, rate: 0.47 },
+		{ name: 'Cabonga-an', pop: 376, rate: 4.43 },
+		{ name: 'Cabuynan', pop: 3070, rate: -1.82 },
+		{ name: 'Cahumayhumayan', pop: 836, rate: -1 },
+		{ name: 'Calogcog', pop: 1163, rate: 4.12 },
+		{ name: 'Calsadahay', pop: 935, rate: 1.28 },
+		{ name: 'Camire', pop: 598, rate: 1.58 },
+		{ name: 'Canbalisara', pop: 706, rate: 1.85 },
+		{ name: 'Canramos', pop: 3320, rate: -1.88 },
+		{ name: 'Catigbian', pop: 213, rate: -7.28 },
+		{ name: 'Catmon', pop: 1146, rate: 5.67 },
+		{ name: 'Cogon', pop: 731, rate: 3.49 },
+		{ name: 'Guindag-an', pop: 902, rate: -2.75 },
+		{ name: 'Guingauan', pop: 622, rate: 0.45 },
+		{ name: 'Hilagpad', pop: 402, rate: 7.35 },
+		{ name: 'Kiling', pop: 1166, rate: -0.2 },
+		{ name: 'Lapay', pop: 702, rate: 1.53 },
+		{ name: 'Licod', pop: 1169, rate: -2.31 },
+		{ name: 'Limbuhan Daku', pop: 605, rate: 3.49 },
+		{ name: 'Limbuhan Guti', pop: 788, rate: 4.07 },
+		{ name: 'Linao', pop: 489, rate: 2.79 },
+		{ name: 'Magay', pop: 728, rate: 4.64 },
+		{ name: 'Maghulod', pop: 533, rate: 2.64 },
+		{ name: 'Malaguicay', pop: 1193, rate: 0.87 },
+		{ name: 'Maribi', pop: 1343, rate: 7.18 },
+		{ name: 'Mohon', pop: 1147, rate: -1.63 },
+		{ name: 'Pago', pop: 3989, rate: 19.18 },
+		{ name: 'Pasil', pop: 410, rate: 4.02 },
+		{ name: 'Picas', pop: 717, rate: -0.52 },
+		{ name: 'Sacme', pop: 2068, rate: 32.3 },
+		{ name: 'Salvador', pop: 1259, rate: 0.6 },
+		{ name: 'San Isidro', pop: 966, rate: -0.26 },
+		{ name: 'San Miguel', pop: 1351, rate: -1.36 },
+		{ name: 'San Roque', pop: 3541, rate: -7.13 },
+		{ name: 'San Victor', pop: 1158, rate: -0.02 },
+		{ name: 'Santa Cruz', pop: 732, rate: -2.36 },
+		{ name: 'Santa Elena', pop: 1234, rate: 0.71 },
+		{ name: 'Santo Niño', pop: 3747, rate: 1.15 },
+		{ name: 'Solano', pop: 572, rate: 0.22 },
+		{ name: 'Talolora', pop: 851, rate: 2.47 },
+		{ name: 'Tugop', pop: 1062, rate: 1.08 }
+	];
+	const orders = {
+		name: { label: 'A to Z', compare: (a, b) => a.name.localeCompare(b.name) },
+		pop: { label: 'Most people', compare: (a, b) => b.pop - a.pop },
+		rate: { label: 'Fastest growth', compare: (a, b) => b.rate - a.rate }
+	};
+	let order = $state('pop');
+	let search = $state('');
+	let showAll = $state(false);
+	const plain = (text) =>
+		text
+			.normalize('NFD')
+			.replace(/[^a-z0-9]/gi, '')
+			.toLowerCase();
+	let matches = $derived(
+		barangays.filter((b) => plain(b.name).includes(plain(search))).toSorted(orders[order].compare)
+	);
+	let listed = $derived(showAll || search.trim() ? matches : matches.slice(0, 10));
+
 	const ages = [
 		{ label: '0–14 years', count: '18,420', pct: 32.1, fill: 'bg-[#6bb8c6]' },
 		{ label: '15–64 years', count: '35,450', pct: 61.7, fill: 'bg-chart' },
@@ -375,6 +450,90 @@
 					</ul>
 				</div>
 			</div>
+		</div>
+	</section>
+
+	<section class="py-24 md:py-36">
+		<div class="mx-auto max-w-6xl px-6">
+			<h2 class="font-serif text-4xl font-bold md:text-6xl">All 54 barangays</h2>
+			<div class="mt-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+				<label class="block md:w-80">
+					<span class="font-medium">Find a barangay</span>
+					<input
+						type="search"
+						bind:value={search}
+						class="mt-2 block w-full rounded-lg border border-ink/50 bg-white px-4 py-3 text-lg focus:border-lagoon focus:ring-2 focus:ring-lagoon focus:outline-none"
+					/>
+				</label>
+				<div class="flex flex-wrap gap-2" role="group" aria-label="Sort the barangays">
+					{#each Object.entries(orders) as [key, { label }]}
+						<button
+							type="button"
+							onclick={() => (order = key)}
+							aria-pressed={order === key}
+							class="cursor-pointer rounded-lg px-4 py-2.5 font-medium transition-colors {order ===
+							key
+								? 'bg-lagoon text-white'
+								: 'bg-mist hover:bg-[#cfe1e3]'}">{label}</button
+						>
+					{/each}
+				</div>
+			</div>
+			{#if listed.length}
+				<table class="mt-10 w-full text-left text-lg tabular-nums">
+					<thead class="text-base text-ink/75">
+						<tr>
+							<th scope="col" class="pb-3 font-medium">Barangay</th>
+							<th scope="col" class="pb-3 text-right font-medium">People</th>
+							<th scope="col" class="pb-3 pl-4 text-right font-medium">Growth per year</th>
+						</tr>
+					</thead>
+					<tbody>
+						{#each listed as item (item.name)}
+							<tr class="border-t border-ink/15">
+								<th scope="row" class="py-3.5 font-semibold">{item.name}</th>
+								<td class="py-3.5 text-right">{number(item.pop)}</td>
+								<td class="py-3.5 pl-4 text-right {item.rate < 0 ? 'text-[#a33f20]' : ''}"
+									>{percent(item.rate)}</td
+								>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			{:else}
+				<p class="mt-10 text-lg">
+					No barangay matches “{search}”. Check the spelling and try again.
+				</p>
+			{/if}
+			{#if !search.trim()}
+				<button
+					type="button"
+					onclick={() => (showAll = !showAll)}
+					class="mt-8 cursor-pointer rounded-lg bg-lagoon px-6 py-3 font-medium text-white transition-colors hover:bg-deep"
+					>{showAll ? 'Show only 10' : 'Show all 54'}</button
+				>
+			{/if}
+		</div>
+	</section>
+
+	<section class="bg-lagoon py-24 text-white md:py-36">
+		<div class="mx-auto max-w-6xl px-6">
+			<h2 class="font-serif text-4xl font-bold md:text-6xl">Literacy and poverty</h2>
+			<dl class="mt-14 grid gap-14 md:grid-cols-2 md:gap-20">
+				<div class="flex flex-col-reverse justify-end">
+					<dt class="mt-4 max-w-md text-lg leading-relaxed">
+						of the 42,107 people aged 10 and over can read and write a simple message
+					</dt>
+					<dd class="font-serif text-6xl font-bold text-gold md:text-8xl">99%</dd>
+				</div>
+				<div class="flex flex-col-reverse justify-end">
+					<dt class="mt-4 max-w-md text-lg leading-relaxed">
+						households across the 54 barangays are counted as poor
+					</dt>
+					<dd class="font-serif text-6xl font-bold text-gold md:text-8xl">4,071</dd>
+				</div>
+			</dl>
+			<p class="mt-14 leading-relaxed">Source: Tanauan Comprehensive Land Use Plan 2025–2034.</p>
 		</div>
 	</section>
 

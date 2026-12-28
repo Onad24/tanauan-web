@@ -74,10 +74,22 @@
 				'The adjacent town of Tolosa, once part of Tanauan, gained its autonomy through a petition to the Spanish government.'
 		},
 		{
+			year: '1850s',
+			title: 'A Fortified Church',
+			content:
+				'In the 1850s and 1860s, Fr. Francisco de Paula Marquez enlarged the church and fortified it with watchtowers. It sheltered townspeople during typhoons and pirate attacks.'
+		},
+		{
 			year: '1906',
 			title: 'Rise of Intellectuals',
 			content:
 				"Don Jaime C. de Veyra became the first Filipino Governor of Leyte, cementing Tanauan's reputation as the 'Cradle of Intellectuals' (Bungto Han Kamag-araman)."
+		},
+		{
+			year: '1943',
+			title: 'The Town Burns',
+			content:
+				'Guerrillas burned part of the town so Japanese forces could not make full use of it. The municipal building, its records, and large Spanish-style houses along Calle Real were lost.'
 		},
 		{
 			year: '1944',
@@ -111,12 +123,23 @@
 			name: 'Don Jaime C. de Veyra',
 			title: 'First Filipino Governor of Leyte',
 			achievements:
-				'Philippine Commission member, Resident Commissioner to Washington D.C., National Researcher'
+				'Philippine Commission member, Resident Commissioner to Washington D.C., National Researcher, and Director of the Institute of National Language from 1937 to 1941'
+		},
+		{
+			name: 'Pastor Navarro, Juan de Veyra, and Honorio Lopez',
+			title: 'Governors of Leyte',
+			achievements: 'Three more leaders from Tanauan who served the province'
 		},
 		{
 			name: 'Aleja de la Cruz',
 			title: 'Pioneer in Education',
 			achievements: "Known as 'Manang Elek', she paved the way for education in Tanauan"
+		},
+		{
+			name: 'Maria M. Lobiano',
+			title: 'Honored Scholar',
+			achievements:
+				'Received a unique award for studiousness, progress, and conduct at Colegio de la Concordia in Manila'
 		},
 		{
 			name: 'Florencia Espina',
@@ -650,8 +673,9 @@
 					<p>
 						Following General Douglas MacArthur's iconic landing on Red Beach in Palo on October 20,
 						1944, Tanauan became a crucial strategic site. The US Sixth Army established its
-						headquarters here, and a vital airfield was constructed. The 312th Bombardment Group
-						also operated in the area.
+						headquarters here, and a vital airfield was built in November. The 312th Bombardment
+						Group used it until February 1945, and the 433rd Troop Carrier Group until May 1945.
+						It was later abandoned, and little or no trace of it remains.
 					</p>
 					<p>
 						Mayor Pedro A. Villegas and his Secretary Janario Perez refused to serve Japanese

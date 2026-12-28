@@ -1,16 +1,7 @@
 import { json } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
 
-export async function GET() {
-	try {
-		const key = env.OPENROUTER_API_KEY || env.GEMINI_API_KEY;
-		if (!key) {
-			return json({ error: 'API key not configured' }, { status: 500 });
-		}
-
-		return json({ key });
-	} catch (error) {
-		console.error('Error retrieving API key:', error);
-		return json({ error: 'Failed to retrieve API key' }, { status: 500 });
-	}
+// This address used to return the chatbot's secret API key to anyone who opened it.
+// The key must stay on the server: the chatbot uses /api/chat instead.
+export function GET() {
+	return json({ error: 'Not found' }, { status: 404 });
 }

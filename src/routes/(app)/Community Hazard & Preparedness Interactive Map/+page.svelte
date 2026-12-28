@@ -17,6 +17,58 @@
 			name: 'Population density',
 			desc: 'Barangay population matrix, heat zones, and demographic spread',
 			url: '/Population/index.html'
+		},
+		{
+			name: 'Flood',
+			desc: 'Low, moderate, and high flood areas',
+			url: '/images/hazard-maps/flood.webp',
+			width: 2274,
+			height: 1564,
+			about:
+				'Red areas can flood more than 1 meter deep, purple areas 0.5 to 1 meter, and yellow areas less than 0.5 meters.',
+			source: 'Mines and Geosciences Bureau'
+		},
+		{
+			name: 'Landslide',
+			desc: 'Slopes that can give way in heavy rain',
+			url: '/images/hazard-maps/landslide.webp',
+			width: 2274,
+			height: 1547,
+			about:
+				'Red slopes have a high chance of a landslide after heavy rain, and purple slopes a moderate one. Brown marks where loose soil and rock can flow downhill.',
+			source: 'Mines and Geosciences Bureau'
+		},
+		{
+			// Hidden until the corrected map is provided.
+			hidden: true,
+			name: 'Storm surge',
+			desc: 'Coast that a surge can flood',
+			url: '/images/hazard-maps/storm-surge.webp',
+			width: 2274,
+			height: 1557,
+			about:
+				'Red marks the coast where a storm surge can bring water more than 1 meter and up to 4 meters deep.',
+			source: 'PAGASA'
+		},
+		{
+			name: 'Liquefaction',
+			desc: 'Ground that can soften in an earthquake',
+			url: '/images/hazard-maps/liquefaction.webp',
+			width: 2274,
+			height: 1566,
+			about:
+				'In a strong earthquake, wet and loose ground can behave like liquid. Red areas have a high chance of this, and purple areas a moderate one.',
+			source: 'PHIVOLCS'
+		},
+		{
+			name: 'Ground shaking',
+			desc: 'Expected strength of a strong earthquake',
+			url: '/images/hazard-maps/ground-shaking.webp',
+			width: 2663,
+			height: 1611,
+			about:
+				'All of Tanauan is rated high, with shaking of up to Intensity VII on the PHIVOLCS earthquake scale. This map also names every barangay.',
+			source: 'PHIVOLCS'
 		}
 	];
 	let active = $state(maps[0]);
@@ -82,28 +134,58 @@
 	<section class="bg-lagoon py-20 text-white md:py-28">
 		<div class="mx-auto max-w-7xl px-6">
 			<h2 class="font-serif text-4xl font-bold md:text-6xl">The maps</h2>
-			<div class="mt-10 grid gap-2 md:grid-cols-3" role="group" aria-label="Choose a map">
-				{#each maps as map}
+			<div
+				class="mt-10 grid grid-cols-2 gap-2 lg:grid-cols-4"
+				role="group"
+				aria-label="Choose a map"
+			>
+				{#each maps.filter((m) => !m.hidden) as map}
 					<button
 						type="button"
 						onclick={() => (active = map)}
 						aria-pressed={active.url === map.url}
-						class="cursor-pointer rounded-lg px-5 py-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold {active.url ===
+						class="flex cursor-pointer flex-col justify-start rounded-lg px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold md:px-5 md:py-4 {active.url ===
 						map.url
 							? 'bg-white text-ink'
 							: 'hover:bg-white/10'}"
 					>
-						<span class="block text-xl font-semibold">{map.name}</span>
-						<span class="mt-1 block leading-snug">{map.desc}</span>
+						<span class="block text-lg font-semibold md:text-xl">{map.name}</span>
+						<span class="mt-1 hidden leading-snug md:block">{map.desc}</span>
 					</button>
 				{/each}
 			</div>
-			<iframe
-				src={active.url}
-				allow="fullscreen"
-				title="{active.name} map of Tanauan"
-				class="mt-4 h-[75vh] min-h-[28rem] w-full rounded-lg border-0 bg-white"
-			></iframe>
+			{#if active.about}
+				<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+				<div
+					class="mt-4 overflow-x-auto rounded-lg bg-white p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold md:p-6"
+					role="region"
+					aria-label="{active.name} map"
+					tabindex="0"
+				>
+					{#key active.url}
+						<img
+							src={active.url}
+							width={active.width}
+							height={active.height}
+							alt="{active.name} map of Tanauan. {active.about}"
+							class="h-auto w-full max-w-none min-w-[44rem]"
+						/>
+					{/key}
+				</div>
+				<p class="mt-3 md:hidden">Swipe sideways to see the whole map and its legend.</p>
+				<p class="mt-6 max-w-3xl text-lg leading-relaxed" aria-live="polite">
+					{active.about}
+					Hazard data from {active.source}, published in the Tanauan Comprehensive Land Use Plan
+					2025–2034.
+				</p>
+			{:else}
+				<iframe
+					src={active.url}
+					allow="fullscreen"
+					title="{active.name} map of Tanauan"
+					class="mt-4 h-[75vh] min-h-[28rem] w-full rounded-lg border-0 bg-white"
+				></iframe>
+			{/if}
 			<div class="mt-6 flex flex-col gap-6 md:flex-row md:justify-between md:gap-16">
 				<p class="max-w-3xl leading-relaxed">
 					All hazard indicators and routes shown are configured by the Tanauan Local Planning and

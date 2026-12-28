@@ -15,7 +15,7 @@
 ## Culture & Tourism
 - [[History of Tanauan]] — est. 1701, the name "tan-awan," founding families, WWII.
 - [[Culture and Heritage of Tanauan]] — heritage sites, Balinsasayaw Singers, pottery.
-- [[Pasaka Festival]] — August 1–15 thanksgiving festival since 1969.
+- [[Pasaka Festival]] — August 15 thanksgiving festival since 1969.
 - [[Traditional Products of Tanauan]] — Binagol, moron, clay pottery.
 - [[Skimboarding in Tanauan]] — top skimboarding destination; Santo Niño Beach.
 - [[Tourism in Tanauan]] — overview of the town's tourism identity.

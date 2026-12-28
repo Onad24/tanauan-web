@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { fade, fly, slide } from 'svelte/transition';
 	import { gsap } from 'gsap';
-	import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
+	import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 	gsap.registerPlugin(ScrollTrigger);
 
@@ -80,7 +80,7 @@
 			year: '2023',
 			title: 'Community Growth',
 			description:
-				'Local skimboarding community grows to over 500 active riders with organized training programs. Tanauan earns its reputation as the "Skimboarding Capital of Eastern Visayas."',
+				'Local skimboarding community grows to over 500 active riders with organized training programs. Tanauan earns its reputation as the "Skimboarding Capital of the Philippines."',
 			img: '/Tourism/skimboarding/Screenshot%202026-04-07%20083255.JPG'
 		},
 		{
@@ -1190,6 +1190,26 @@
 					</div>
 				{/each}
 			</div>
+		</div>
+	</section>
+
+	<!-- ==================== YEARLY EVENTS SECTION ==================== -->
+	<section class="bg-[#0C4A6E] py-24 text-white md:py-32">
+		<div class="mx-auto max-w-6xl px-6">
+			<h2 class="font-display text-5xl tracking-wide md:text-6xl lg:text-7xl">YEARLY EVENTS</h2>
+			<p class="mt-6 max-w-2xl text-lg leading-relaxed">
+				Tanauan holds skimboarding events twice a year. The bay has kiosks, cottages, and places to
+				stay, with facilities for boating and swimming.
+			</p>
+			<ul class="mt-12 grid gap-10 md:grid-cols-2">
+				<li class="border-t border-white/30 pt-6 text-3xl font-bold md:text-4xl">Easter Sunday</li>
+				<li class="border-t border-white/30 pt-6 text-3xl font-bold md:text-4xl">
+					Last week of December
+				</li>
+			</ul>
+			<p class="mt-12 text-white/85">
+				Source: Tanauan Comprehensive Land Use Plan 2025–2034.
+			</p>
 		</div>
 	</section>
 
