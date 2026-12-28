@@ -12,7 +12,6 @@
 	import flagPhoto from '$lib/home/photos/flag.webp';
 	import hopePhoto from '$lib/home/photos/hope.webp';
 	import { page } from '$app/stores';
-	import { dev } from '$app/environment';
 	import { drift } from '$lib/municipality/motion.js';
 
 	let { data } = $props();
@@ -27,7 +26,7 @@
 	// The page takes a light tint from the time of day in Tanauan
 	const holiday = holidayAt($page.url);
 	const theme = themes[holiday];
-	const canPreview = dev || $page.url.searchParams.has('theme');
+	const canPreview = $page.url.hostname === 'localhost' || $page.url.searchParams.has('theme');
 	const timeOfDay = scenes[sceneAt(manilaMinutes())].id;
 
 	onMount(() => {
