@@ -455,8 +455,8 @@ export const facts = {
 	},
 	treasurer: {
 		title: "Municipal Treasurer's Office",
-		head: 'Restituta C. Cavite',
-		position: 'Department Head',
+		head: 'Robert T. Prisno',
+		position: 'Acting Municipal Treasurer',
 		about: [
 			[
 				'Vision',

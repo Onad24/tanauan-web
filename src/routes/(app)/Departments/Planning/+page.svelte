@@ -1,6 +1,7 @@
 <script>
 	import { onMount } from 'svelte';
 	import { getDeptDefaults, mergeOfficeData } from '$lib/deptDefaults';
+	import Route from '$lib/offices/mswdo/Route.svelte';
 	import Drawn from '$lib/offices/planning/Drawn.svelte';
 	import Model from '$lib/offices/planning/Model.svelte';
 	import Clearance from '$lib/offices/planning/Clearance.svelte';
@@ -8,6 +9,7 @@
 	import Change from '$lib/offices/planning/Change.svelte';
 	import LandUseMap from '$lib/offices/planning/LandUseMap.svelte';
 	import People from '$lib/offices/planning/People.svelte';
+	import { requests } from '$lib/offices/planning/content.js';
 	import { enter, words } from '$lib/offices/planning/reveal.js';
 
 	let { data } = $props();
@@ -89,6 +91,7 @@
 	<Model title={office.officeName} tagline={office.tagline} />
 	<Clearance />
 	<Checklist {forms} />
+	<Route chosen="more" book={requests} place={schedule.location ?? 'Tanauan Municipal Hall'} />
 	<Change />
 	<LandUseMap />
 	<People mandates={office.mandates} />

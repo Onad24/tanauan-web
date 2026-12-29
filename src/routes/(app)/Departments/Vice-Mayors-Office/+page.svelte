@@ -1,35 +1,28 @@
 <script>
-	import OfficeTemplate from '$lib/Components/Offices/OfficeTemplate.svelte';
-	import { getDeptDefaults, mergeOfficeData } from '$lib/deptDefaults';
+	import Units from '$lib/offices/health/Units.svelte';
+	import Chairs from '$lib/offices/council/Chairs.svelte';
+	import { people, vice } from '$lib/offices/council/content.js';
+	import Sister from '$lib/offices/mswdo/sister/Sister.svelte';
 
 	let { data } = $props();
-
-	const vmDefaults = getDeptDefaults('Vice-Mayors-Office') ?? { department: 'Vice-Mayors-Office' };
-
-	const defaults = {
-		...vmDefaults,
-		department: 'Vice-Mayors-Office',
-		showStructure: true
-	};
-
-	// Merge Firestore dynamic data over defaults
-	const pageData = $derived({
-		...mergeOfficeData(defaults, data?.officePageData),
-		department: 'Vice-Mayors-Office',
-		showStructure: true
-	});
 </script>
 
-<svelte:head>
-	<title>Office of the Municipal Vice Mayor | Municipality of Tanauan, Leyte</title>
-	<meta
-		name="description"
-		content="Official Organizational Structure, Legislative Leadership, Sangguniang Bayan Presiding Officer directory, and frontline services for the Office of the Vice Mayor, Tanauan, Leyte."
-	/>
-</svelte:head>
-
-<OfficeTemplate
-	{...pageData}
-	department="Vice-Mayors-Office"
-	showStructure={true}
-/>
+<Sister
+	dept="Vice-Mayors-Office"
+	saved={data?.officePageData}
+	book={vice}
+	need="ask"
+	people={['kapunan']}
+	charter="/citizens-charter/sanggunian"
+	links={[
+		['Sangguniang Bayan', '/Departments/Sangguniang-Bayan'],
+		['All offices', '/Offices']
+	]}
+	description="What the Vice Mayor of Tanauan, Leyte does, who works in the office, and how to ask for a copy of an ordinance or resolution."
+>
+	{#snippet show()}<Chairs />{/snippet}
+	{#snippet more()}<Units
+			book={vice}
+			units={[{ name: 'Staff', people: people.slice(1) }]}
+		/>{/snippet}
+</Sister>

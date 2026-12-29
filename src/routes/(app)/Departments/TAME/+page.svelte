@@ -1,13 +1,19 @@
 <script>
-	import OfficeTemplate from '$lib/Components/Offices/OfficeTemplate.svelte';
-	import { getDeptDefaults, mergeOfficeData } from '$lib/deptDefaults';
+	import Sister from '$lib/offices/mswdo/sister/Sister.svelte';
+	import Together from '$lib/offices/tame/Together.svelte';
 
 	let { data } = $props();
-
-	const defaults = getDeptDefaults('TAME') ?? { department: 'TAME' };
-
-	// Merge Firestore dynamic data over defaults
-	const pageData = $derived(mergeOfficeData(defaults, data?.officePageData));
 </script>
 
-<OfficeTemplate {...pageData} />
+<Sister
+	dept="TAME"
+	saved={data?.officePageData}
+	charter="/citizens-charter"
+	links={[
+		['HRMO', '/Departments/HRMO'],
+		['All offices', '/Offices']
+	]}
+	description="What the Tanauan Association of Municipal Employees does for the people who work at the municipal hall."
+>
+	{#snippet show()}<Together />{/snippet}
+</Sister>

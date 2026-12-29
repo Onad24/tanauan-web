@@ -15,10 +15,9 @@
 	const theme = untrack(() => themes[holiday]);
 	const effect = theme?.effect;
 	const scenes = scenesFor(untrack(() => holiday));
-	const STEPS = scenes.length - 1;
 	const now = manilaMinutes();
 	// The hero opens at the current time of day, or on a holiday when its lights look best.
-	// Scrolling then passes through the other three times.
+	// The other three times follow by themselves, or when someone picks one.
 	const first = theme ? scenes.findIndex((scene) => scene.id === theme.opensAt) : sceneAt(now);
 	const started = theme ? scenes[first].clock : now;
 	const order = scenes.map((_, i) => scenes[(first + i) % scenes.length]);
@@ -34,18 +33,14 @@
 	let count = $state(theme && countdown(untrack(() => holiday)));
 	const opening = $derived(step === 0 && minutes === liveMinutes);
 
-	// Each change happens in the middle of its scroll step, so every photo also gets time to rest
-	const ease = (x) => {
-		const t = Math.min(1, Math.max(0, (x - 0.15) / 0.7));
-		return t * t * (3 - 2 * t);
-	};
+	const REST = 7; // seconds each time of day stays
+	const CHANGE = 2.2; // seconds the light takes to change
+	// A holiday greeting stays until someone picks another time of day
+	let auto = !theme;
+	let wanted = 0;
 
-	function timeAt(position) {
-		const i = Math.min(STEPS - 1, Math.floor(position));
-		const start = i === 0 ? liveMinutes : order[i].clock;
-		const wait = (order[i + 1].clock - start + 1440) % 1440;
-		return Math.round(start + wait * ease(position - i)) % 1440;
-	}
+	const ease = (t) => t * t * (3 - 2 * t);
+	const clockOf = (index) => (index ? order[index].clock : liveMinutes);
 
 	const clock = $derived.by(() => {
 		if (theme && opening) return { digits: count.digits, half: count.unit };
@@ -57,17 +52,12 @@
 	});
 
 	function goTo(index) {
-		if (calm) {
-			step = index;
-			minutes = index ? order[index].clock : liveMinutes;
-			return;
-		}
-		const top = wrapper.getBoundingClientRect().top + window.scrollY;
-		window.scrollTo({ top: top + index * stepHeight(), behavior: 'smooth' });
+		auto = false;
+		wanted = index;
+		if (!calm) return;
+		step = index;
+		minutes = clockOf(index);
 	}
-
-	// The last screen of the wrapper is where the page slides over the hero
-	const stepHeight = () => (wrapper.offsetHeight - 2 * window.innerHeight) / STEPS;
 
 	function skip() {
 		document
@@ -83,7 +73,7 @@
 				return;
 			}
 			liveMinutes = manilaMinutes();
-			if (step === 0 && (calm || window.scrollY < 40)) minutes = liveMinutes;
+			if (calm && step === 0) minutes = liveMinutes;
 		}, 5000);
 		if (calm) return () => clearInterval(ticking);
 
@@ -91,7 +81,10 @@
 		const usePhone = window.matchMedia('(max-aspect-ratio: 4/5)').matches;
 		const pointer = { x: 0, y: 0 };
 		const aim = { x: 0, y: 0 };
-		let position = null;
+		let from = 0;
+		let to = 0;
+		let change = 0;
+		let rested = 0;
 		let time = 0;
 		let last = 0;
 		let frame;
@@ -114,30 +107,38 @@
 		function draw(now) {
 			frame = requestAnimationFrame(draw);
 			const box = wrapper.getBoundingClientRect();
-			if (box.bottom < window.innerHeight * 0.02) return; // the page covers the hero
-			const target = Math.min(STEPS, Math.max(0, -box.top / stepHeight()));
-			position ??= target;
-			position += (target - position) * 0.12;
-			if (Math.abs(target - position) < 0.0005) position = target;
-
-			const nextStep = Math.round(position);
-			if (nextStep !== step) step = nextStep;
-			const shown = timeAt(position);
-			if (shown !== minutes) minutes = shown;
-
-			if (playing) time += Math.min(0.05, (now - last) / 1000);
+			if (box.bottom < window.innerHeight) return; // the page covers the hero
+			const seconds = Math.min(0.05, (now - last) / 1000);
 			last = now;
+			if (playing) time += seconds;
+
+			if (from !== to) {
+				change = Math.min(1, change + seconds / CHANGE);
+				if (change === 1) {
+					from = to;
+					change = rested = 0;
+				}
+			} else if (auto && playing) {
+				rested += seconds;
+				if (rested > REST) wanted = (from + 1) % order.length;
+			}
+			// Waits for the next photo, so the change never shows a gap
+			if (from === to && wanted !== from && (!daylight || daylight.has(wanted))) to = wanted;
+
+			const nextStep = change >= 0.5 ? to : from;
+			if (nextStep !== step) step = nextStep;
+			const start = clockOf(from);
+			const wait = (clockOf(to) - start + 1440) % 1440;
+			const shown = Math.round(start + wait * ease(change)) % 1440;
+			if (shown !== minutes) minutes = shown;
 			if (!daylight) return;
 			pointer.x += (aim.x - pointer.x) * 0.05;
 			pointer.y += (aim.y - pointer.y) * 0.05;
-			const i = Math.min(STEPS - 1, Math.floor(position));
-			const change = ease(position - i);
-			const from = change === 1 ? i + 1 : i;
 			if (!daylight.has(from)) {
 				if (painted) painted = false; // the plain photo below stands in
 				return;
 			}
-			daylight.draw(from, i + 1, change === 1 ? 0 : change, pointer, time, order);
+			daylight.draw(from, to, ease(change), pointer, time, order);
 			if (!painted) painted = true;
 		}
 		frame = requestAnimationFrame(draw);
@@ -322,9 +323,9 @@
 </section>
 
 <style>
-	/* Three scroll steps, then one screen in which the page slides over the hero */
+	/* One screen, and the page slides over it with the first scroll */
 	.day {
-		height: calc(200vh + 3 * 72vh);
+		height: 200vh;
 		margin-bottom: -100vh;
 	}
 	.day.calm {

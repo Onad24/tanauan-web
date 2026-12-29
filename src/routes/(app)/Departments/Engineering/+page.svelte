@@ -1,13 +1,32 @@
 <script>
-	import OfficeTemplate from '$lib/Components/Offices/OfficeTemplate.svelte';
-	import { getDeptDefaults, mergeOfficeData } from '$lib/deptDefaults';
+	import Crew from '$lib/offices/Crew.svelte';
+	import Blueprint from '$lib/offices/engineering/Blueprint.svelte';
+	import { crew, engineering } from '$lib/offices/engineering/content.js';
+	import Stages from '$lib/offices/engineering/Stages.svelte';
+	import Sister from '$lib/offices/mswdo/sister/Sister.svelte';
 
 	let { data } = $props();
-
-	const defaults = getDeptDefaults('Engineering') ?? { department: 'Engineering' };
-
-	// Merge Firestore dynamic data over defaults
-	const pageData = $derived(mergeOfficeData(defaults, data?.officePageData));
+	let chosen = $state('build');
+	const want = $derived({ id: chosen });
 </script>
 
-<OfficeTemplate {...pageData} showAccomplishments={true} showPersonnel={false} formsAtEnd={true} />
+<Sister
+	dept="Engineering"
+	saved={data?.officePageData}
+	book={engineering}
+	need="permit"
+	{want}
+	people={['soliva']}
+	charter="/citizens-charter/engineering"
+	links={[
+		['Planning Office', '/Departments/Planning'],
+		['All offices', '/Offices']
+	]}
+	near="Ground floor"
+	formsOf="Engineering"
+	description="Building, fencing, electrical, water, occupancy and burial permits in Tanauan, Leyte. See the papers to bring, the fees and the forms to fill up."
+>
+	{#snippet show()}<Blueprint {chosen} pick={(id) => (chosen = id)} />{/snippet}
+	{#snippet before()}<Stages />{/snippet}
+	{#snippet more()}<Crew heading="The people who check and build" groups={crew} />{/snippet}
+</Sister>

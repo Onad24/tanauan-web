@@ -1,13 +1,19 @@
 <script>
-	import OfficeTemplate from '$lib/Components/Offices/OfficeTemplate.svelte';
-	import { getDeptDefaults, mergeOfficeData } from '$lib/deptDefaults';
+	import Sister from '$lib/offices/mswdo/sister/Sister.svelte';
+	import Screen from '$lib/offices/it/Screen.svelte';
 
 	let { data } = $props();
-
-	const defaults = getDeptDefaults('IT') ?? { department: 'IT' };
-
-	// Merge Firestore dynamic data over defaults
-	const pageData = $derived(mergeOfficeData(defaults, data?.officePageData));
 </script>
 
-<OfficeTemplate {...pageData} />
+<Sister
+	dept="IT"
+	saved={data?.officePageData}
+	charter="/citizens-charter"
+	links={[
+		['Questions and answers', '/FAQ'],
+		['All offices', '/Offices']
+	]}
+	description="What you can already do on the website of Tanauan, Leyte, and what the IT Office does."
+>
+	{#snippet show()}<Screen />{/snippet}
+</Sister>

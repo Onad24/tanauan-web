@@ -1044,14 +1044,14 @@
 											</a>
 											<span class="hidden text-slate-600 sm:inline">•</span>
 											<a
-												href="tel:09317393333"
+												href="tel:09317363333"
 												class="group inline-flex items-center gap-2 font-mono text-sm font-black text-white transition hover:text-emerald-300 sm:text-base"
 											>
 												<span
 													class="rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-black text-white"
 													>SMART</span
 												>
-												<span>0931-739-3333</span>
+												<span>0931-736-3333</span>
 											</a>
 											<span class="hidden text-slate-600 sm:inline">•</span>
 											<span
@@ -1076,7 +1076,7 @@
 										<span>📞</span>
 									</a>
 									<a
-										href="tel:09317393333"
+										href="tel:09317363333"
 										class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-black tracking-wider text-white uppercase shadow-md transition hover:scale-105 hover:bg-emerald-500 active:scale-95"
 									>
 										<span>Call Smart</span>
@@ -2916,7 +2916,7 @@
 												</a>
 												<!-- Smart -->
 												<a
-													href="tel:09317393333"
+													href="tel:09317363333"
 													class="flex items-center justify-between rounded-lg border border-blue-800 bg-blue-950/80 p-2.5 transition hover:border-emerald-400"
 												>
 													<div class="flex items-center gap-2">
@@ -2925,7 +2925,7 @@
 															>SMART</span
 														>
 														<span class="font-mono text-sm font-bold text-white sm:text-base"
-															>0931-739-3333</span
+															>0931-736-3333</span
 														>
 													</div>
 													<span class="text-xs font-bold text-emerald-300">Call Now 📱</span>

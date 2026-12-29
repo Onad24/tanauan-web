@@ -24,8 +24,10 @@ export function printSlip(service, office, slip) {
 	add(page.head, 'style', STYLE);
 	add(page.body, 'h1', service.name);
 	add(page.body, 'p', office.place);
-	add(page.body, 'p', `Time: ${service.fullTime ?? service.time}`);
-	add(page.body, 'p', `Fee: ${service.fullFee ?? service.fee}`);
+	const time = service.fullTime ?? service.time;
+	const fee = service.fullFee ?? service.fee;
+	if (time) add(page.body, 'p', `Time: ${time}`);
+	if (fee) add(page.body, 'p', `Fee: ${fee}`);
 	if (service.papers.length) {
 		add(page.body, 'h2', 'What to bring');
 		const list = add(page.body, 'ul');
@@ -44,7 +46,7 @@ export function printSlip(service, office, slip) {
 			'stop'
 		)
 	);
-	add(page.body, 'h2', "From the Citizen's Charter of Tanauan, Leyte");
+	add(page.body, 'h2', service.source ?? "From the Citizen's Charter of Tanauan, Leyte");
 	sheet.contentWindow.addEventListener('afterprint', () => sheet.remove());
 	sheet.contentWindow.focus();
 	sheet.contentWindow.print();

@@ -225,7 +225,7 @@ export const DEPT_DEFAULTS = {
       { index: '02', code: 'RECORDS', title: 'Property Records Management', description: 'Maintains updated records of all declared real properties including ownership, location, and assessed values.', tag: 'Records Management', details: ['Property Tax Declaration Issuance', 'Assessment Roll Maintenance', 'Title Transfer Processing'] },
       { index: '03', code: 'TAX-MAP', title: 'Tax Mapping & Cadastral Survey', description: 'Conducts tax mapping operations to identify all taxable real properties within the municipal jurisdiction.', tag: 'Field Operations', details: ['Tax Map Preparation & Updates', 'Field Survey & Inspection', 'Barangay Tax Map Maintenance'] }
     ],
-    schedule: { hours: 'Monday – Friday | 8:00 AM – 5:00 PM', location: 'Tanauan Municipal Hall, Real St., Tanauan, Leyte', contactNumber: '', email: 'assessor@tanauanleyte.gov.ph', helpline: "Assessor's Window, Municipal Hall Main Building" }
+    schedule: { hours: 'Monday – Friday | 8:00 AM – 5:00 PM', location: 'Tanauan Municipal Hall, Real St., Tanauan, Leyte', contactNumber: '0917 137 0533', email: 'assessor@tanauanleyte.gov.ph', helpline: "Assessor's Window, Municipal Hall Main Building" }
   },
   Budget: {
     officeName: 'Municipal Budget Office',
@@ -1676,7 +1676,7 @@ export const DEPT_DEFAULTS = {
         description: '24/7 on-scene emergency rescue, basic life support, patient trauma triage, and rapid ambulance transport to the nearest hospital facility by the Tanauan Emergency Response Team (TERT).',
         tag: '24/7 Emergency Dispatch',
         details: [
-          'Immediate Dispatch via 0916-197-7360 / 0931-739-3333 & 167.600 MHz Radio',
+          'Immediate Dispatch via 0916-197-7360 / 0931-736-3333 & 167.600 MHz Radio',
           'On-Scene Medical Assessment, First Aid & Basic Life Support (BLS)',
           'Hazardous Situation Extraction & Patient Packaging',
           'Emergency Vehicle Transport to Nearest Hospital & Medical Turnover',
@@ -1751,7 +1751,7 @@ export const DEPT_DEFAULTS = {
         fileSize: '821 KB',
         fileType: 'PDF Document',
         requirements: [
-          'Immediate call to 0916-197-7360 / 0931-739-3333 or VHF 167.600 MHz',
+          'Immediate call to 0916-197-7360 / 0931-736-3333 or VHF 167.600 MHz',
           'Provide clear incident location, landmarks, and count of affected persons',
           'Stay calm and follow emergency operator instructions until rescue arrives'
         ]
@@ -1836,9 +1836,9 @@ export const DEPT_DEFAULTS = {
     schedule: {
       hours: '24/7 Emergency Dispatch & Operations (Office: Mon – Fri | 8:00 AM – 5:00 PM)',
       location: 'MDRRMO Office & Operations Center, Tanauan Municipal Hall Complex, Real St., Tanauan, Leyte',
-      contactNumber: 'Globe: 0916-197-7360 | Smart: 0931-739-3333',
+      contactNumber: 'Globe: 0916-197-7360 | Smart: 0931-736-3333',
       globeNumber: '0916-197-7360',
-      smartNumber: '0931-739-3333',
+      smartNumber: '0931-736-3333',
       radioFrequency: '167.600 MHz',
       facebook: 'MDRRMO-TANAUAN LEYTE',
       facebookUrl: 'https://www.facebook.com/search/top?q=MDRRMO-TANAUAN%20LEYTE',
@@ -2042,11 +2042,74 @@ export const DEPT_DEFAULTS = {
       { value: '12', suffix: '+', label: 'Monthly Reports', description: 'Administrative performance reports submitted monthly' }
     ],
     mandates: [
-      { index: '01', code: 'COORD', title: 'Inter-Departmental Coordination', description: 'Coordinates the activities of all municipal departments to ensure alignment with the Mayor\'s development agenda.', tag: 'Core Function', details: ['Department Coordination Meetings', 'Cross-Department Issue Resolution', 'Work Plan Alignment'] },
-      { index: '02', code: 'POLICY', title: 'Policy & Directive Implementation', description: 'Oversees the implementation of executive orders, policies, and directives of the Office of the Mayor.', tag: 'Policy Management', details: ['Executive Directive Enforcement', 'Program Implementation Monitoring', 'Administrative Circular Management'] },
-      { index: '03', code: 'PERFORM', title: 'Performance Monitoring & Evaluation', description: 'Monitors and evaluates the performance of all municipal departments against set targets and KPIs.', tag: 'Performance Management', details: ['Departmental Performance Reviews', 'KPI Tracking & Reporting', 'SGLG Preparation & Compliance'] }
+      {
+        index: "01",
+        code: "COORD-EXEC",
+        title: "Inter-Departmental Coordination & Supervision",
+        description: "Directs and synchronizes the daily administrative operations of all municipal offices to ensure harmonious alignment with executive development goals and local priorities.",
+        tag: "Core Administrative Function",
+        details: [
+          "Regular Department Head Coordination Meetings",
+          "Cross-Departmental Workflow & Conflict Resolution",
+          "Annual Work & Financial Plan Synchronization"
+        ]
+      },
+      {
+        index: "02",
+        code: "POLICY-ENF",
+        title: "Policy Execution & Executive Directives",
+        description: "Oversees the timely and compliant execution of Mayoral executive orders, administrative circulars, memorandum orders, and municipal ordinances.",
+        tag: "Executive Governance",
+        details: [
+          "Mayoral Directive & Executive Order Enforcement",
+          "Administrative Circular Compliance Auditing",
+          "Local Governance Policy Guidance"
+        ]
+      },
+      {
+        index: "03",
+        code: "PERF-EVAL",
+        title: "Departmental Monitoring & SGLG Evaluation",
+        description: "Monitors departmental key performance indicators (KPIs), service delivery benchmarks, and adherence to the Seal of Good Local Governance (SGLG) criteria.",
+        tag: "Performance Management",
+        details: [
+          "Departmental Performance Review & KPI Auditing",
+          "SGLG Governance Validation & Preparedness",
+          "Civil Service & ARTA Standards Implementation"
+        ]
+      },
+      {
+        index: "04",
+        code: "CIT-ASSIST",
+        title: "Public Assistance & Special Concerns Liaison",
+        description: "Acts on special citizen inquiries, administrative complaints, inter-agency endorsements, and public feedback requiring executive escalation.",
+        tag: "Public Liaison",
+        details: [
+          "Executive Public Assistance & Escalation",
+          "Inter-Agency Liaison (National Government & NGOs)",
+          "Citizen Feedback & Grievance Resolution Coordination"
+        ]
+      },
+      {
+        index: "05",
+        code: "CRISIS-OPS",
+        title: "Administrative Continuity & Crisis Management",
+        description: "Ensures municipal operational continuity during emergency declarations, seasonal typhoons, disaster relief logistics, and incident command activations.",
+        tag: "Operational Continuity",
+        details: [
+          "Incident Command System (ICS) Administrative Support",
+          "Municipal Hall Emergency Continuity Protocols",
+          "Disaster Response Logistics & Workforce Mobilization"
+        ]
+      }
     ],
-    schedule: { hours: 'Monday to Friday | 8:00 AM – 5:00 PM (No Noon Break)', location: "2nd Floor, Tanauan Municipal Hall, Real St., Tanauan, Leyte", contactNumber: '(053) 888-3456', email: 'administrator@tanauanleyte.gov.ph', helpline: "Municipal Administrator's Office, 2nd Floor Executive Wing" },
+    schedule: {
+      hours: "Monday to Friday | 8:00 AM – 5:00 PM (No Noon Break)",
+      location: "2nd Floor, Tanauan Municipal Hall, Real St., Tanauan, Leyte",
+      contactNumber: "(053) 888-3456 / (053) 321-2045",
+      email: "administrator@tanauanleyte.gov.ph",
+      helpline: "Municipal Administrator's Office, 2nd Floor Executive Wing"
+    },
     plaqueHeader: 'OFFICE DETAILS:',
     plaqueItems: [
       {
@@ -2270,6 +2333,73 @@ export const DEPT_DEFAULTS = {
     ],
     schedule: { hours: 'Monday – Friday | 8:00 AM – 5:00 PM', location: 'Municipal Health Office, Tanauan, Leyte', contactNumber: '', email: '', helpline: 'Sanitation Office, Health Office Building' }
   },
+  Treasurer: {
+    department: 'Treasurer',
+    officeName: "Municipal Treasurer's Office",
+    officeCode: 'MTO',
+    category: 'Fiscal & Financial Administration',
+    citizensCharterUrl: '/citizens-charter/treasurer',
+    tagline: 'Ensuring fiscal responsibility, revenue optimization, and transparent asset management to sustain public services and drive local development.',
+    head: { name: 'Robert T. Prisno', title: 'Acting Municipal Treasurer', term: 'Department Head', room: 'Ground Floor, Municipal Hall', schedule: 'Monday – Friday: 8:00 AM – 5:00 PM' },
+    mandates: [
+      {
+        index: '01',
+        code: 'REV-COLL',
+        title: 'Revenue Collection & Licensing',
+        description: 'Administers and collects all real property taxes, municipal business permits, local regulatory fees, and service charges due to the local government unit.',
+        tag: 'Core Function',
+        details: [ 'Real Property Tax (RPT) Assessment & Billing', 'Annual Business Permit & License Processing', 'Official Receipts & Financial Clearance Issuance' ]
+      },
+      {
+        index: '02',
+        code: 'CUST-MGMT',
+        title: 'Fund Custody & Stewardship',
+        description: 'Exercises diligent custody over all municipal accounts, ensuring secure fund depository storage, daily balancing, and reconciliations.',
+        tag: 'Internal Control',
+        details: [ 'Depository Bank Relations & Reconciliations', 'Daily Cash Inflow & Outflow Balancing', 'Cash Flow Liquidity Projections' ]
+      },
+      {
+        index: '03',
+        code: 'DISB-PAY',
+        title: 'Disbursement & Authorized Payments',
+        description: 'Executes verified payments and disbursements pursuant to valid vouchers, approved resolutions, and strict government accounting regulations.',
+        tag: 'Statutory Execution',
+        details: [ 'Check Preparation & Electronic Fund Transfers', 'Municipal Payroll & Compensation Processing', 'Supplier & Contractor Voucher Settlements' ]
+      },
+      {
+        index: '04',
+        code: 'FISC-ADV',
+        title: 'Fiscal Advisory & Revenue Strategy',
+        description: 'Provides analytical counsel to the Municipal Mayor, the Sangguniang Bayan, and executive leaders regarding local taxation trends and fiscal resilience.',
+        tag: 'Executive Advisory',
+        details: [ 'Medium-Term Revenue Performance Forecasting', 'Tax Ordinance Policy Review & Recommendations', 'Economic Viability & Revenue Base Analysis' ]
+      },
+      {
+        index: '05',
+        code: 'TAX-COMP',
+        title: 'Compliance & Establishment Inspection',
+        description: 'Conducts regular field inspections of commercial and industrial enterprises to ensure adherence to local tax ordinances and prevent revenue leakage.',
+        tag: 'Field Enforcement',
+        details: [ 'Business Ground Verification & Inspection', 'Delinquency Tracking & Notice Issuance', 'Accurate Fair Market Tax Valuation' ]
+      },
+      {
+        index: '06',
+        code: 'DATA-SYS',
+        title: 'Tax Information & Digital Systems',
+        description: 'Modernizes and preserves digital municipal financial archives, eSRE records, and taxpayer databases for fast, dependable public access.',
+        tag: 'Digital Governance',
+        details: [ 'Electronic Statement of Receipts & Expenditures (eSRE)', 'Automated Real Property Tax Database Sync', 'Fast Citizen Record Retrieval' ]
+      }
+    ],
+    schedule: {
+      hours: 'Monday – Friday | 8:00 AM – 5:00 PM (No Noon Break)',
+      location: 'Ground Floor, Tanauan Municipal Hall, Real St., Tanauan, Leyte',
+      contactNumber: '(053) 321-2045 / +63 917 842 6110',
+      email: 'treasurer@tanauanleyte.gov.ph',
+      helpline: 'Citizens Helpdesk: Windows 1 to 4, Treasury Hall'
+    }
+  },
+
   Slaugtherhouse: {
     officeName: 'Municipal Slaughterhouse',
     officeCode: 'MSH',
@@ -2444,7 +2574,7 @@ export const DEPT_DEFAULTS = {
     schedule: {
       hours: 'Monday – Friday | 8:00 AM – 5:00 PM',
       location: 'GSO Operations Hub, Tanauan Municipal Hall Complex, Real St., Tanauan, Leyte',
-      contactNumber: '(053) Tanauan LGU',
+      contactNumber: '',
       email: 'gso@tanauanleyte.gov.ph',
       helpline: 'General Services Office, Ground Floor, Municipal Hall'
     }

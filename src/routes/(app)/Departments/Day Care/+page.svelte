@@ -1,13 +1,15 @@
 <script>
-	import OfficeTemplate from '$lib/Components/Offices/OfficeTemplate.svelte';
-	import { getDeptDefaults, mergeOfficeData } from '$lib/deptDefaults';
+	import Blocks from '$lib/offices/mswdo/sister/Blocks.svelte';
+	import Sister from '$lib/offices/mswdo/sister/Sister.svelte';
 
 	let { data } = $props();
-
-	const defaults = getDeptDefaults('Day Care') ?? { department: 'Day Care' };
-
-	// Merge Firestore dynamic data over defaults
-	const pageData = $derived(mergeOfficeData(defaults, data?.officePageData));
 </script>
 
-<OfficeTemplate {...pageData} />
+<Sister
+	dept="Day Care"
+	saved={data?.officePageData}
+	people={['gonzaga']}
+	description="Day care services of Tanauan, Leyte: what day care workers submit to the office, how long each step takes, and who to ask."
+>
+	{#snippet show()}<Blocks />{/snippet}
+</Sister>

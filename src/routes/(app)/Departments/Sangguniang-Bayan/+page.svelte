@@ -1,13 +1,27 @@
 <script>
-	import OfficeTemplate from '$lib/Components/Offices/OfficeTemplate.svelte';
-	import { getDeptDefaults, mergeOfficeData } from '$lib/deptDefaults';
+	import Sister from '$lib/offices/mswdo/sister/Sister.svelte';
+	import { council } from '$lib/offices/council/content.js';
+	import Hall from '$lib/offices/council/Hall.svelte';
 
 	let { data } = $props();
-
-	const defaults = getDeptDefaults('Sangguniang_Bayan') ?? { department: 'Sangguniang-Bayan' };
-
-	// Merge Firestore dynamic data over defaults
-	const pageData = $derived(mergeOfficeData(defaults, data?.officePageData));
+	let chosen = $state('copy');
+	const want = $derived({ id: chosen });
 </script>
 
-<OfficeTemplate {...pageData} />
+<Sister
+	dept="Sangguniang-Bayan"
+	saved={data?.officePageData}
+	book={council}
+	need="ask"
+	{want}
+	people={['kapunan']}
+	charter="/citizens-charter/sanggunian"
+	links={[
+		['Council members', '/Officials'],
+		["Vice Mayor's Office", '/Departments/Vice-Mayors-Office'],
+		['All offices', '/Offices']
+	]}
+	description="Get a certified copy of an ordinance, accredit your group or submit a barangay budget to the Sangguniang Bayan of Tanauan, Leyte."
+>
+	{#snippet show()}<Hall {chosen} pick={(id) => (chosen = id)} />{/snippet}
+</Sister>

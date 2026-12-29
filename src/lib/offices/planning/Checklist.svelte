@@ -1,6 +1,6 @@
 <script>
 	import { onMount } from 'svelte';
-	import { checklist, clearancePapers } from './content.js';
+	import { checklist, clearanceForm, clearancePapers } from './content.js';
 	import { enter, words } from './reveal.js';
 
 	let { forms = [] } = $props();
@@ -49,7 +49,7 @@
 				{/each}
 			</ul>
 		</div>
-		{#each forms as form (form.url)}
+		{#each [clearanceForm, ...forms] as form (form.url)}
 			<a class="file" href={form.url} target="_blank" rel="noopener">Open {form.name}</a>
 		{/each}
 		<p class="more">

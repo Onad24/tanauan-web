@@ -25,7 +25,7 @@
 		{
 			name: 'Tanauan Rescue (MDRRMO)',
 			number: '+63 916-197-7360',
-			altNumber: '+63 931-739-3333',
+			altNumber: '+63 931-736-3333',
 			description: '24/7 medical emergencies, ambulance transport, and disaster response. Base Radio: 167.600 MHz.',
 			responseTime: '~7 min response',
 			priority: 'critical',

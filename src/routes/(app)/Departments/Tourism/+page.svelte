@@ -1,13 +1,23 @@
 <script>
-	import OfficeTemplate from '$lib/Components/Offices/OfficeTemplate.svelte';
-	import { getDeptDefaults, mergeOfficeData } from '$lib/deptDefaults';
+	import Sister from '$lib/offices/mswdo/sister/Sister.svelte';
+	import Album from '$lib/offices/visitors/Album.svelte';
+	import { tourism } from '$lib/offices/visitors/content.js';
 
 	let { data } = $props();
-
-	const defaults = getDeptDefaults('Tourism') ?? { department: 'Tourism' };
-
-	// Merge Firestore dynamic data over defaults
-	const pageData = $derived(mergeOfficeData(defaults, data?.officePageData));
 </script>
 
-<OfficeTemplate {...pageData} />
+<Sister
+	dept="Tourism"
+	saved={data?.officePageData}
+	book={tourism}
+	need="ask"
+	people={['naraja', 'cobacha', 'borela']}
+	charter="/citizens-charter"
+	links={[
+		['Tourist spots', '/Tourism/Tourist-Spots'],
+		['All offices', '/Offices']
+	]}
+	description="Tour guides, event venues, business endorsement and tourism data from the Municipal Tourism Office of Tanauan, Leyte."
+>
+	{#snippet show()}<Album />{/snippet}
+</Sister>

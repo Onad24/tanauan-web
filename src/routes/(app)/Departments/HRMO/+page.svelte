@@ -1,45 +1,31 @@
 <script>
-	import OfficeTemplate from '$lib/Components/Offices/OfficeTemplate.svelte';
-	import { getDeptDefaults, mergeOfficeData } from '$lib/deptDefaults';
+	import Sister from '$lib/offices/mswdo/sister/Sister.svelte';
+	import { hrmo, staff } from '$lib/offices/hrmo/content.js';
+	import Seat from '$lib/offices/hrmo/Seat.svelte';
+	import Units from '$lib/offices/health/Units.svelte';
 
 	let { data } = $props();
-
-	const hrmoDefaults = getDeptDefaults('HRMO') ?? { department: 'HRMO' };
-	const hrmoForms = hrmoDefaults.downloadableForms || [];
-
-	const defaults = {
-		...hrmoDefaults,
-		department: 'HRMO',
-		showStructure: true,
-		formsAtEnd: true,
-		downloadableForms: hrmoForms
-	};
-
-	// Merge Firestore dynamic data over defaults
-	const pageData = $derived({
-		...mergeOfficeData(defaults, data?.officePageData),
-		department: 'HRMO',
-		showStructure: true,
-		formsAtEnd: true,
-		downloadableForms: hrmoForms
-	});
+	let chosen = $state('permanent');
+	const want = $derived({ id: chosen });
 </script>
 
-<svelte:head>
-	<title>Human Resource Management Office (HRMO) | Municipality of Tanauan, Leyte</title>
-	<meta
-		name="description"
-		content="Official Civil Service Commission & LGU Tanauan Organizational Structure, Human Resource Management Systems (PRIME-HRM), official CS Form 7 Clearance and CS Form 6 Leave Application forms, and leadership directory for Tanauan, Leyte."
-	/>
-</svelte:head>
-
-<OfficeTemplate
-	{...pageData}
-	department="HRMO"
-	showStructure={true}
-	formsAtEnd={true}
-	downloadableForms={hrmoForms}
-/>
-
-
-
+<Sister
+	dept="HRMO"
+	saved={data?.officePageData}
+	book={hrmo}
+	need="ask"
+	{want}
+	people={['tizon']}
+	charter="/citizens-charter/hr"
+	links={[
+		['PESO, for other jobs', '/Departments/PESO'],
+		['All offices', '/Offices']
+	]}
+	description="Apply for a job, internship or work immersion at the municipal hall of Tanauan, Leyte, or get a certificate of employment."
+>
+	{#snippet show()}<Seat {chosen} pick={(id) => (chosen = id)} />{/snippet}
+	{#snippet more()}<Units
+			book={hrmo}
+			units={[{ name: 'Staff', people: staff.slice(1) }]}
+		/>{/snippet}
+</Sister>

@@ -1,13 +1,7 @@
 <script>
-	import OfficeTemplate from '$lib/Components/Offices/OfficeTemplate.svelte';
-	import { getDeptDefaults, mergeOfficeData } from '$lib/deptDefaults';
+	import Administrator from '$lib/offices/mayor/Administrator.svelte';
 
 	let { data } = $props();
-
-	const defaults = getDeptDefaults('MAO') ?? { department: 'MAO' };
-
-	// Merge Firestore dynamic data over defaults
-	const pageData = $derived(mergeOfficeData(defaults, data?.officePageData));
 </script>
 
-<OfficeTemplate {...pageData} />
+<Administrator dept="MAO" saved={data?.officePageData} />

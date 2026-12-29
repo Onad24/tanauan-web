@@ -1,41 +1,26 @@
 <script>
-	import OfficeTemplate from '$lib/Components/Offices/OfficeTemplate.svelte';
-	import { getDeptDefaults, mergeOfficeData } from '$lib/deptDefaults';
+	import { permits } from '$lib/offices/permits/content.js';
+	import Shop from '$lib/offices/permits/Shop.svelte';
+	import Sister from '$lib/offices/mswdo/sister/Sister.svelte';
 
 	let { data } = $props();
-
-	const defaults = getDeptDefaults('Licensing') ?? { department: 'Licensing' };
-
-	// Merge Firestore dynamic data over defaults, ensuring forms are at the last section and personnel is removed
-	const baseData = $derived(mergeOfficeData(defaults, data?.officePageData));
-	const pageData = $derived({
-		...baseData,
-		department: 'Licensing',
-		showPersonnel: false,
-		formsAtEnd: true,
-		showHeroServiceBadges: false,
-		plaqueHeader: 'OFFICE DETAILS:',
-		plaqueItems: [
-			{
-				title: 'Office Location',
-				subtitle: 'Ground Floor, Tanauan Municipal Hall, Real St., Tanauan, Leyte',
-				badge: 'GROUND FLOOR'
-			},
-			{
-				title: 'Service Hours',
-				subtitle: 'Monday – Friday | 8:00 AM – 5:00 PM (No Noon Break)',
-				badge: 'MON – FRI'
-			}
-		]
-	});
+	let chosen = $state('new');
+	const want = $derived({ id: chosen });
 </script>
 
-<svelte:head>
-	<title>Business Permit &amp; Licensing Office (BPLO) | Municipality of Tanauan, Leyte</title>
-	<meta
-		name="description"
-		content="Official business permit processing, regulatory compliance, licensing requirements, and public service information of the Business Permit & Licensing Office (BPLO), Municipality of Tanauan, Leyte."
-	/>
-</svelte:head>
-
-<OfficeTemplate {...pageData} />
+<Sister
+	dept="Licensing"
+	saved={data?.officePageData}
+	book={permits}
+	need="permits"
+	{want}
+	people={['maceda', 'budano', 'malate', 'alabar']}
+	charter="/citizens-charter/business-permit"
+	links={[
+		['All offices', '/Offices'],
+		["Treasurer's Office", '/Departments/Treasurer']
+	]}
+	description="Open, renew, move or close a business in Tanauan, Leyte. See the papers to bring for a business, tricycle or pedicab permit, and get the forms."
+>
+	{#snippet show()}<Shop {chosen} pick={(id) => (chosen = id)} />{/snippet}
+</Sister>

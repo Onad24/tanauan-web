@@ -211,3 +211,97 @@ export const staff = [
 	{ name: 'Annie Claire G. Logronio', title: 'Clerical Aide', photo: portrait('logronio') },
 	{ name: 'Joan Kate V. Bajas', title: 'Clerical Aide', photo: portrait('bajas') }
 ];
+
+const sheets = import.meta.glob('./forms/*', { eager: true, query: '?url', import: 'default' });
+const file = (name, label) => ({ url: sheets[`./forms/${name}.pdf`], name: label });
+export const clearanceForm = file('locational-clearance-form', 'the locational clearance form');
+
+const OFFICE = 'Planning Office';
+/** What else residents ask this office for, shown with the checklist the other offices use */
+export const requests = {
+	key: 'planning-requests',
+	source: 'From the Municipal Planning and Development Office of Tanauan, Leyte',
+	needs: [
+		{
+			id: 'more',
+			question: 'What else do you need from the Planning Office?',
+			programs: [
+				{
+					id: 'zoning',
+					label: 'Zoning certification',
+					title: 'Zoning certification',
+					fee: `₱${CERTIFICATION_FEE} for each hectare or part of one`,
+					form: file('zoning-certification-form', 'the zoning certification form'),
+					papers: [
+						{
+							id: 'form',
+							name: 'Application form',
+							note: 'Filled out and notarized. Print it from this page, or get one there',
+							from: 'office'
+						},
+						{
+							id: 'map',
+							name: 'Vicinity map, drawn to scale',
+							note: 'Shows the land and what is around it for at least 500 meters, signed by a geodetic or civil engineer',
+							from: 'engineer'
+						},
+						{
+							id: 'lot',
+							name: 'Lot plan',
+							note: 'Signed by a licensed geodetic engineer',
+							from: 'engineer'
+						},
+						{
+							id: 'title',
+							name: 'Proof of ownership',
+							note: 'Photocopy of the land title, another proof of your right to the land, or the latest tax declaration',
+							from: 'home'
+						},
+						{ id: 'envelope', name: 'Long brown envelope', from: 'home' }
+					],
+					after: [
+						{ at: OFFICE, text: 'Submit your papers.' },
+						{ at: "Treasurer's Office", text: 'Pay the filing fee and keep the receipt.' },
+						{ at: OFFICE, text: 'Bring the receipt back and get your certification.' }
+					]
+				},
+				{
+					id: 'data',
+					label: 'Planning data',
+					title: 'Planning data and information',
+					papers: [
+						{
+							id: 'letter',
+							name: 'Request letter',
+							note: 'Addressed to the Municipal Mayor. Say why you need it and exactly which data',
+							from: 'home'
+						},
+						{
+							id: 'approval',
+							name: "The Mayor's approval on your letter",
+							note: 'Submit the letter in person',
+							from: 'mayor'
+						}
+					],
+					after: [
+						{ at: OFFICE, text: 'Submit the approved letter.' },
+						{ at: OFFICE, text: 'The staff check if the data is available and can be shared.' },
+						{
+							at: OFFICE,
+							text: 'Receive the data and sign for it. Pay a fee only if there is one.'
+						}
+					],
+					note: 'For government agencies, NGOs, researchers and anyone else who needs data about the town.'
+				}
+			]
+		}
+	],
+	places: {
+		home: 'Bring from home',
+		engineer: 'From your engineer',
+		mayor: "Mayor's Office",
+		office: 'Get it from the Planning Office'
+	},
+	staff: [],
+	photo: () => null
+};
