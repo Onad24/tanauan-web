@@ -1,44 +1,32 @@
-<script>
-	// Placeholder for Feedback & Redress
-</script>
-
-<svelte:head>
-	<title>Citizen's Charter — Feedback & Redress</title>
-</svelte:head>
-
-<div class="page container">
-	<div class="card">
-		<h1>Feedback & Redress</h1>
-		<p class="lead">
-			How to raise concerns, submit complaints, and the expected response timeline.
-		</p>
-
-		<p>
-			Please forward information, suggestions, and comments to the Municipal Treasurer's Office at <a
-				href="mailto:treasurer@tanauan.gov.ph">treasurer@tanauan.gov.ph</a
-			> or call +63-915-xxx-xxxx.
-		</p>
-
-		<p>Return to the <a href="/citizens-charter">main Citizens' Charter</a>.</p>
-	</div>
+<div>
+	<p>
+		Please forward information, suggestions, and comments to the Municipal Treasurer's Office at
+	</p>
+	<a href="mailto:treasurer@tanauan.gov.ph">treasurer@tanauan.gov.ph</a>
 </div>
 
 <style>
-	.container {
-		max-width: 900px;
-		margin: 32px auto;
-		padding: 16px;
-	}
-	.card {
+	div {
+		max-width: 44rem;
+		padding: 1.5rem 1.6rem 1.75rem;
+		border-radius: 0.4rem;
 		background: #fff;
-		padding: 18px;
-		border-radius: 10px;
-		box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
 	}
-	h1 {
-		margin-top: 0;
+	a {
+		display: inline-block;
+		margin-top: 0.4rem;
+		background: linear-gradient(#fccb04 0 0) no-repeat 0 100% / 100% 3px;
+		font:
+			600 clamp(1.25rem, 2.6vw, 1.75rem) / 1.4 'Saira',
+			sans-serif;
+		overflow-wrap: anywhere;
+		transition: background-size 0.3s;
 	}
-	.lead {
-		color: #374151;
+	a:hover {
+		background-size: 100% 100%;
+	}
+	a:focus-visible {
+		outline: 3px solid #0674a8;
+		outline-offset: 3px;
 	}
 </style>

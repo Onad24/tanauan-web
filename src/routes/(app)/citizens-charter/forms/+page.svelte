@@ -1,71 +1,106 @@
-<svelte:head>
-	<title>Citizen's Charter — Forms & Templates</title>
-</svelte:head>
+<script>
+	import { facts } from '$lib/charter/facts.js';
 
-<div class="page container">
-	<div class="card">
-		<h1>Forms & Templates</h1>
-		<p class="lead">Downloadable forms and templates related to municipal services.</p>
+	const soon = [
+		'Business Permit Application (PDF)',
+		'Request for Assessment Review (PDF)',
+		'Payment Slip (PDF)'
+	];
+	const ready = Object.values(facts).flatMap((office) =>
+		(office.forms ?? []).map((form) => ({ ...form, office: office.title }))
+	);
+</script>
 
-		<ul>
-			<li>
-				<button
-					type="button"
-					class="group relative inline-block text-yellow-400 hover:text-red-600"
-					disabled
-					aria-disabled="true"
-					aria-label="Business Permit Application (PDF) - download coming soon"
+<ul>
+	{#each ready as form (form.href)}
+		<li>
+			<a href={form.href} target="_blank" rel="noopener">
+				<svg viewBox="0 0 24 24" aria-hidden="true"
+					><path d="M6 3h8l4 4v14H6z" /><path class="down" d="M12 10v7M9 14l3 3 3-3" /></svg
 				>
-					Business Permit Application (PDF)
-					<span class="ml-2 text-xs text-gray-500">(coming soon)</span>
-				</button>
-			</li>
-			<li>
-				<button
-					type="button"
-					class="group relative inline-block text-yellow-400 hover:text-red-600"
-					disabled
-					aria-disabled="true"
-					aria-label="Request for Assessment Review (PDF) - download coming soon"
-				>
-					Request for Assessment Review (PDF)
-					<span class="ml-2 text-xs text-gray-500">(coming soon)</span>
-				</button>
-			</li>
-			<li>
-				<button
-					type="button"
-					class="group relative inline-block text-yellow-400 hover:text-red-600"
-					disabled
-					aria-disabled="true"
-					aria-label="Payment Slip (PDF) - download coming soon"
-				>
-					Payment Slip (PDF)
-					<span class="ml-2 text-xs text-gray-500">(coming soon)</span>
-				</button>
-			</li>
-		</ul>
-
-		<p>Return to the <a href="/citizens-charter">main Citizens' Charter</a>.</p>
-	</div>
-</div>
+				<strong>{form.name}</strong>
+				<span>{form.office}</span>
+			</a>
+		</li>
+	{/each}
+	{#each soon as name (name)}
+		<li>
+			<div>
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z" /></svg>
+				<strong>{name}</strong>
+				<span>Coming soon</span>
+			</div>
+		</li>
+	{/each}
+</ul>
 
 <style>
-	.container {
-		max-width: 900px;
-		margin: 32px auto;
-		padding: 16px;
+	ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+		gap: 0.75rem;
 	}
-	.card {
+	:is(a, div) {
+		display: grid;
+		height: 100%;
+		grid-template-columns: 2.4rem 1fr;
+		align-content: center;
+		gap: 0 0.9rem;
+		padding: 0.9rem 1rem;
+		border-radius: 0.4rem;
+	}
+	a {
 		background: #fff;
-		padding: 18px;
-		border-radius: 10px;
-		box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+		transition:
+			background 0.25s,
+			color 0.25s;
 	}
-	h1 {
-		margin-top: 0;
+	a:hover {
+		background: #181d39;
+		color: #fff;
 	}
-	.lead {
-		color: #374151;
+	div {
+		border: 1.5px dashed #9aa5c4;
+		color: #4c5677;
+	}
+	svg {
+		width: 2.4rem;
+		grid-row: span 2;
+		align-self: center;
+		fill: none;
+		stroke: #0674a8;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 1.5;
+	}
+	div svg {
+		stroke: #9aa5c4;
+	}
+	a:hover svg {
+		stroke: #fccb04;
+	}
+	a:hover .down {
+		animation: drop 0.7s infinite;
+	}
+	@keyframes drop {
+		from {
+			opacity: 0;
+			transform: translateY(-4px);
+		}
+	}
+	strong {
+		font-weight: 600;
+	}
+	span {
+		font-size: 0.844rem;
+	}
+	a:focus-visible {
+		outline: 3px solid #0674a8;
+		outline-offset: 2px;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		a:hover .down {
+			animation: none;
+		}
 	}
 </style>
