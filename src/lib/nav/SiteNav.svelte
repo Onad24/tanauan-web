@@ -135,6 +135,7 @@
 	// Tourism: the photo of the place being pointed at
 	const places = sections.find((section) => section.id === 'tourism').links;
 	let place = $state(0);
+	let near = $state(false); // the photos load once someone reaches for the menu
 	$effect(() => {
 		place = Math.max(
 			0,
@@ -234,7 +235,11 @@
 	aria-label="Main menu"
 	{onkeydown}
 	{onfocusout}
-	onfocusin={() => (hidden = false)}
+	onpointerenter={() => (near = true)}
+	onfocusin={() => {
+		hidden = false;
+		near = true;
+	}}
 >
 	<a class="brand" href="/" onclick={() => (phoneOpen = false)}>
 		<img src="/images/tanauan-logo.jpg" alt="" width="56" height="56" />
@@ -382,11 +387,10 @@
 						<div class="photos" aria-hidden="true">
 							{#each section.links as link, i (link.href)}
 								<img
-									src={link.photo}
+									src={near ? link.photo : undefined}
 									alt=""
 									width="560"
 									height="400"
-									loading="lazy"
 									class:on={place === i}
 								/>
 							{/each}
