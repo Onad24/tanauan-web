@@ -734,7 +734,7 @@
 		position: fixed;
 		top: 58%;
 		right: 0;
-		z-index: 40;
+		z-index: 38;
 		max-height: calc(100svh - 6rem);
 		overflow-y: auto;
 		border-radius: 0.75rem 0 0 0.75rem;
