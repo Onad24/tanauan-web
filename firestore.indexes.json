@@ -1,0 +1,73 @@
+{
+	"indexes": [
+		{
+			"collectionGroup": "posts",
+			"queryScope": "COLLECTION",
+			"fields": [
+				{ "fieldPath": "officeId", "order": "ASCENDING" },
+				{ "fieldPath": "status", "order": "ASCENDING" },
+				{ "fieldPath": "publishedAt", "order": "DESCENDING" }
+			]
+		},
+		{
+			"collectionGroup": "posts",
+			"queryScope": "COLLECTION",
+			"fields": [
+				{ "fieldPath": "type", "order": "ASCENDING" },
+				{ "fieldPath": "status", "order": "ASCENDING" },
+				{ "fieldPath": "publishedAt", "order": "DESCENDING" }
+			]
+		},
+		{
+			"collectionGroup": "services",
+			"queryScope": "COLLECTION",
+			"fields": [
+				{ "fieldPath": "officeId", "order": "ASCENDING" },
+				{ "fieldPath": "showInCharter", "order": "ASCENDING" },
+				{ "fieldPath": "order", "order": "ASCENDING" }
+			]
+		},
+		{
+			"collectionGroup": "staff",
+			"queryScope": "COLLECTION",
+			"fields": [
+				{ "fieldPath": "officeId", "order": "ASCENDING" },
+				{ "fieldPath": "active", "order": "ASCENDING" },
+				{ "fieldPath": "order", "order": "ASCENDING" }
+			]
+		},
+		{
+			"collectionGroup": "media_assets",
+			"queryScope": "COLLECTION",
+			"fields": [
+				{ "fieldPath": "officeId", "order": "ASCENDING" },
+				{ "fieldPath": "createdAt", "order": "DESCENDING" }
+			]
+		},
+		{
+			"collectionGroup": "audit_logs",
+			"queryScope": "COLLECTION",
+			"fields": [
+				{ "fieldPath": "officeId", "order": "ASCENDING" },
+				{ "fieldPath": "timestamp", "order": "DESCENDING" }
+			]
+		},
+		{
+			"collectionGroup": "citizen_surveys",
+			"queryScope": "COLLECTION",
+			"fields": [
+				{ "fieldPath": "officeId", "order": "ASCENDING" },
+				{ "fieldPath": "createdAt", "order": "DESCENDING" }
+			]
+		},
+		{
+			"collectionGroup": "licensing_requests",
+			"queryScope": "COLLECTION",
+			"fields": [
+				{ "fieldPath": "preferredDate", "order": "ASCENDING" },
+				{ "fieldPath": "status", "order": "ASCENDING" }
+			]
+		}
+	],
+	"fieldOverrides": []
+}

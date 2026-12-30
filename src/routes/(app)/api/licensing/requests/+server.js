@@ -1,51 +1,49 @@
-import fs from 'fs/promises';
-import path from 'path';
 import { json } from '@sveltejs/kit';
+import { COLLECTIONS, getCmsDb, nowIso } from '$lib/cms/db.js';
+import { LicensingRequestSchema } from '$lib/cms/schemas/entities.js';
 
 /**
- * Accept a licensing schedule request. Stores requests into data/licensing-requests.json
- * This replaces the lightweight stub with basic persistence for local development.
+ * Accept a licensing schedule request and persist it to Firestore `licensing_requests`.
+ * Replaces the previous local `fs.writeFile` stub that was incompatible with serverless/edge hosts.
  */
 export async function POST({ request }) {
+	let body;
 	try {
-		const body = await request.json();
-		// support multiple possible field names from the client
-		const name = body.name || body.fullName || body.clientName;
-		const contact = body.contact || body.email || '';
-		const purpose = body.purpose || body.applicationType || '';
-		const preferredDate = body.preferredDate || body.desiredDate || null;
+		body = await request.json();
+	} catch {
+		return json({ error: 'Invalid JSON body' }, { status: 400 });
+	}
 
-		if (!name || !purpose) {
-			return json({ error: 'missing required fields: name and purpose' }, { status: 400 });
-		}
+	const candidate = {
+		name: body.name || body.fullName || body.clientName || '',
+		contact: body.contact || body.email || '',
+		purpose: body.purpose || body.applicationType || '',
+		preferredDate: body.preferredDate || body.desiredDate || null,
+		status: 'new',
+		notes: '',
+		createdAt: nowIso()
+	};
 
+	const parsed = LicensingRequestSchema.safeParse(candidate);
+	if (!parsed.success) {
+		return json(
+			{ error: 'Invalid licensing request', details: parsed.error.issues },
+			{ status: 400 }
+		);
+	}
+
+	try {
+		const db = await getCmsDb();
+		const ref = db.collection(COLLECTIONS.LICENSING_REQUESTS).doc();
 		const entry = {
-			id: `req_${Date.now()}`,
-			name,
-			contact,
-			purpose,
-			preferredDate,
-			createdAt: new Date().toISOString()
+			id: ref.id,
+			officeId: 'licensing',
+			...parsed.data
 		};
-
-		const dataDir = path.join(process.cwd(), 'data');
-		const file = path.join(dataDir, 'licensing-requests.json');
-		await fs.mkdir(dataDir, { recursive: true });
-
-		let existing = [];
-		try {
-			const txt = await fs.readFile(file, 'utf8');
-			existing = JSON.parse(txt || '[]');
-		} catch (e) {
-			existing = [];
-		}
-
-		existing.push(entry);
-		await fs.writeFile(file, JSON.stringify(existing, null, 2), 'utf8');
-
-		return json({ success: true, entry }, { status: 201 });
+		await ref.set(entry);
+		return json({ ok: true, entry }, { status: 201 });
 	} catch (err) {
-		console.error('licensing request error', err);
-		return json({ error: 'server error' }, { status: 500 });
+		console.error('Error saving licensing request:', err?.message || err);
+		return json({ error: 'Failed to save request' }, { status: 500 });
 	}
 }

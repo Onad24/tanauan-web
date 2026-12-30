@@ -1,0 +1,285 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Headless CMS & Citizen Submissions architecture for Municipality of Tanauan.
+// ALL mutations/writes are performed exclusively by server-side SvelteKit Admin
+// APIs using the Firebase Admin SDK (which bypasses these rules and validates
+// payloads via Zod schemas in src/lib/cms/schemas/entities.js).
+// Direct client writes are DENIED across all collections.
+//
+// Firebase Auth Custom Claims (on signed-in CMS admin users):
+//   - role: string ('office_editor' | 'information_officer' | 'super_admin')
+//   - officeId: string | null (canonical officeId, used by office_editor)
+//   - assignedOfficeIds: list<string> (contains '*' or canonical officeIds, used by information_officer)
+//
+// Public Read Collections:
+//   - published_offices/{officeId}: materialized office snapshot (no PII)
+//   - published_pages/{pageKey}: materialized global page snapshot (no PII)
+//   - published_charter/{charterSlug}: materialized Citizen's Charter snapshot (no PII)
+//   - navigation/{navId}: navigation menu groups
+//   - site_settings/{settingId}: public site configuration
+//   - staff/{staffId}: public directory records (only readable when active == true; no email/phone)
+//   - posts/{postId}: news/announcements (ONLY readable when status is 'approved' or 'published')
+//   - awards/{awardId}: legacy public collection
+//   - officials/{officialId}: legacy public collection
+//   - nav_departments/{navId}: legacy public collection
+//
+// Authenticated / Role-Scoped Read Collections:
+//   - offices/{officeId}: draft/canonical office record (super_admin, scoped IO, scoped office_editor)
+//   - offices/{officeId}/blocks/{blockId}: office layout blocks (same scope as parent office)
+//   - offices/{officeId}/revisions/{revId}: office revision history (same scope as parent office)
+//   - services/{serviceId}: public when status == 'published', otherwise scoped admin/IO/editor
+//   - media_assets/{assetId}: uploaded media metadata (IO/super_admin all, office_editor scoped by officeId)
+//   - pages/{pageId}: global page drafts (information_officer or super_admin only)
+//   - pages/{pageId}/blocks/{blockId}: global page blocks (information_officer or super_admin only)
+//   - pages/{pageId}/revisions/{revId}: global page revisions (information_officer or super_admin only)
+//   - admin_users/{uid}: CMS user profile/role metadata (self or super_admin only; contains PII)
+//   - audit_logs/{logId}: append-only audit trail (information_officer or super_admin only)
+//   - citizen_surveys/{surveyId}: citizen feedback (PII: citizenName, contactNumber; IO/super_admin or scoped office_editor)
+//   - licensing_requests/{requestId}: licensing inquiries (PII: name, contact; IO/super_admin or office_editor with officeId == 'licensing')
+//
+// Server-Only Legacy Collections (all direct client access denied):
+//   - users/{userId}
+//   - office_page_data/{docId}
+//   - department_sections/{docId}
+//   - others/{docId}
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request comes from an authenticated Firebase Auth user
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user's UID matches the given userId
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check whether the user holds a specific CMS custom claim role
+    function hasRole(role) {
+      return isAuthenticated() &&
+        ('role' in request.auth.token) &&
+        request.auth.token.role == role;
+    }
+
+    function isSuperAdmin() {
+      return hasRole('super_admin');
+    }
+
+    function isInformationOfficer() {
+      return hasRole('information_officer');
+    }
+
+    function isOfficeEditor() {
+      return hasRole('office_editor');
+    }
+
+    // Reviewers: super_admin or information_officer
+    function isReviewer() {
+      return isSuperAdmin() || isInformationOfficer();
+    }
+
+    // Check if an information_officer is assigned to all offices ('*') or a specific officeId
+    function isInformationOfficerFor(officeId) {
+      return isInformationOfficer() &&
+        ('assignedOfficeIds' in request.auth.token) &&
+        request.auth.token.assignedOfficeIds is list &&
+        ('*' in request.auth.token.assignedOfficeIds ||
+          (officeId is string &&
+            officeId.size() > 0 &&
+            officeId in request.auth.token.assignedOfficeIds));
+    }
+
+    // Check if an office_editor is scoped to a specific non-empty canonical officeId
+    // Note: checking officeId is string && size() > 0 prevents null/missing officeId matching
+    function isOfficeEditorFor(officeId) {
+      return isOfficeEditor() &&
+        ('officeId' in request.auth.token) &&
+        request.auth.token.officeId is string &&
+        request.auth.token.officeId.size() > 0 &&
+        officeId == request.auth.token.officeId;
+    }
+
+    // Combined office scope check for read access
+    function canReadOfficeScope(officeId) {
+      return isSuperAdmin() ||
+        isInformationOfficerFor(officeId) ||
+        isOfficeEditorFor(officeId);
+    }
+
+    // ===============================================================
+    // Public Materialized Content Store & Public Reference Data
+    // (Read-only for clients; writes strictly server-side via Admin SDK)
+    // ===============================================================
+
+    match /published_offices/{officeId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /published_pages/{pageKey} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /published_charter/{charterSlug} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /navigation/{navId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /site_settings/{settingId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Public staff directory: only active staff entries are readable
+    match /staff/{staffId} {
+      allow read: if resource.data.active == true;
+      allow write: if false;
+    }
+
+    // Public posts: never expose draft, pending, rejected, or archived posts
+    match /posts/{postId} {
+      allow read: if resource.data.status == 'approved' ||
+                     resource.data.status == 'published';
+      allow write: if false;
+    }
+
+    // Legacy public collections (strangler-fig read-only compatibility)
+    match /awards/{awardId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /officials/{officialId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /nav_departments/{navId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // ===============================================================
+    // Authenticated / Role-Scoped CMS Collections
+    // ===============================================================
+
+    match /offices/{officeId} {
+      allow read: if canReadOfficeScope(officeId);
+      allow write: if false;
+
+      match /blocks/{blockId} {
+        allow read: if canReadOfficeScope(officeId);
+        allow write: if false;
+      }
+
+      match /revisions/{revId} {
+        allow read: if canReadOfficeScope(officeId);
+        allow write: if false;
+      }
+    }
+
+    // Services are publicly readable once published; drafts/non-published require office scope
+    match /services/{serviceId} {
+      allow read: if resource.data.status == 'published' ||
+                     canReadOfficeScope(resource.data.officeId);
+      allow write: if false;
+    }
+
+    // Media assets: reviewers (IO / super_admin) read all; office_editor scoped to own officeId
+    match /media_assets/{assetId} {
+      allow read: if isReviewer() ||
+                     isOfficeEditorFor(resource.data.officeId);
+      allow write: if false;
+    }
+
+    // Global pages and subcollections: reviewers (IO / super_admin) only
+    match /pages/{pageId} {
+      allow read: if isReviewer();
+      allow write: if false;
+
+      match /blocks/{blockId} {
+        allow read: if isReviewer();
+        allow write: if false;
+      }
+
+      match /revisions/{revId} {
+        allow read: if isReviewer();
+        allow write: if false;
+      }
+    }
+
+    // Admin user profiles (contains PII & role metadata): self or super_admin only
+    match /admin_users/{uid} {
+      allow read: if isOwner(uid) || isSuperAdmin();
+      allow write: if false;
+    }
+
+    // Append-only audit logs: reviewers (IO / super_admin) only
+    match /audit_logs/{logId} {
+      allow read: if isReviewer();
+      allow write: if false;
+    }
+
+    // ===============================================================
+    // Citizen Submissions (Contains PII — Strictly Role-Scoped)
+    // ===============================================================
+
+    match /citizen_surveys/{surveyId} {
+      allow read: if isReviewer() ||
+                     isOfficeEditorFor(resource.data.officeId);
+      allow write: if false;
+    }
+
+    match /licensing_requests/{requestId} {
+      allow read: if isReviewer() ||
+                     isOfficeEditorFor('licensing');
+      allow write: if false;
+    }
+
+    // ===============================================================
+    // Legacy Private / Internal Collections (Server Admin SDK Only)
+    // ===============================================================
+
+    match /users/{userId} {
+      allow read, write: if false;
+    }
+
+    match /office_page_data/{docId} {
+      allow read, write: if false;
+    }
+
+    match /department_sections/{docId} {
+      allow read, write: if false;
+    }
+
+    match /others/{docId} {
+      allow read, write: if false;
+    }
+
+    // ===============================================================
+    // Default Deny Catch-All
+    // ===============================================================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
