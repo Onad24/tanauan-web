@@ -2,7 +2,7 @@
 // Pure module: safe to import from SvelteKit server/client code and plain Node scripts.
 
 /**
- * Canonical catalog of all 38 municipal office routes under src/routes/(app)/Departments/.
+ * Canonical catalog of all 39 municipal office routes under src/routes/(app)/Departments/.
  * Every database record, RBAC claim, media folder, and Citizen's Charter link keys off `officeId`.
  */
 export const CANONICAL_OFFICES = [
@@ -217,6 +217,16 @@ export const CANONICAL_OFFICES = [
 		aliases: ['menro', 'environment', 'municipal environment and natural resources office']
 	},
 	{
+		officeId: 'mpco',
+		routeDir: 'MPCO',
+		charterSlug: null,
+		deptDefaultsKey: 'MPCO',
+		contentModule: 'custodian',
+		layoutTemplate: 'sister',
+		displayName: 'Municipal Property Custodian Office',
+		aliases: ['mpco', 'property custodian', 'property custodian office', 'municipal property custodian office']
+	},
+	{
 		officeId: 'mswdo',
 		routeDir: 'MSWDO',
 		charterSlug: 'social-welfare',
@@ -379,7 +389,7 @@ export const CANONICAL_OFFICES = [
 ];
 
 /**
- * All 38 route directories under src/routes/(app)/Departments/.
+ * All 39 route directories under src/routes/(app)/Departments/.
  * `MAO` is an alias route that shares `municipal-administrator`.
  */
 export const ALL_DEPARTMENT_ROUTE_DIRS = [

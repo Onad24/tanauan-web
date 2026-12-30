@@ -69,7 +69,7 @@ Assign roles via `POST /api/admin/cms/users/claims` (`super_admin` only). Claims
 ## 5. Seed & Verification Commands
 
 ```bash
-# Validate all 37 canonical offices & 25 content.js files against Zod (no credentials needed)
+# Validate all 38 canonical offices & 26 content.js files against Zod (no credentials needed)
 node scripts/seed-cms.mjs --dry-run
 
 # Seed Firestore & publish initial revisions (loads .env directly in Node 24)

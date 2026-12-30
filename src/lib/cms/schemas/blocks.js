@@ -1,5 +1,5 @@
 // Zod discriminated-union schemas for all 18 CMS block types:
-// - 9 office.* domain widget blocks (mapping all 38 municipal office pages)
+// - 9 office.* domain widget blocks (mapping all 39 municipal office pages)
 // - 9 core.* site-wide reusable CMS blocks (admin-added sections & non-office pages)
 // Pure module: no Node/env/Firestore imports.
 import { z } from 'zod';

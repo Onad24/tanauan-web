@@ -12,14 +12,14 @@ import { upcastBlock } from '../../src/lib/cms/upcasters.js';
 import { runSeed } from '../../scripts/seed-cms.mjs';
 import { createInMemoryDb } from './in-memory-db.mjs';
 
-test('normalizeOfficeId covers all 38 department directories and legacy aliases', () => {
+test('normalizeOfficeId covers all 39 department directories and legacy aliases', () => {
 	const actualDirs = fs
 		.readdirSync('src/routes/(app)/Departments', { withFileTypes: true })
 		.filter((d) => d.isDirectory())
 		.map((d) => d.name)
 		.sort();
 
-	assert.equal(actualDirs.length, 38, 'Expected 38 department route directories');
+	assert.equal(actualDirs.length, 39, 'Expected 39 department route directories');
 	assert.deepEqual(new Set(actualDirs), new Set(ALL_DEPARTMENT_ROUTE_DIRS));
 
 	for (const dir of actualDirs) {
@@ -36,6 +36,7 @@ test('normalizeOfficeId covers all 38 department directories and legacy aliases'
 	assert.equal(normalizeOfficeId('environment'), 'menro');
 	assert.equal(normalizeOfficeId('social-welfare'), 'mswdo');
 	assert.equal(normalizeOfficeId('hr'), 'hrmo');
+	assert.equal(normalizeOfficeId('Property Custodian Office'), 'mpco');
 	assert.equal(normalizeOfficeId('sanggunian'), 'sangguniang-bayan');
 	assert.equal(normalizeOfficeId('non-existent-office'), null);
 });
@@ -78,7 +79,7 @@ test('validateBlock accepts valid discriminated-union blocks and rejects malform
 	assert.equal(upcasted.schemaVersion, 1);
 });
 
-test('dry-run seed extracts, validates, and publishes all 37 canonical offices with 0 errors and < 150 KB each', async () => {
+test('dry-run seed extracts, validates, and publishes all 38 canonical offices with 0 errors and < 150 KB each', async () => {
 	const db = createInMemoryDb();
 	const report = await runSeed({ apply: false, targetDb: db, quiet: true });
 
