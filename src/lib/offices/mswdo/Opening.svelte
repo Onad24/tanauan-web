@@ -56,9 +56,8 @@
 		grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
 		grid-template-rows: auto auto;
 		gap: 2.5rem clamp(2rem, 6vw, 7rem);
-		padding: clamp(7.5rem, 17vh, 10rem) clamp(1.25rem, 4.5vw, 5rem) clamp(3rem, 6vw, 5rem);
-		background: #181d39;
-		color: #fff;
+		padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 4.5vw, 5rem);
+		background: var(--field);
 	}
 	h1 {
 		max-width: 46rem;
@@ -71,7 +70,7 @@
 	.tagline {
 		max-width: 40rem;
 		margin-top: 1rem;
-		color: #d3daf0;
+		color: var(--text);
 		line-height: 1.6;
 	}
 	h2 {
@@ -94,7 +93,7 @@
 		padding: 0.7rem 1rem;
 		border-radius: 0.4rem;
 		/* Yellow rises from the bottom on the one you point at */
-		background: linear-gradient(#fccb04 0 0) no-repeat 0 100% / 100% 0 #262d54;
+		background: linear-gradient(#fccb04 0 0) no-repeat 0 100% / 100% 0 var(--shield);
 		color: #fff;
 		font-weight: 500;
 		line-height: 1.3;
@@ -127,7 +126,7 @@
 		transform: scale(0.98);
 	}
 	button:focus-visible {
-		outline: 3px solid #fff;
+		outline: 3px solid var(--navy);
 		outline-offset: 2px;
 	}
 	.preview {
@@ -183,7 +182,6 @@
 		.opening {
 			grid-template-columns: minmax(0, 1fr);
 			gap: 1.75rem;
-			padding-top: 6.5rem;
 		}
 		.preview {
 			display: none;
@@ -191,7 +189,7 @@
 	}
 	@media (max-width: 599px) {
 		.tagline {
-			font-size: 0.9375rem;
+			font-size: 1rem;
 		}
 		ul {
 			gap: 0.5rem;

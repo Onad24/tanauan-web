@@ -1,4 +1,5 @@
 <script>
+	import '$lib/offices/palette.css';
 	import { onMount, tick } from 'svelte';
 	import { replaceState } from '$app/navigation';
 	import { page } from '$app/state';
@@ -64,7 +65,7 @@
 	/>
 </svelte:head>
 
-<main class="mswdo">
+<main class="mswdo office">
 	<Opening title={office.officeName} tagline={office.tagline} {chosen} {pick} />
 	<Route {chosen} {forms} place={schedule.location ?? 'Tanauan Municipal Hall'} />
 	<Team {pick} />
@@ -245,7 +246,7 @@
 	}
 	.duty {
 		padding-top: 1.1rem;
-		border-top: 3px solid #0674a8;
+		border-top: 3px solid var(--blue);
 		line-height: 1.6;
 	}
 	.duty p {
@@ -257,7 +258,7 @@
 		list-style: square;
 	}
 	.duty li::marker {
-		color: #0674a8;
+		color: var(--blue);
 	}
 	nav {
 		display: flex;
@@ -275,7 +276,7 @@
 	article a {
 		display: inline-block;
 		padding: 0.3rem 0;
-		color: #0674a8;
+		color: var(--blue);
 		font-weight: 600;
 		text-decoration: underline;
 		text-underline-offset: 0.25em;
@@ -304,13 +305,13 @@
 	}
 	.date {
 		margin: 0.3rem 0 0.6rem;
-		color: #4a5170;
+		color: var(--grey);
 		font-size: 0.9375rem;
 	}
 	.visit {
 		display: grid;
 		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-		background: #181d39;
+		background: var(--shield);
 		color: #fff;
 	}
 	.hall {
@@ -325,7 +326,7 @@
 	}
 	.details dl div {
 		padding-top: 0.8rem;
-		border-top: 1px solid #4b568c;
+		border-top: 1px solid #4a9cc6;
 	}
 	.details dd {
 		margin-top: 0.2rem;

@@ -132,8 +132,7 @@
 
 <style>
 	.change {
-		background: #181d39;
-		color: #fff;
+		background: var(--field);
 	}
 	.opening {
 		height: 210vh;
@@ -170,6 +169,7 @@
 		background: #fccb04;
 	}
 	.title {
+		color: #fff;
 		position: absolute;
 		z-index: 1;
 		right: 0;
@@ -222,7 +222,7 @@
 		flex-direction: column;
 		justify-content: center;
 		padding: 2rem clamp(1.25rem, 4.5vw, 5rem);
-		opacity: 0.35;
+		opacity: 0.8;
 		transition: opacity 0.5s;
 	}
 	ol li.active {
@@ -253,7 +253,6 @@
 		align-items: flex-end;
 		gap: 0.75rem 1.25rem;
 		margin-top: 2rem;
-		color: #d3daf0;
 		font-size: 1.0625rem;
 	}
 	.plot {
@@ -271,6 +270,7 @@
 	.now {
 		width: calc(var(--now) * var(--u));
 		height: calc(var(--now) * var(--u));
+		box-shadow: 0 0 0 1px var(--navy);
 		background: var(--use);
 		transform: scale(0);
 		transform-origin: 0 100%;
@@ -282,7 +282,7 @@
 	.plan {
 		width: calc(var(--now) * var(--u));
 		height: calc(var(--now) * var(--u));
-		border: 2px solid #fccb04;
+		border: 2px solid var(--navy);
 		opacity: 0;
 		transition:
 			width 0.9s 0.6s cubic-bezier(0.4, 0, 0.2, 1),
@@ -299,7 +299,6 @@
 		grid-template-columns: 1fr 1fr;
 		gap: 1.5rem 4rem;
 		padding: 3rem clamp(1.25rem, 4.5vw, 5rem) 4rem;
-		color: #d3daf0;
 		line-height: 1.65;
 	}
 	.end p {

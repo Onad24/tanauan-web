@@ -62,7 +62,7 @@
 	}
 	ellipse {
 		fill: none;
-		stroke: #7f8cc4;
+		stroke: #9ccbe3;
 		stroke-width: 0.55;
 		/* Years still to come stay faint */
 		opacity: 0.16;
@@ -110,7 +110,7 @@
 		width: 100%;
 		padding: 0.75rem 1rem;
 		border-radius: 0.4rem;
-		background: #262d54;
+		background: #084c73;
 		font-weight: 600;
 		text-align: left;
 		cursor: pointer;
@@ -129,7 +129,7 @@
 		outline-offset: 2px;
 	}
 	p {
-		color: #d3daf0;
+		color: #d3e7f2;
 	}
 	.next {
 		font-size: 0.9375rem;

@@ -1,6 +1,7 @@
 <script>
+	import Crew from '$lib/offices/Crew.svelte';
 	import Sister from '$lib/offices/mswdo/sister/Sister.svelte';
-	import { council } from '$lib/offices/council/content.js';
+	import { council, memberStaff } from '$lib/offices/council/content.js';
 	import Hall from '$lib/offices/council/Hall.svelte';
 
 	let { data } = $props();
@@ -24,4 +25,8 @@
 	description="Get a certified copy of an ordinance, accredit your group or submit a barangay budget to the Sangguniang Bayan of Tanauan, Leyte."
 >
 	{#snippet show()}<Hall {chosen} pick={(id) => (chosen = id)} />{/snippet}
+	{#snippet more()}<Crew
+			heading="The people who assist the council"
+			groups={memberStaff}
+		/>{/snippet}
 </Sister>

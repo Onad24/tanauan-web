@@ -457,13 +457,13 @@
 		--ease: cubic-bezier(0.2, 0.8, 0.25, 1);
 		position: fixed;
 		z-index: 40;
-		top: 4px;
+		top: 0;
 		right: 0;
 		left: 0;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		height: 5rem;
+		height: 5.25rem;
 		padding-inline: 1.5rem;
 		background: #fff;
 		color: #181d39;
@@ -483,7 +483,7 @@
 		font-family: inherit !important;
 	}
 	.small {
-		height: 4rem;
+		height: 4.25rem;
 	}
 	.away {
 		transform: translateY(calc(-100% - 6px));
@@ -501,7 +501,7 @@
 	.bar::before {
 		position: absolute;
 		z-index: -1;
-		inset: -4px 0 -2.5rem;
+		inset: 0 0 -2.5rem;
 		background: linear-gradient(rgb(14 18 40 / 0.62), rgb(14 18 40 / 0));
 		content: '';
 		opacity: 0;
@@ -1009,7 +1009,7 @@
 	@media (max-width: 1279px) {
 		.bar,
 		.small {
-			height: 4.5rem;
+			height: 4.75rem;
 			padding-inline: 1rem;
 		}
 		.brand img,

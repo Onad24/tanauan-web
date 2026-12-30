@@ -51,14 +51,14 @@
 						{#each [[62, 118, -14], [128, 84, 12]] as [x, y, tilt], k (k)}
 							<g class="draw" style:--i={k} transform="translate({x} {y}) rotate({tilt})">
 								<path
-									fill="#0674a8"
+									fill="#7cc7ea"
 									d="M-19-14c0-15 38-15 38 2 0 13-9 16-7 30 2 15-3 24-13 24s-14-9-13-22c1-13-5-19-5-34z"
 								/>
-								<circle cx="-16" cy="-35" r="8" fill="#0674a8" />
-								<circle cx="-3" cy="-38" r="5.5" fill="#0674a8" />
-								<circle cx="8" cy="-36" r="5" fill="#0674a8" />
-								<circle cx="17" cy="-31" r="4.5" fill="#0674a8" />
-								<circle cx="24" cy="-24" r="4" fill="#0674a8" />
+								<circle cx="-16" cy="-35" r="8" fill="#7cc7ea" />
+								<circle cx="-3" cy="-38" r="5.5" fill="#7cc7ea" />
+								<circle cx="8" cy="-36" r="5" fill="#7cc7ea" />
+								<circle cx="17" cy="-31" r="4.5" fill="#7cc7ea" />
+								<circle cx="24" cy="-24" r="4" fill="#7cc7ea" />
 							</g>
 						{/each}
 					{:else if event.id === 'marriage'}
@@ -67,9 +67,9 @@
 							<circle class="draw" style:--i="1" cx="124" cy="108" r="40" stroke="#e0b200" />
 							<path stroke="#fccb04" d="M103 77a40 40 0 0 1 15 28" />
 						</g>
-						<path class="draw" style:--i="2" fill="#0674a8" d="m78 42 13 13-13 14-13-14z" />
+						<path class="draw" style:--i="2" fill="#7cc7ea" d="m78 42 13 13-13 14-13-14z" />
 					{:else}
-						<path class="draw" style:--i="0" fill="#0674a8" d="M82 92h36v74H82z" />
+						<path class="draw" style:--i="0" fill="#7cc7ea" d="M82 92h36v74H82z" />
 						<path fill="#181d39" d="M66 164h68v9H66z" />
 						<path stroke="#181d39" stroke-width="3" d="M100 92V78" />
 						<path class="flame" fill="#fccb04" d="M100 32c17 21 17 46 0 48-17-2-17-27 0-48z" />
@@ -146,7 +146,7 @@
 	.tabs button {
 		padding: 0.65rem 1.25rem 0.9rem;
 		border-radius: 0.4rem 0.4rem 0 0;
-		background: #2c3463;
+		background: #1a73a3;
 		font-weight: 600;
 		cursor: pointer;
 		transform: translateY(0.45rem);
@@ -233,7 +233,7 @@
 	input {
 		width: 100%;
 		padding: 0.65rem 0.85rem;
-		border: 1px solid #8b95b5;
+		border: 1px solid #9fb8ca;
 		border-radius: 0.4rem;
 		background: #fff;
 	}

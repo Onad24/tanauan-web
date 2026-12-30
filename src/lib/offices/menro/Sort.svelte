@@ -80,7 +80,7 @@
 <style>
 	.sort {
 		padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 4.5vw, 5rem);
-		background: #eef2f8;
+		background: var(--pale);
 	}
 	.top {
 		display: grid;
@@ -138,7 +138,7 @@
 	.text {
 		display: block;
 		margin: 0.3rem auto 0;
-		color: #0674a8;
+		color: var(--blue);
 		font-weight: 600;
 		text-decoration: underline;
 		text-underline-offset: 0.25em;
@@ -151,7 +151,7 @@
 		margin-top: 2rem;
 	}
 	.bin {
-		--c: #0674a8;
+		--c: var(--blue);
 		--ink: #fff;
 		display: flex;
 		flex-direction: column;
@@ -162,7 +162,7 @@
 		--c: #181d39;
 	}
 	.residual {
-		--c: #4a5170;
+		--c: var(--grey);
 	}
 	.special {
 		--c: #fccb04;

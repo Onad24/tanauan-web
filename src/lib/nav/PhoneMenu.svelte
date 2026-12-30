@@ -183,7 +183,7 @@
 		position: fixed;
 		/* Above the floating buttons some pages have */
 		z-index: 51;
-		inset: 4px 0 0;
+		inset: 0;
 		overflow: hidden;
 		background: #181d39;
 		color: #fff;

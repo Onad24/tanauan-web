@@ -17,12 +17,12 @@
 
 <div>
 	<svg viewBox="0 0 600 316" class={chosen} class:papers aria-hidden="true">
-		<g fill="#2a3260">
+		<g fill="#1a73a3">
 			<path d="M20 118h92v164H20zM492 96h88v186h-88z" />
-			<path fill="#232a54" d="M112 150h62v132h-62zM430 138h62v144h-62z" />
+			<path fill="#084c73" d="M112 150h62v132h-62zM430 138h62v144h-62z" />
 		</g>
-		<path fill="#3a4478" d="M0 282h600v34H0z" />
-		<path stroke="#8b95b5" stroke-width="3" stroke-dasharray="26 20" d="M0 300h600" />
+		<path fill="#2a83b1" d="M0 282h600v34H0z" />
+		<path stroke="#9fb8ca" stroke-width="3" stroke-dasharray="26 20" d="M0 300h600" />
 		<path class="lot" d="M190 280V106h220v174" />
 
 		<g class="shop">
@@ -31,18 +31,18 @@
 			<!-- Inside, seen when the shutter is up -->
 			<path fill="#181d39" d="M206 164h116v118H206z" />
 			<g class="goods">
-				<path fill="#2c3668" d="M206 164h116v118H206z" />
-				<path stroke="#8b95b5" stroke-width="3" d="M212 200h104M212 232h104" />
+				<path fill="#1a73a3" d="M206 164h116v118H206z" />
+				<path stroke="#9fb8ca" stroke-width="3" d="M212 200h104M212 232h104" />
 				<g fill="#fccb04"><path d="M220 182h12v17h-12zM264 214h16v17h-16z" /></g>
 				<g fill="#fff"><path d="M238 187h12v12h-12zM290 184h16v15h-16zM222 219h14v12h-14z" /></g>
-				<g fill="#0674a8"><path d="M258 180h22v19h-22zM242 216h15v15h-15zM290 218h18v13h-18z" /></g>
+				<g fill="#7cc7ea"><path d="M258 180h22v19h-22zM242 216h15v15h-15zM290 218h18v13h-18z" /></g>
 				<path fill="#cdd6e6" d="M206 252h116v30H206z" />
 			</g>
 			<svg x="206" y="164" width="116" height="118" viewBox="0 0 116 118">
 				<g class="shutter">
 					<path fill="#b9c6dc" d="M0 0h116v118H0z" />
 					<path
-						stroke="#8b95b5"
+						stroke="#9fb8ca"
 						stroke-width="3"
 						d="M0 13h116M0 27h116M0 41h116M0 55h116M0 69h116M0 83h116M0 97h116M0 111h116"
 					/>
@@ -51,8 +51,8 @@
 			<!-- The permit hangs on the wall -->
 			<g class="permit">
 				<path fill="#fff" stroke="#181d39" stroke-width="3" d="M338 176h40v52h-40z" />
-				<path stroke="#8b95b5" stroke-width="3" d="M345 188h26M345 197h26" />
-				<circle cx="358" cy="213" r="7" fill="#0674a8" />
+				<path stroke="#9fb8ca" stroke-width="3" d="M345 188h26M345 197h26" />
+				<circle cx="358" cy="213" r="7" fill="#7cc7ea" />
 			</g>
 			{#each [0, 1, 2, 3, 4, 5, 6, 7] as i (i)}
 				<path fill={i % 2 ? '#fff' : '#0674a8'} d="M{180 + i * 30} 134h30v18a15 13 0 0 1-30 0z" />
@@ -64,7 +64,7 @@
 			</g>
 			<g class="sign fresh">
 				<path fill="#fff" d="M226 66h148v38H226z" />
-				<path fill="none" stroke="#0674a8" stroke-width="5" d="M246 85h34M292 85h62" />
+				<path fill="none" stroke="#7cc7ea" stroke-width="5" d="M246 85h34M292 85h62" />
 			</g>
 			<g class="closed">
 				<path fill="#181d39" stroke="#fccb04" stroke-width="3" d="M232 204h64v30h-64z" />
@@ -75,7 +75,7 @@
 		<g class="tricycle">
 			<circle cx="66" cy="282" r="17" /><circle cx="160" cy="282" r="17" />
 			<circle cx="112" cy="286" r="13" />
-			<path fill="#0674a8" stroke="none" d="M34 214h82l10 60H34z" />
+			<path fill="#7cc7ea" stroke="none" d="M34 214h82l10 60H34z" />
 			<path fill="#181d39" stroke="none" d="M44 226h46v22H44z" />
 			<path fill="#fccb04" stroke="none" d="M26 204h108l12 12H26z" />
 			<path d="M118 268h26l-10-34M144 268l16 14M134 234h18M106 246h22" />
@@ -83,7 +83,7 @@
 		<g class="pedicab">
 			<circle cx="60" cy="280" r="20" /><circle cx="160" cy="280" r="20" />
 			<path fill="#fccb04" stroke="none" d="M30 206h68v10H30z" />
-			<path fill="#0674a8" stroke="none" d="M34 238h54v28H34z" />
+			<path fill="#7cc7ea" stroke="none" d="M34 238h54v28H34z" />
 			<path d="M38 214v26M90 214v26M88 264l30 14 24-34M118 278h42l-18-34M108 246h20M134 236h16" />
 			<path d="M118 278l-6-28" />
 		</g>
@@ -92,9 +92,9 @@
 		</g>
 		<g class="sheet">
 			<path fill="#fff" d="M248 76h104v136H248z" />
-			<path stroke="#8b95b5" stroke-width="5" d="M264 98h72M264 116h72M264 134h44" />
-			<circle cx="322" cy="176" r="19" fill="none" stroke="#0674a8" stroke-width="5" />
-			<path fill="none" stroke="#0674a8" stroke-width="5" d="M313 176l7 7 12-13" />
+			<path stroke="#9fb8ca" stroke-width="5" d="M264 98h72M264 116h72M264 134h44" />
+			<circle cx="322" cy="176" r="19" fill="none" stroke="#7cc7ea" stroke-width="5" />
+			<path fill="none" stroke="#7cc7ea" stroke-width="5" d="M313 176l7 7 12-13" />
 		</g>
 	</svg>
 	<div class="stories" role="group" aria-label="What do you need from the office?">
@@ -114,7 +114,7 @@
 	}
 	.lot {
 		fill: none;
-		stroke: #7f8cc4;
+		stroke: #9ccbe3;
 		stroke-width: 3;
 		stroke-dasharray: 10 8;
 	}
@@ -225,7 +225,7 @@
 	}
 	button {
 		padding: 0.5rem 0.85rem;
-		border: 1px solid #7f8cc4;
+		border: 1px solid #9ccbe3;
 		border-radius: 0.3rem;
 		color: #fff;
 		font-weight: 600;
@@ -236,7 +236,7 @@
 			color 0.2s;
 	}
 	button:hover {
-		background: #2c3668;
+		background: #1a73a3;
 	}
 	[aria-pressed='true'],
 	[aria-pressed='true']:hover {

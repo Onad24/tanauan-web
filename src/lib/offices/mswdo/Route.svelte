@@ -258,7 +258,7 @@
 		--ease: cubic-bezier(0.2, 0.8, 0.25, 1);
 		padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 4.5vw, 5rem) clamp(4rem, 8vw, 7rem);
 		background: #fff;
-		color: #181d39;
+		color: var(--ink);
 		scroll-margin-top: 4rem;
 	}
 	.head {
@@ -268,7 +268,7 @@
 		justify-content: space-between;
 		gap: 1.25rem 3rem;
 		padding-bottom: 1.5rem;
-		border-bottom: 1px solid #181d39;
+		border-bottom: 1px solid var(--ink);
 	}
 	h2 {
 		max-width: 44rem;
@@ -286,8 +286,8 @@
 		gap: 0.75rem 2.25rem;
 	}
 	dt {
-		color: #4a5170;
-		font-size: 0.875rem;
+		color: var(--grey);
+		font-size: var(--tiny);
 	}
 	dd {
 		font-weight: 600;
@@ -309,9 +309,9 @@
 	}
 	.options label {
 		padding: 0.6rem 1rem;
-		border: 1px solid #b9c1d6;
+		border: 1px solid var(--line);
 		border-radius: 0.4rem;
-		font-size: 0.9375rem;
+		font-size: var(--small);
 		cursor: pointer;
 		transition:
 			background 0.25s,
@@ -319,18 +319,18 @@
 			border-color 0.25s;
 	}
 	.options label:hover {
-		border-color: #181d39;
-		background: #eef2f8;
+		border-color: var(--ink);
+		background: var(--pale);
 	}
 	.options .on,
 	.options .on:hover {
-		border-color: #181d39;
-		background: #181d39;
+		border-color: var(--ink);
+		background: var(--ink);
 		color: #fff;
 	}
 	.options label:has(:focus-visible),
 	.paper:has(:focus-visible) .box {
-		outline: 3px solid #0674a8;
+		outline: 3px solid var(--blue);
 		outline-offset: 2px;
 	}
 	input {
@@ -354,7 +354,7 @@
 	}
 	.hint {
 		margin-top: 1rem;
-		font-size: 0.9375rem;
+		font-size: var(--small);
 		line-height: 1.5;
 	}
 	.tools {
@@ -366,7 +366,7 @@
 	.tools button,
 	.form {
 		padding: 0.35rem 0;
-		color: #0674a8;
+		color: var(--blue);
 		font-weight: 600;
 		text-decoration: underline;
 		text-underline-offset: 0.25em;
@@ -374,7 +374,7 @@
 	}
 	.tools button:hover,
 	.form:hover {
-		color: #181d39;
+		color: var(--ink);
 	}
 	.form {
 		display: block;
@@ -387,7 +387,7 @@
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		gap: 0 1.25rem;
-		font-size: 0.9375rem;
+		font-size: var(--small);
 	}
 	.stop {
 		position: relative;
@@ -405,11 +405,11 @@
 		bottom: -0.35rem;
 		left: 0.95rem;
 		width: 3px;
-		background: #d5ddea;
+		background: var(--rail);
 		content: '';
 	}
 	.stop:not(.last)::after {
-		background: #0674a8;
+		background: var(--blue);
 		transform: scaleY(0);
 		transform-origin: 0 0;
 		transition: transform 0.55s var(--ease);
@@ -424,7 +424,7 @@
 		left: 0;
 		width: 2rem;
 		height: 2rem;
-		border: 3px solid #b9c1d6;
+		border: 3px solid var(--line);
 		border-radius: 50%;
 		background: #fff;
 		transition:
@@ -442,13 +442,13 @@
 	}
 	/* Where to go next */
 	.next .pin {
-		border-color: #181d39;
+		border-color: var(--ink);
 		background: #fccb04;
 		animation: here 2.2s infinite;
 	}
 	.done .pin {
-		border-color: #0674a8;
-		background: #0674a8;
+		border-color: var(--blue);
+		background: var(--blue);
 	}
 	.done .pin svg {
 		stroke-dashoffset: 0;
@@ -483,20 +483,20 @@
 		transition: background 0.2s;
 	}
 	.paper:hover {
-		background: #eef2f8;
+		background: var(--pale);
 	}
 	.box {
 		flex: none;
 		width: 1.6rem;
 		height: 1.6rem;
-		border: 1.5px solid #181d39;
+		border: 1.5px solid var(--ink);
 		border-radius: 0.3rem;
 		transition:
 			background 0.2s,
 			transform 0.4s cubic-bezier(0.3, 2, 0.5, 1);
 	}
 	.box svg {
-		stroke: #181d39;
+		stroke: var(--ink);
 	}
 	input:checked + .box {
 		background: #fccb04;
@@ -512,8 +512,8 @@
 	}
 	small {
 		display: block;
-		color: #4a5170;
-		font-size: 0.9375rem;
+		color: var(--grey);
+		font-size: var(--small);
 		font-weight: 400;
 		line-height: 1.45;
 	}
@@ -558,7 +558,7 @@
 		width: 5rem;
 		overflow: hidden;
 		border-radius: 0.4rem;
-		background: #e3e8f1;
+		background: var(--rail);
 	}
 	.helper img {
 		width: 100%;
@@ -567,7 +567,7 @@
 	}
 	.helper p {
 		max-width: 15rem;
-		font-size: 0.9375rem;
+		font-size: var(--small);
 		line-height: 1.4;
 	}
 	.helper strong {
@@ -579,8 +579,8 @@
 		max-width: 38rem;
 		margin: 1.25rem 0.7rem 0;
 		padding: 0.9rem 1.1rem;
-		background: #eef2f8;
-		font-size: 0.9375rem;
+		background: var(--pale);
+		font-size: var(--small);
 		line-height: 1.55;
 	}
 	@media (prefers-reduced-motion: reduce) {

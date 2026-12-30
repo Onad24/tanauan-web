@@ -34,8 +34,29 @@ export const legislative = {
 		}
 	],
 	staff: [
-		{ id: 'natividad', name: 'Atty. Miamor D. Natividad', title: 'LLSO IV' },
+		{ id: 'natividad', name: 'Atty. Miamor D. Natividad', title: 'Local Legislative Officer IV' },
 		...council.staff
 	],
 	photo: (id) => (id === 'natividad' ? null : council.photo(id))
 };
+
+// From the council's organizational structure, September 2026. Natividad, Seva and Obejas are shown above this list.
+export const crew = [
+	{
+		name: 'Officers',
+		people: [
+			['Eleuterio T. Lerios', 'SB Secretary'],
+			['Dante B. Cumpio', 'Local Legislative Officer I'],
+			['Gedson B. Redoña', 'Stenographer I']
+		]
+	},
+	{
+		name: 'Local legislative staff',
+		people: [
+			['Rhodetta A. Tondo', 'Local Legislative Staff II'],
+			['Jemmalyn C. Barcala', 'Local Legislative Staff II'],
+			['Juan Ermilo T. Rosal', 'Local Legislative Staff II']
+		]
+	},
+	{ name: 'Administrative aides', people: [['Policarpio Vergara'], ['Ryan Pangatungan']] }
+];

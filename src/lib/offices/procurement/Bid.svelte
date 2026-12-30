@@ -43,7 +43,7 @@
 		height: 13rem;
 		padding-top: 5rem;
 		overflow: hidden;
-		background: linear-gradient(#232a54 72%, #3a4478 0);
+		background: linear-gradient(#084c73 72%, #2a83b1 0);
 	}
 	.table p {
 		position: absolute;
@@ -100,7 +100,7 @@
 		display: block;
 		height: 4px;
 		margin-bottom: 7px;
-		background: #8b95b5;
+		background: #9fb8ca;
 	}
 	b {
 		position: absolute;
@@ -147,7 +147,7 @@
 	}
 	button {
 		padding: 0.6rem 1.1rem;
-		border: 1px solid #7f8cc4;
+		border: 1px solid #9ccbe3;
 		border-radius: 0.3rem;
 		font-weight: 600;
 		cursor: pointer;

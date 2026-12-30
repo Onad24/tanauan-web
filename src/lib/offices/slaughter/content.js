@@ -1,8 +1,10 @@
+import { portraits } from '$lib/offices/portraits.js';
+
 // Papers, steps and times come from the office's own Citizen's Charter and organizational chart
 const OFFICE = 'Municipal Slaughterhouse';
 const TREASURER = "Treasurer's Office";
-// This office has not given portraits
-export const photo = () => null;
+const files = import.meta.glob('./photos/*', { eager: true, query: '?url', import: 'default' });
+export const photo = portraits(files);
 
 const needs = [
 	{

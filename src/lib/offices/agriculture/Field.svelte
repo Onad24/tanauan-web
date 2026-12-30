@@ -74,7 +74,7 @@
 <style>
 	section {
 		padding-block: 4rem;
-		background: #f3f5f9;
+		background: var(--pale);
 		color: #181d39;
 	}
 	header,
@@ -114,7 +114,7 @@
 	}
 	button:focus-visible,
 	ul:focus-visible {
-		outline: 3px solid #0674a8;
+		outline: 3px solid var(--blue);
 		outline-offset: 2px;
 	}
 	ul {

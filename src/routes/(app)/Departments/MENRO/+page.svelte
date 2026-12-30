@@ -29,5 +29,9 @@
 >
 	{#snippet show()}<Truck {request} />{/snippet}
 	{#snippet before()}<Sort />{/snippet}
-	{#snippet more()}<Crew heading="The crew that keeps Tanauan clean" groups={crew} />{/snippet}
+	{#snippet more()}<Crew
+			heading="The crew that keeps Tanauan clean"
+			groups={crew}
+			photo={menro.photo}
+		/>{/snippet}
 </Sister>

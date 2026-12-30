@@ -53,14 +53,14 @@
 		<g class="stakes">
 			<path stroke="#181d39" stroke-width="5" d="M110 330v-34M410 330v-34" />
 			<path stroke="#fff" stroke-width="2" stroke-dasharray="7 5" d="M110 304h300" />
-			<path fill="#0674a8" d="M112 296l24 8-24 8zM408 296l-24 8 24 8z" />
+			<path fill="var(--blue)" d="M112 296l24 8-24 8zM408 296l-24 8 24 8z" />
 		</g>
 		<path
 			class="plan"
 			d="M140 330V200l120-80 120 80v130zM140 200h240M170 230h50v45h-50zM300 230h50v45h-50zM238 330v-70h44v70"
 		/>
 		<g class="tick">
-			<circle cx="380" cy="150" r="26" fill="#0674a8" />
+			<circle cx="380" cy="150" r="26" fill="var(--blue)" />
 			<path
 				fill="none"
 				stroke="#fff"
@@ -72,14 +72,14 @@
 		<g class="board">
 			<path stroke="#181d39" stroke-width="6" d="M440 330v-60M484 330v-60" />
 			<path fill="#fff" stroke="#181d39" stroke-width="4" d="M424 218h76v54h-76z" />
-			<path stroke="#0674a8" stroke-width="5" d="M434 234h56M434 246h56M434 258h30" />
+			<path stroke="var(--blue)" stroke-width="5" d="M434 234h56M434 246h56M434 258h30" />
 		</g>
 		<g class="walls">
 			<path fill="#fff" d="M140 200h240v130H140z" />
 			<path fill="#181d39" class="glass" d="M170 230h50v45h-50zM300 230h50v45h-50z" />
 			<path fill="#8b95b5" class="entry" d="M238 260h44v70h-44z" />
 		</g>
-		<path class="roof" fill="#0674a8" d="M120 204l140-94 140 94z" />
+		<path class="roof" fill="var(--blue)" d="M120 204l140-94 140 94z" />
 	</svg>
 </section>
 
@@ -90,7 +90,7 @@
 		align-items: center;
 		gap: 2.5rem clamp(2.5rem, 6vw, 7rem);
 		padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 4.5vw, 5rem);
-		background: #eef2f8;
+		background: var(--pale);
 	}
 	h2 {
 		font-size: clamp(1.8rem, 3.2vw, 3.1rem);
@@ -104,7 +104,7 @@
 		margin-top: 1.5rem;
 	}
 	li {
-		border-top: 1px solid #b9c1d6;
+		border-top: 1px solid var(--line);
 	}
 	button {
 		display: flex;
@@ -119,18 +119,18 @@
 		cursor: pointer;
 	}
 	button:focus-visible {
-		outline: 3px solid #0674a8;
+		outline: 3px solid var(--blue);
 		outline-offset: 2px;
 	}
 	.mark {
 		width: 1rem;
 		height: 1rem;
-		border: 2px solid #4a5170;
+		border: 2px solid var(--grey);
 		transition: background 0.3s;
 	}
 	.past .mark {
-		border-color: #0674a8;
-		background: #0674a8;
+		border-color: var(--blue);
+		background: var(--blue);
 	}
 	[aria-expanded='true'] .mark {
 		border-color: #181d39;

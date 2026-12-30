@@ -37,7 +37,7 @@
 <style>
 	.team {
 		padding: clamp(3.5rem, 7vw, 6.5rem) clamp(1.25rem, 4.5vw, 5rem);
-		background: #f3f5f9;
+		background: var(--pale);
 		color: #181d39;
 	}
 	h2 {
@@ -98,7 +98,7 @@
 	button {
 		margin-top: 0.35rem;
 		padding: 0.2rem 0;
-		color: #0674a8;
+		color: var(--blue);
 		font-size: 0.9375rem;
 		font-weight: 600;
 		text-align: left;

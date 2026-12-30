@@ -146,7 +146,7 @@
 	.sheet {
 		margin-top: 1.5rem;
 		padding: 1.5rem 1.6rem 1.6rem;
-		border: 1px solid #b9c1d6;
+		border: 1px solid var(--line);
 		border-top: 5px solid #181d39;
 		background: #fff;
 		box-shadow: 0 1.75rem 3rem -2rem #181d3973;
@@ -162,7 +162,7 @@
 	.sheet li {
 		position: relative;
 		padding: 0.32rem 0 0.32rem 1.6rem;
-		font-size: 0.9375rem;
+		font-size: var(--small);
 		line-height: 1.45;
 	}
 	.sheet li::before {
@@ -181,8 +181,8 @@
 	}
 	.sheet .done::before {
 		transform: scale(1.15);
-		border-color: #0674a8;
-		background: #0674a8;
+		border-color: var(--blue);
+		background: var(--blue);
 		box-shadow: inset 0 0 0 2px #fff;
 	}
 	.file {
@@ -195,14 +195,14 @@
 		font-weight: 600;
 	}
 	.file:hover {
-		background: #0674a8;
+		background: var(--blue);
 	}
 	.more {
 		margin-top: 1.5rem;
-		font-size: 0.9375rem;
+		font-size: var(--small);
 	}
 	.more a {
-		color: #0674a8;
+		color: var(--blue);
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
 	}
@@ -211,7 +211,7 @@
 		grid-template-columns: 11rem minmax(0, 1fr);
 		gap: 0 2rem;
 		padding: 1.25rem 0;
-		border-top: 1px solid #b9c1d6;
+		border-top: 1px solid var(--line);
 	}
 	h3 {
 		padding-top: 0.75rem;
@@ -263,7 +263,7 @@
 		stroke-dashoffset: 0;
 	}
 	input:focus-visible + .box {
-		outline: 3px solid #0674a8;
+		outline: 3px solid var(--blue);
 		outline-offset: 2px;
 	}
 	.what {
@@ -276,7 +276,7 @@
 	small {
 		display: block;
 		color: #4a5170;
-		font-size: 0.9375rem;
+		font-size: var(--small);
 	}
 	@media (max-width: 899px) {
 		.papers {

@@ -35,7 +35,7 @@
 		border-top: 6px solid #0674a8;
 		background: #fff;
 		color: #181d39;
-		box-shadow: 0.6rem 0.6rem 0 #2c3668;
+		box-shadow: 0.6rem 0.6rem 0 #1a73a3;
 	}
 	.title {
 		min-height: 2.6em;

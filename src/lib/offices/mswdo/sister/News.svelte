@@ -77,7 +77,7 @@
 <style>
 	.news {
 		padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 4.5vw, 5rem);
-		background: #eef2f8;
+		background: var(--pale);
 	}
 	h2 {
 		font-size: clamp(1.8rem, 3.2vw, 3.1rem);
@@ -105,7 +105,7 @@
 	img {
 		width: 100%;
 		aspect-ratio: 4 / 3;
-		background: #d5ddea;
+		background: var(--rail);
 		object-fit: cover;
 	}
 	h3 {
@@ -115,8 +115,8 @@
 		line-height: 1.3;
 	}
 	.date {
-		color: #4a5170;
-		font-size: 0.9375rem;
+		color: var(--grey);
+		font-size: var(--small);
 	}
 	.text {
 		display: -webkit-box;
@@ -133,7 +133,7 @@
 	button {
 		margin-top: 0.4rem;
 		padding: 0.35rem 0;
-		color: #0674a8;
+		color: var(--blue);
 		font-weight: 600;
 		text-decoration: underline;
 		text-underline-offset: 0.25em;
@@ -141,6 +141,6 @@
 	}
 	a:hover,
 	button:hover {
-		color: #181d39;
+		color: var(--ink);
 	}
 </style>

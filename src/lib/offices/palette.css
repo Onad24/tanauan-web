@@ -1,0 +1,92 @@
+/*
+ * The office pages take their colors from the seal of Tanauan: a gold field, a blue shield,
+ * navy letters, green leaves and a red "Official Seal".
+ *
+ * Measured on the seal: navy #0b153b, shield #117eb5, gold #fbca06, leaf #092c12, red #b01615.
+ * The shield is a little deeper here, so white text on it reaches 7.2 to 1.
+ */
+.office {
+	--navy: #181d39;
+	--shield: #0b5c88;
+	--shield-deep: #084c73;
+	--gold: #fccb04;
+
+	/* The soft field behind the opening, and the paler ones further down */
+	--field: #e8edf2;
+	--pale: #f1f5f8;
+	--photo: #dfe6ec;
+
+	--ink: var(--navy);
+	--text: #36405f;
+	--grey: #4a5170;
+	--soft: #d3e7f2;
+	--blue: var(--shield);
+	--line: #7b90ad;
+	--rail: #d0dcea;
+
+	/* The folder that fills with papers */
+	--fold-back: #084c73;
+	--fold-paper: #0a5480;
+	--fold-line: #7fb6d1;
+	--fold-text: #e4f1f8;
+
+	/* The choices inside the shield */
+	--pick-line: #9ccbe3;
+	--pick-hover: var(--shield-deep);
+
+	--small: 1rem;
+	--tiny: 0.9375rem;
+}
+
+/* The shield's sky: the offices that lead and keep the records */
+.office.sky {
+	--field: #d9eaf4;
+	--pale: #eef5fa;
+	--photo: #d3e4ef;
+}
+/* The gold: money, property and trade */
+.office.gold {
+	--field: #f9ecc0;
+	--pale: #fcf7e6;
+	--photo: #f1e6c4;
+}
+/* The leaves: health, land and food */
+.office.leaf {
+	--field: #dfeae0;
+	--pale: #f1f6f1;
+	--photo: #d8e4da;
+}
+/* The red letters: only for emergencies */
+.office.red {
+	--field: #f8e3e0;
+	--pale: #fcf3f1;
+	--photo: #efdad7;
+}
+/*
+ * The ring: a white page, navy letters and one gold accent. Blue is for links only.
+ * Navy on white is 17.7 to 1, --text 8.0, links 7.2, --line 3.6.
+ */
+.office.white {
+	--navy: #0b153b;
+	--gold: #fbca06;
+	--field: #fff;
+	--pale: #f5f7fa;
+	--photo: #e6eaf1;
+	--text: #46506b;
+	--grey: #46506b;
+	--line: #7b8798;
+	--rail: #c9d1de;
+
+	--fold-front: var(--navy);
+	--fold-back: #1d2a52;
+	--fold-paper: #2a3864;
+	--fold-line: #8d9bb8;
+	--fold-text: #fff;
+
+	--pick-ink: var(--navy);
+	--pick-line: var(--line);
+	--pick-hover: #e6eaf1;
+	--pick-on: var(--navy);
+	--pick-on-ink: #fff;
+	--pick-ring: var(--navy);
+}

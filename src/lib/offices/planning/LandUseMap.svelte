@@ -315,7 +315,7 @@
 		border-radius: 0.3rem;
 		background: #181d39;
 		color: #fff;
-		font-size: 0.875rem;
+		font-size: var(--tiny);
 		font-weight: 600;
 		pointer-events: none;
 		transform: translate(0.9rem, -2.2rem);
@@ -366,7 +366,7 @@
 		background: #fccb04;
 	}
 	.handle:focus-visible span {
-		outline: 3px solid #0674a8;
+		outline: 3px solid var(--blue);
 		outline-offset: 3px;
 	}
 	svg {
@@ -436,6 +436,7 @@
 		border: 0;
 		border-radius: 0.4rem;
 		background-color: #fff;
+		box-shadow: inset 0 0 0 1.5px var(--line);
 		font-weight: 400;
 	}
 	ul {
@@ -447,7 +448,7 @@
 		display: flex;
 		align-items: center;
 		gap: 0.7rem;
-		font-size: 0.9375rem;
+		font-size: var(--small);
 	}
 	li i {
 		width: 1rem;
@@ -463,7 +464,7 @@
 	}
 	.panel p {
 		margin-top: auto;
-		font-size: 0.875rem;
+		font-size: var(--tiny);
 		line-height: 1.6;
 	}
 	.panel a {
@@ -473,7 +474,7 @@
 	}
 	button:focus-visible,
 	select:focus-visible {
-		outline: 3px solid #0674a8;
+		outline: 3px solid var(--blue);
 		outline-offset: -3px;
 	}
 	@media (max-width: 899px) {

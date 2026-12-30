@@ -125,7 +125,7 @@
 		vector-effect: non-scaling-stroke;
 	}
 	.faint {
-		stroke: #4b568c;
+		stroke: #4a9cc6;
 	}
 	.line {
 		stroke: #fccb04;
@@ -148,7 +148,7 @@
 		height: 12.75rem;
 		padding-bottom: 0.5rem;
 		border-radius: 0.4rem;
-		color: #aab4d8;
+		color: #d0e4f0;
 		font-weight: 600;
 		cursor: pointer;
 		transition:
@@ -158,9 +158,9 @@
 	/* The word "Today" hangs under the line without moving the other days */
 	.day small {
 		position: absolute;
-		bottom: -1rem;
+		bottom: -1.15rem;
 		color: #fff;
-		font-size: 0.8125rem;
+		font-size: 0.9375rem;
 		font-weight: 500;
 	}
 	.day.on {
@@ -168,7 +168,7 @@
 	}
 	.day:hover,
 	.day[aria-pressed='true'] {
-		background: #262d54;
+		background: #084c73;
 		color: #fff;
 	}
 	button:focus-visible {
@@ -184,7 +184,7 @@
 	.services button {
 		padding: 0.55rem 0.95rem;
 		border-radius: 0.4rem;
-		background: #262d54;
+		background: #084c73;
 		font-size: 0.9375rem;
 		font-weight: 500;
 		cursor: pointer;
@@ -194,15 +194,18 @@
 			opacity 0.25s;
 	}
 	.services button:hover {
-		background: #394275;
+		background: #2a83b1;
 	}
 	.services [aria-pressed='true'],
 	.services [aria-pressed='true']:hover {
 		background: #fff;
 		color: #181d39;
 	}
+	/* Not offered on the chosen day */
 	.services .closed {
-		opacity: 0.45;
+		box-shadow: inset 0 0 0 1px #6db4d6;
+		background: transparent;
+		color: #d0e4f0;
 	}
 	.answer {
 		display: flex;
@@ -214,7 +217,7 @@
 	}
 	p {
 		max-width: 32rem;
-		color: #d3daf0;
+		color: #d3e7f2;
 		line-height: 1.5;
 	}
 	strong {

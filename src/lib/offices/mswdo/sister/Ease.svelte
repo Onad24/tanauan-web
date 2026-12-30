@@ -86,7 +86,7 @@
 	.ease {
 		padding: clamp(1.25rem, 2.5vw, 2.25rem);
 		border-radius: 0.6rem;
-		background: #262d54;
+		background: #084c73;
 	}
 	h2 {
 		font-size: 1.5rem;
@@ -101,7 +101,7 @@
 		gap: 0.75rem 1.5rem;
 		margin-top: 1.1rem;
 		padding-top: 1.1rem;
-		border-top: 1px solid #4b568c;
+		border-top: 1px solid #4a9cc6;
 	}
 	p {
 		font-weight: 600;
@@ -144,7 +144,7 @@
 		width: 2.6rem;
 		height: 1.4rem;
 		border-radius: 1rem;
-		background: #6673ad;
+		background: #6db4d6;
 	}
 	.switch i::after {
 		position: absolute;

@@ -31,13 +31,13 @@
 <style>
 	.box {
 		padding: 1.5rem;
-		background: #232a54;
+		background: #084c73;
 	}
 	.bar {
 		position: relative;
 		height: 5.5rem;
 		margin: 1rem 0 2.6rem;
-		background: linear-gradient(90deg, #3a4478 66.67%, #232a54 0);
+		background: linear-gradient(90deg, #2a83b1 66.67%, #084c73 0);
 	}
 	i {
 		position: absolute;

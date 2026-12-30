@@ -123,27 +123,7 @@
 		'/Tourism/Skimboarding',
 		'/Tourism/Our Products',
 		'/Tourism/Cultural Heritage',
-		'/Tourism/Tourist-Spots',
-		'/Departments/Planning',
-		'/Departments/MSWDO',
-		'/Departments/OSCA',
-		'/Departments/PWD',
-		'/Departments/Solo-Parent',
-		'/Departments/LYDO',
-		'/Departments/Day Care',
-		'/Departments/Health Office',
-		'/Departments/Sanitation',
-		'/Departments/Dental',
-		'/Departments/Civil Registrar',
-		'/Departments/MDRRMO',
-		'/Departments/PESO',
-		'/Departments/MENRO',
-		'/Departments/Engineering',
-		'/Departments/Assessors',
-		'/Departments/Licensing',
-		'/Departments/Treasurer',
-		'/Departments/Market',
-		'/Departments/Slaugtherhouse'
+		'/Tourism/Tourist-Spots'
 	];
 	const hasPhotoHeader = derived(page, ($page) =>
 		photoHeaderPages.includes(decodeURIComponent($page.url.pathname)) ||
@@ -263,11 +243,6 @@
 		<div class="loader-line" class:done={loaderDone} aria-hidden="true"></div>
 	</div>
 {/if}
-
-	<!-- Top Philippine Flag colored ribbon -->
-	<div
-		class="fixed top-0 right-0 left-0 z-50 h-[4px] w-full bg-gradient-to-r from-[#0038a8] via-[#fcd116] to-[#ce1126] shadow-sm"
-	></div>
 
 	<SiteNav
 		groups={navGroups}

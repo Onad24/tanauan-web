@@ -28,5 +28,9 @@
 >
 	{#snippet show()}<Blueprint {chosen} pick={(id) => (chosen = id)} />{/snippet}
 	{#snippet before()}<Stages />{/snippet}
-	{#snippet more()}<Crew heading="The people who check and build" groups={crew} />{/snippet}
+	{#snippet more()}<Crew
+			heading="The people who check and build"
+			groups={crew}
+			photo={engineering.photo}
+		/>{/snippet}
 </Sister>

@@ -4,13 +4,14 @@
 
 	let { title, tagline } = $props();
 
+	// Far enough apart to tell with every kind of color blindness
 	const uses = [
 		{ id: 'homes', label: 'Residential', color: '#fccb04' },
 		{ id: 'shops', label: 'Commercial', color: '#d9503f' },
-		{ id: 'public', label: 'Institutional', color: '#2563eb' },
-		{ id: 'industry', label: 'Industrial', color: '#9a5be0' },
+		{ id: 'public', label: 'Institutional', color: '#1f54c8' },
+		{ id: 'industry', label: 'Industrial', color: '#a974e5' },
 		{ id: 'tourism', label: 'Tourism', color: '#f58a1f' },
-		{ id: 'farmland', label: 'Agricultural', color: '#2f6d48' },
+		{ id: 'farmland', label: 'Agricultural', color: '#214c32' },
 		{ id: 'fishponds', label: 'Fishponds', color: '#93bccb' }
 	];
 	const names = [...BARANGAYS].sort((a, b) => a.localeCompare(b));
@@ -150,10 +151,9 @@
 		position: relative;
 		display: flex;
 		flex-direction: column;
-		min-height: 100svh;
+		min-height: calc(100svh - 84px);
 		overflow: hidden;
-		background: #11152b;
-		color: #fff;
+		background: var(--field);
 	}
 	.top {
 		position: relative;
@@ -191,7 +191,7 @@
 		border-radius: 0.3rem;
 		background: #fff;
 		color: #181d39;
-		font-size: 0.875rem;
+		font-size: 0.9375rem;
 		font-weight: 600;
 		white-space: nowrap;
 	}
@@ -216,7 +216,7 @@
 		position: relative;
 		max-width: 36rem;
 		margin: auto 0;
-		padding: 7rem 0 2rem clamp(1.25rem, 4.5vw, 5rem);
+		padding: 2rem 0 2rem clamp(1.25rem, 4.5vw, 5rem);
 		pointer-events: none;
 	}
 	.words a {
@@ -230,7 +230,7 @@
 		text-wrap: balance;
 	}
 	.tagline {
-		color: #d3daf0;
+		color: var(--text);
 		max-width: 27rem;
 		margin-top: 1.4rem;
 		font-size: 1.0625rem;
@@ -255,11 +255,11 @@
 		background: #ffe06a;
 	}
 	.plain {
-		box-shadow: inset 0 0 0 1.5px #8f9ac9;
+		box-shadow: inset 0 0 0 1.5px var(--shield);
 	}
 	.plain:hover {
-		background: #fff;
-		color: #181d39;
+		background: var(--navy);
+		color: #fff;
 	}
 	.controls {
 		position: relative;
@@ -268,19 +268,21 @@
 		align-items: center;
 		gap: 0.9rem 1.75rem;
 		padding: 1.1rem clamp(1.25rem, 4.5vw, 5rem) 1.2rem;
-		background: #181d39;
+		border-bottom: 5px solid var(--gold);
+		background: var(--shield);
+		color: #fff;
 	}
 	.years {
 		position: relative;
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		border-radius: 0.5rem;
-		background: #2c3462;
+		background: var(--shield-deep);
 	}
 	.years button {
 		position: relative;
 		padding: 0.6rem 1.15rem;
-		font-size: 0.8125rem;
+		font-size: 0.9375rem;
 		text-align: left;
 		transition: color 0.3s;
 	}
@@ -307,7 +309,7 @@
 	.find span {
 		display: block;
 		margin-bottom: 0.25rem;
-		font-size: 0.8125rem;
+		font-size: 0.9375rem;
 	}
 	.find select {
 		min-width: 12rem;
@@ -330,10 +332,10 @@
 		min-height: 2.2rem;
 		padding: 0 0.55rem;
 		border-radius: 0.4rem;
-		font-size: 0.875rem;
+		font-size: 0.9375rem;
 	}
 	.uses button:hover {
-		background: #2c3462;
+		background: var(--shield-deep);
 	}
 	.uses button[aria-pressed='true'] {
 		background: #fff;
@@ -342,18 +344,21 @@
 	.uses i {
 		width: 0.8rem;
 		height: 0.8rem;
-		box-shadow: 0 0 0 1px #8f9ac9;
+		box-shadow: 0 0 0 1.5px #fff;
 	}
 	.note {
 		grid-column: 1 / -1;
-		color: #d5dbf2;
-		font-size: 0.875rem;
+		color: var(--soft);
+		font-size: 0.9375rem;
 	}
 	button:focus-visible,
 	a:focus-visible,
 	select:focus-visible {
-		outline: 3px solid #fff;
+		outline: 3px solid var(--navy);
 		outline-offset: 3px;
+	}
+	.controls :is(button, select):focus-visible {
+		outline-color: #fff;
 	}
 
 	/* The title comes up over the model, then the controls */
@@ -411,7 +416,7 @@
 		}
 		.words {
 			margin: 0;
-			padding: 6rem 1.25rem 0;
+			padding: 1.75rem 1.25rem 0;
 		}
 		.stage {
 			position: relative;

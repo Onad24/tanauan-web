@@ -63,7 +63,7 @@
 <style>
 	.screen {
 		min-height: 17rem;
-		border: 0.6rem solid #55609a;
+		border: 0.6rem solid #6db4d6;
 		border-radius: 0.6rem;
 		background: #fff;
 		color: #181d39;
@@ -78,7 +78,7 @@
 		width: 0.7rem;
 		height: 0.7rem;
 		border-radius: 50%;
-		background: #8b95b5;
+		background: #9fb8ca;
 	}
 	.typed {
 		width: fit-content;

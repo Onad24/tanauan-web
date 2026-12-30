@@ -310,14 +310,56 @@ export const agriculture = {
 export const crew = [
 	{
 		name: 'Sections',
-		wide: true,
 		people: [
-			['Jimmy Lou Tebrero', 'Livestock'],
-			['Claridyl T. Abas', 'Crops'],
-			['Mariel C. Cornejo', 'Rice and high-value crops'],
-			['Roselyn M. Casilan', 'Fisheries'],
+			['Jimmy Lou Tebrero', 'Agricultural Technologist II, livestock'],
+			['Claridyl T. Abas', 'Agricultural Technologist, crops'],
+			['Mariel C. Cornejo', 'Agricultural Technologist, rice and high-value crops'],
+			['Roselyn M. Casilan', 'Agricultural Technologist, fisheries'],
 			['Glen C. Gil', 'Agricultural Technologist II'],
+			['Mary Cris G. Ripalda', 'Corn and cassava'],
 			['Hospicio Cesar', 'Coconut (PCA)']
+		]
+	},
+	{
+		name: 'Farm support',
+		people: [
+			['Micheal Salvaña', 'Extension services'],
+			['Ma. Theresa Almacin', 'Extension services'],
+			['Loueza Mae N. Games', 'Agricultural Extension Worker'],
+			['Ma. Teresa Arcena', 'Community Organizer'],
+			['Exuperio Cordero', 'Monitoring and evaluation'],
+			['Rommel De San Miguel', 'Monitoring and evaluation'],
+			['Willy Moralina', 'Crop insurance (PCIC)'],
+			['Lenneth Soyosa', 'Crop insurance (PCIC)'],
+			['Colin D. Ripalda', 'Geotagging and IT'],
+			['Jneen Y. Villamor', 'Seed distribution']
+		]
+	},
+	{
+		name: 'Field team',
+		people: [
+			['Kenn Gene C. Avila', 'Tractor Operator'],
+			['Jovito De Paz', 'Tractor Operator'],
+			['Sofronio Estabillo'],
+			['Anthony Duaban'],
+			['Joel Abasola'],
+			['Jason Cijas']
+		]
+	},
+	{
+		name: 'Fishery law enforcement',
+		people: [
+			['Alex L. Tabuyan'],
+			['Eje Estalane'],
+			['Mark C. Dela Cruz'],
+			['Randy Alicer'],
+			['Romeo Pahayahay'],
+			['Romarico Maglinte'],
+			['Pelagio Cadion'],
+			['Diosdado Lobres'],
+			['Roger Nogueras'],
+			['Christopher Catan'],
+			['Marbel Operio']
 		]
 	}
 ];

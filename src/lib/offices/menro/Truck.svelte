@@ -64,20 +64,20 @@
 			</div>
 		{/each}
 		<svg class="truck" viewBox="0 0 120 64">
-			<path fill="#0674a8" d="M2 8h76l6 8v34H2z" />
+			<path fill="#7cc7ea" d="M2 8h76l6 8v34H2z" />
 			<path fill="#055a83" d="M14 8h5v42h-5zM34 8h5v42h-5zM54 8h5v42h-5z" />
 			<path fill="#fff" d="M84 18h18l14 16v16H84z" />
 			<path fill="#181d39" d="M90 23h10l9 11H90z" />
 			<path fill="#fccb04" d="M112 40h5v6h-5zM0 44h118v7H0z" />
 			<g class="wheel"
-				><circle cx="24" cy="52" r="11" fill="#0d1126" /><path
+				><circle cx="24" cy="52" r="11" fill="#063a58" /><path
 					stroke="#cdd6e6"
 					stroke-width="3"
 					d="M24 46v12M18 52h12"
 				/></g
 			>
 			<g class="wheel"
-				><circle cx="96" cy="52" r="11" fill="#0d1126" /><path
+				><circle cx="96" cy="52" r="11" fill="#063a58" /><path
 					stroke="#cdd6e6"
 					stroke-width="3"
 					d="M96 46v12M90 52h12"
@@ -177,7 +177,7 @@
 		position: absolute;
 		inset: auto 0 0;
 		height: 2.1rem;
-		background: linear-gradient(90deg, #8b95b5 50%, #0000 0) 0 50% / 2.5rem 2px repeat-x #2a3260;
+		background: linear-gradient(90deg, #9fb8ca 50%, #0000 0) 0 50% / 2.5rem 2px repeat-x #1a73a3;
 	}
 	.house {
 		position: relative;
@@ -188,10 +188,10 @@
 		width: 100%;
 	}
 	.roof {
-		fill: #3a4478;
+		fill: #2a83b1;
 	}
 	.wall {
-		fill: #2a3260;
+		fill: #1a73a3;
 	}
 	.light,
 	.door {
@@ -203,7 +203,7 @@
 		transition: fill 0.4s calc(var(--i) * 45ms);
 	}
 	.on .roof {
-		fill: #0674a8;
+		fill: #7cc7ea;
 	}
 	.on .wall {
 		fill: #dbe4f0;
@@ -255,7 +255,7 @@
 		display: grid;
 		grid-template-columns: repeat(7, 1fr);
 		margin-top: 0.5rem;
-		color: #aab4da;
+		color: #d0e4f0;
 		text-align: center;
 	}
 	abbr {
@@ -279,7 +279,7 @@
 	dl {
 		min-height: 6.4rem;
 		margin-top: 1rem;
-		border-top: 1px solid #46518c;
+		border-top: 1px solid #4a9cc6;
 	}
 	dl div {
 		display: grid;
@@ -291,10 +291,10 @@
 		font-weight: 600;
 	}
 	dd {
-		color: #d3daf0;
+		color: #d3e7f2;
 	}
 	.tip {
-		color: #d3daf0;
+		color: #d3e7f2;
 		line-height: 1.6;
 	}
 	button {
@@ -323,7 +323,7 @@
 	}
 	@media (max-width: 599px) {
 		.days {
-			font-size: 0.875rem;
+			font-size: 0.9375rem;
 		}
 	}
 </style>

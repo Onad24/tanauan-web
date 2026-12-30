@@ -23,7 +23,7 @@
 				<div class="van">
 					<svg viewBox="0 0 120 64">
 						<path fill="#fff" stroke="#181d39" stroke-width="2.5" d="M4 12h70l24 4 16 18v18H4z" />
-						<path fill="#0674a8" d="M5 34h108v7H5z" />
+						<path fill="var(--blue)" d="M5 34h108v7H5z" />
 						<path fill="#181d39" d="M78 18h17l12 14H78z" />
 						<path fill="#b3261e" d="M32 15h6v6h6v6h-6v6h-6v-6h-6v-6h6z" />
 						<path class="light" fill="#fccb04" d="M62 5h14v8H62z" />
@@ -58,7 +58,7 @@
 		--stop: 75%;
 		overflow-x: clip;
 		padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 4.5vw, 5rem);
-		background: #eef2f8;
+		background: var(--pale);
 	}
 	.top {
 		display: flex;
@@ -79,7 +79,7 @@
 	}
 	.kinds button {
 		padding: 0.6rem 1rem;
-		border: 1px solid #b9c1d6;
+		border: 1px solid var(--line);
 		border-radius: 0.4rem;
 		background: #fff;
 		font-size: 0.9375rem;
@@ -99,7 +99,7 @@
 	}
 	button:focus-visible,
 	a:focus-visible {
-		outline: 3px solid #0674a8;
+		outline: 3px solid var(--blue);
 		outline-offset: 2px;
 	}
 	.way {
@@ -159,7 +159,7 @@
 		list-style: square;
 	}
 	ul li::marker {
-		color: #0674a8;
+		color: var(--blue);
 	}
 	.call {
 		display: inline-block;
@@ -172,12 +172,12 @@
 		transition: background 0.25s;
 	}
 	.call:hover {
-		background: #0674a8;
+		background: var(--blue);
 	}
 	.guide {
 		display: inline-block;
 		margin-top: 1.75rem;
-		color: #0674a8;
+		color: var(--blue);
 		font-weight: 600;
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
@@ -215,7 +215,7 @@
 		}
 		@keyframes blink {
 			to {
-				fill: #0674a8;
+				fill: var(--blue);
 			}
 		}
 		@keyframes roll {

@@ -13,11 +13,11 @@
 		play: ['They grow together', 'Sports, team building and seminars bring the offices closer.']
 	};
 	let chosen = $state('care');
-	const shirts = ['#0674a8', '#fccb04', '#fff', '#8b95b5', '#6fd08c'];
+	const shirts = ['#0674a8', '#fccb04', '#fff', '#9fb8ca', '#6fd08c'];
 </script>
 
 <svg viewBox="0 0 600 260" class={chosen} aria-hidden="true">
-	<path fill="#232a54" d="M0 0h600v260H0z" /><path fill="#3a4478" d="M0 222h600v38H0z" />
+	<path fill="#084c73" d="M0 0h600v260H0z" /><path fill="#2a83b1" d="M0 222h600v38H0z" />
 	<g class="care"
 		><path
 			fill="#fccb04"
@@ -26,7 +26,7 @@
 	>
 	<g class="speak"
 		><path fill="#fff" d="M130 26h340v58H320l-20 22-20-22H130z" /><path
-			stroke="#0674a8"
+			stroke="#7cc7ea"
 			stroke-width="8"
 			stroke-linecap="round"
 			d="M160 46h280M160 64h190"

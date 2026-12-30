@@ -28,7 +28,7 @@
 <style>
 	.week {
 		padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 4.5vw, 5rem);
-		background: #eef2f8;
+		background: var(--pale);
 	}
 	h2 {
 		font-size: clamp(1.8rem, 3.2vw, 3.1rem);
@@ -43,13 +43,13 @@
 	}
 	li {
 		padding: 1rem 1.25rem 1.25rem 0;
-		border-top: 3px solid #b9c1d6;
+		border-top: 3px solid var(--line);
 	}
 	.now {
-		border-color: #0674a8;
+		border-color: var(--blue);
 	}
 	.now p:first-child {
-		color: #0674a8;
+		color: var(--blue);
 		font-weight: 600;
 	}
 	h3 {

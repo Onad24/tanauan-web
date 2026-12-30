@@ -69,7 +69,7 @@
 <style>
 	.people {
 		padding: clamp(4rem, 9vw, 8rem) clamp(1.25rem, 4.5vw, 5rem);
-		background: #f3f5f9;
+		background: var(--pale);
 		color: #181d39;
 	}
 	img {
@@ -145,7 +145,7 @@
 	}
 	.team p {
 		margin-top: 0.15rem;
-		font-size: 0.9375rem;
+		font-size: var(--small);
 		line-height: 1.4;
 	}
 	.work {
@@ -213,7 +213,7 @@
 		list-style: square;
 	}
 	.duty li::marker {
-		color: #0674a8;
+		color: var(--blue);
 	}
 	@media (max-width: 899px) {
 		.team {

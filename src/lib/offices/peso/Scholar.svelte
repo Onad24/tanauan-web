@@ -67,7 +67,7 @@
 		align-items: start;
 		gap: 2.5rem clamp(2.5rem, 7vw, 8rem);
 		padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 4.5vw, 5rem);
-		background: #eef2f8;
+		background: var(--pale);
 	}
 	h2 {
 		max-width: 32rem;
@@ -106,7 +106,7 @@
 		place-items: center;
 		width: 1.6rem;
 		height: 1.6rem;
-		border: 2px solid #4a5170;
+		border: 2px solid var(--grey);
 		border-radius: 0.3rem;
 		background: #fff;
 		transition:
@@ -123,8 +123,8 @@
 		transition: stroke-dashoffset 0.3s;
 	}
 	.on .box {
-		border-color: #0674a8;
-		background: #0674a8;
+		border-color: var(--blue);
+		background: var(--blue);
 	}
 	.on .box svg {
 		stroke-dashoffset: 0;
@@ -151,11 +151,11 @@
 	}
 	.steps span {
 		height: calc((var(--i) + 1) * 1.25rem);
-		background: #333c6e;
+		background: #084c73;
 		transition: background 0.35s;
 	}
 	.steps .up {
-		background: #0674a8;
+		background: var(--blue);
 	}
 	.ready .steps .up {
 		background: #fccb04;
@@ -181,7 +181,7 @@
 	.amount {
 		margin-top: 1rem;
 		padding-top: 1rem;
-		border-top: 1px solid #46518c;
+		border-top: 1px solid #4a9cc6;
 	}
 	b {
 		font-family: 'Saira', 'Inter', sans-serif;
@@ -196,7 +196,7 @@
 	ul {
 		margin-top: 0.4rem;
 		padding-left: 1.1rem;
-		color: #d3daf0;
+		color: #d3e7f2;
 		line-height: 1.6;
 		list-style: square;
 	}

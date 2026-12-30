@@ -53,10 +53,10 @@
 								<path fill="#fccb04" d="M53 44c0-40 54-40 54 0z" />
 								<path fill="#e0b200" d="M46 42h68v7H46zM75 13h10v29H75z" />
 							{:else if role === 'business'}
-								<path fill="#0674a8" d="M52 112h56v38H52z" />
+								<path fill="#7cc7ea" d="M52 112h56v38H52z" />
 								<path
 									fill="none"
-									stroke="#0674a8"
+									stroke="#7cc7ea"
 									stroke-width="6"
 									d="M56 114l8-12M104 114l-8-12"
 								/>
@@ -104,8 +104,8 @@
 		display: block;
 		width: 100%;
 		padding: 0.8rem 0;
-		border-bottom: 1px solid #46518c;
-		color: #d3daf0;
+		border-bottom: 1px solid #4a9cc6;
+		color: #d3e7f2;
 		font-family: 'Saira', 'Inter', sans-serif;
 		font-size: 1.25rem;
 		font-weight: 600;
@@ -294,7 +294,7 @@
 		.roles button {
 			width: auto;
 			padding: 0.5rem 0.85rem;
-			border: 1px solid #7f8cc4;
+			border: 1px solid #9ccbe3;
 			border-radius: 0.4rem;
 			font-size: 1rem;
 		}

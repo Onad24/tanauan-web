@@ -170,7 +170,7 @@
 	}
 	button {
 		padding: 0.5rem 0.85rem;
-		border: 1px solid #7f8cc4;
+		border: 1px solid #9ccbe3;
 		border-radius: 0.3rem;
 		color: #fff;
 		font-weight: 600;
@@ -180,7 +180,7 @@
 			color 0.2s;
 	}
 	button:hover {
-		background: #2c3668;
+		background: #1a73a3;
 	}
 	[aria-pressed='true'],
 	[aria-pressed='true']:hover {
@@ -261,7 +261,7 @@
 		inset: 0 0 auto;
 		height: 0.7rem;
 		border-radius: 0.35rem;
-		background: #7f8cc4;
+		background: #9ccbe3;
 		content: '';
 	}
 	.receipt {
@@ -284,7 +284,7 @@
 	}
 	dl {
 		margin-top: 0.7rem;
-		border-top: 1px dashed #8b95b5;
+		border-top: 1px dashed #9fb8ca;
 		font-variant-numeric: tabular-nums;
 	}
 	dl div {
@@ -315,7 +315,7 @@
 	.receipt p {
 		margin-top: 0.5rem;
 		color: #4a5170;
-		font-size: 0.875rem;
+		font-size: 0.9375rem;
 		line-height: 1.4;
 	}
 	@container (max-width: 32rem) {

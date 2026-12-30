@@ -10,9 +10,9 @@
 </script>
 
 <svg viewBox="0 0 600 250" class={chosen} aria-hidden="true">
-	<path fill="#232a54" d="M0 0h600v250H0z" />
+	<path fill="#084c73" d="M0 0h600v250H0z" />
 	<path fill="#fff" d="M60 36h480v178H60z" />
-	<path fill="#0674a8" d="M60 36h480v26H60z" />
+	<path fill="#7cc7ea" d="M60 36h480v26H60z" />
 	<g class="who one">
 		<circle cx="150" cy="112" r="22" fill="#d9b38c" />
 		<path fill="#181d39" d="M126 112a24 26 0 0 1 48 0q-24-16-48 0zM112 190q0-46 38-46t38 46z" />
@@ -30,7 +30,7 @@
 	<path
 		class="new"
 		fill="none"
-		stroke="#0674a8"
+		stroke="#7cc7ea"
 		stroke-width="9"
 		stroke-linecap="round"
 		pathLength="1"

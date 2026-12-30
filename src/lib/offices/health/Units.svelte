@@ -55,12 +55,12 @@
 		flex-wrap: wrap;
 		gap: 0.25rem 1.75rem;
 		margin-top: 1.5rem;
-		border-bottom: 1px solid #b9c1d6;
+		border-bottom: 1px solid var(--line);
 	}
 	button {
 		position: relative;
 		padding: 0.75rem 0;
-		color: #4a5170;
+		color: var(--grey);
 		font-weight: 600;
 		cursor: pointer;
 	}
@@ -68,7 +68,7 @@
 		position: absolute;
 		inset: auto 0 -1px;
 		height: 3px;
-		background: #0674a8;
+		background: var(--blue);
 		content: '';
 		transform: scaleX(0);
 		transform-origin: 0 0;
@@ -82,7 +82,7 @@
 		transform: none;
 	}
 	button:focus-visible {
-		outline: 3px solid #0674a8;
+		outline: 3px solid var(--blue);
 		outline-offset: 2px;
 	}
 	ul {

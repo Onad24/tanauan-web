@@ -45,7 +45,7 @@
 	a {
 		padding: 0.75rem 1.25rem 0.85rem;
 		border-radius: 0.4rem;
-		box-shadow: inset 0 0 0 1.5px #8f9ac9;
+		box-shadow: inset 0 0 0 1.5px var(--shield);
 		font-family: 'Saira', 'Inter', sans-serif;
 		font-size: 1.625rem;
 		font-weight: 600;
@@ -55,16 +55,16 @@
 			color 0.25s;
 	}
 	a:hover {
-		background: #fff;
-		color: #181d39;
+		background: var(--navy);
+		color: #fff;
 	}
 	.first {
 		background: #fccb04;
-		box-shadow: none;
+		box-shadow: inset 0 0 0 1.5px var(--navy);
 		color: #181d39;
 	}
 	a:focus-visible {
-		outline: 3px solid #fff;
+		outline: 3px solid var(--navy);
 		outline-offset: 3px;
 	}
 	span {
@@ -74,7 +74,6 @@
 			sans-serif;
 	}
 	p {
-		color: #d3daf0;
-		font-size: 0.9375rem;
+		color: var(--text);
 	}
 </style>

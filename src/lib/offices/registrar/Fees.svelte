@@ -31,7 +31,7 @@
 		grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
 		gap: 2rem clamp(2.5rem, 7vw, 8rem);
 		padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 4.5vw, 5rem);
-		background: #eef2f8;
+		background: var(--pale);
 	}
 	h2 {
 		font-size: clamp(1.8rem, 3.2vw, 3.1rem);

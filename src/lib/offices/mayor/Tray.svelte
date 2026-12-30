@@ -9,23 +9,23 @@
 </script>
 
 <svg viewBox="0 0 600 230" aria-hidden="true">
-	<path fill="#232a54" d="M0 0h600v230H0z" />
-	<path fill="#3a4478" d="M0 172h600v58H0z" />
-	<path fill="#2c3668" d="M236 34h128v138H236z" /><path fill="#fccb04" d="M296 48h8v60h-8z" /><path
-		fill="#0674a8"
+	<path fill="#084c73" d="M0 0h600v230H0z" />
+	<path fill="#2a83b1" d="M0 172h600v58H0z" />
+	<path fill="#1a73a3" d="M236 34h128v138H236z" /><path fill="#fccb04" d="M296 48h8v60h-8z" /><path
+		fill="#7cc7ea"
 		d="M304 48h40v14h-40z"
 	/><path fill="#d9503f" d="M304 62h40v14h-40z" /><path fill="#fff" d="M304 48l16 14-16 14z" />
-	<path fill="#b9c6dc" d="M196 138h208v14H196z" /><path fill="#8b95b5" d="M210 152h180v48H210z" />
-	<path fill="#dbe4f0" d="M20 150h104v50H20z" /><path fill="#55609a" d="M34 162h76v8H34z" />
+	<path fill="#b9c6dc" d="M196 138h208v14H196z" /><path fill="#9fb8ca" d="M210 152h180v48H210z" />
+	<path fill="#dbe4f0" d="M20 150h104v50H20z" /><path fill="#6db4d6" d="M34 162h76v8H34z" />
 	<path fill="#dbe4f0" d="M476 112h104v88H476z" /><path
-		fill="#55609a"
+		fill="#6db4d6"
 		d="M490 126h22v20h-22zM544 126h22v20h-22zM514 160h28v40h-28z"
 	/>
 	{#key chosen}
 		<g class="letter">
-			<path fill="#fff" stroke="#8b95b5" stroke-width="2" d="M-26-34h52v34h-52z" /><path
+			<path fill="#fff" stroke="#9fb8ca" stroke-width="2" d="M-26-34h52v34h-52z" /><path
 				fill="none"
-				stroke="#8b95b5"
+				stroke="#9fb8ca"
 				stroke-width="2"
 				d="M-26-34l26 20 26-20"
 			/>

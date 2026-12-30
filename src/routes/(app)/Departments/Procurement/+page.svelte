@@ -21,5 +21,9 @@
 	description="How the municipality of Tanauan, Leyte buys goods and services, from the invitation to bid to the award."
 >
 	{#snippet show()}<Bid />{/snippet}
-	{#snippet more()}<Crew heading="The people who canvass and buy" groups={crew} />{/snippet}
+	{#snippet more()}<Crew
+			heading="The people who canvass and buy"
+			groups={crew}
+			photo={procurement.photo}
+		/>{/snippet}
 </Sister>

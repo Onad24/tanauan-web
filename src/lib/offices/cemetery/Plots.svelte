@@ -16,16 +16,16 @@
 	</g>
 {/snippet}
 <svg viewBox="0 0 600 260" aria-hidden="true">
-	<path fill="#232a54" d="M0 0h600v260H0z" />
-	<path fill="#2c3668" d="M0 150q150-60 320-26t280-20v156H0z" />
-	<path fill="#3a4478" d="M0 206h600v54H0z" />
-	<g fill="#8b95b5">
+	<path fill="#084c73" d="M0 0h600v260H0z" />
+	<path fill="#1a73a3" d="M0 150q150-60 320-26t280-20v156H0z" />
+	<path fill="#2a83b1" d="M0 206h600v54H0z" />
+	<g fill="#9fb8ca">
 		{#each [50, 110, 170] as x (x)}<path d="M{x} 160h8v14h14v8h-14v32h-8v-32h-14v-8h14z" />{/each}
 	</g>
 	<path fill="#b9c6dc" d="M236 92h176v120H236z" />
 	{#each [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] as i (i)}
 		<path
-			fill={niche && i === 6 ? '#fff' : '#55609a'}
+			fill={niche && i === 6 ? '#fff' : '#6db4d6'}
 			d="M{244 + (i % 4) * 41} {100 + Math.floor(i / 4) * 37}h35v31h-35z"
 		/>
 	{/each}

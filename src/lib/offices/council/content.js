@@ -130,3 +130,23 @@ const book = (key, list) => ({
 });
 export const council = book('council', programs);
 export const vice = book('vice-mayor', [copy]);
+
+// From the council's organizational structure, September 2026
+export const memberStaff = [
+	{ name: 'Office of the Secretary', people: [['Eleuterio T. Lerios', 'SB Secretary']] },
+	{
+		name: 'Staff of the council members',
+		people: [
+			['Gladys V. Ocena', 'For Hon. Jan Elmer V. Magdalaga'],
+			['Jessel Ann Permejo', 'For Hon. Mark Christian Ferdinand L. Gimenez'],
+			['Chezzel Ripalda', 'For Hon. Mae Jane Angelie M. Morabe-Borais'],
+			['Elizabeth Fiel', 'For Hon. Cherry Anne T. Fiel'],
+			['Sheena Jansen Doguiles', 'For Hon. Mark Efren E. Merilo'],
+			['Jandale Rupert Quiero', 'For Hon. Josie M. Creer'],
+			['Ma. Corazon Mendiola', 'For Hon. Quintin T. Octa, Jr.'],
+			['Antonio Gomez', 'For Hon. Lauro A. Villero'],
+			['Nygelou Sabalza', 'For Hon. Kyle C. Mesias'],
+			['Cesario Halayahay, Jr.', 'For Hon. Efren E. Merilo']
+		]
+	}
+].map((group) => ({ ...group, wide: group.people.length > 8 }));

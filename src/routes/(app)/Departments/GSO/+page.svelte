@@ -1,6 +1,6 @@
 <script>
 	import Sister from '$lib/offices/mswdo/sister/Sister.svelte';
-	import { gso, staff } from '$lib/offices/gso/content.js';
+	import { crew, gso } from '$lib/offices/gso/content.js';
 	import Event from '$lib/offices/gso/Event.svelte';
 	import Crew from '$lib/offices/Crew.svelte';
 
@@ -23,8 +23,7 @@
 	{#snippet show()}<Event {chosen} pick={(id) => (chosen = id)} />{/snippet}
 	{#snippet more()}<Crew
 			heading="The people who will help you"
-			groups={[
-				{ name: 'Office staff', wide: true, people: staff.slice(1).map((s) => [s.name, s.title]) }
-			]}
+			groups={crew}
+			photo={gso.photo}
 		/>{/snippet}
 </Sister>

@@ -152,7 +152,7 @@
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
 		gap: 0 clamp(2rem, 5vw, 6rem);
 		padding: clamp(4rem, 9vw, 8rem) clamp(1.25rem, 4.5vw, 5rem);
-		background: #f3f5f9;
+		background: var(--pale);
 		color: #181d39;
 		scroll-margin-top: 4rem;
 	}
@@ -240,7 +240,7 @@
 		font-weight: 600;
 	}
 	.amount:focus-within {
-		border-color: #0674a8;
+		border-color: var(--blue);
 	}
 	.amount input {
 		width: 100%;
@@ -257,7 +257,7 @@
 		margin-top: 0.75rem;
 		appearance: none;
 		background:
-			linear-gradient(#0674a8, #0674a8) 0 50% / var(--at) 6px no-repeat,
+			linear-gradient(var(--blue), var(--blue)) 0 50% / var(--at) 6px no-repeat,
 			linear-gradient(#d5e0ef, #d5e0ef) 0 50% / 100% 6px no-repeat;
 		cursor: pointer;
 	}
@@ -265,7 +265,7 @@
 		width: 1.75rem;
 		height: 1.75rem;
 		appearance: none;
-		border: 5px solid #0674a8;
+		border: 5px solid var(--blue);
 		border-radius: 50%;
 		background: #fff;
 		transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1);
@@ -276,7 +276,7 @@
 	input[type='range']::-moz-range-thumb {
 		width: 1.2rem;
 		height: 1.2rem;
-		border: 5px solid #0674a8;
+		border: 5px solid var(--blue);
 		border-radius: 50%;
 		background: #fff;
 	}
@@ -308,8 +308,8 @@
 	.small {
 		margin-top: auto;
 		padding-top: 1.5rem;
-		color: #cfd6ef;
-		font-size: 0.875rem;
+		color: #d3e7f2;
+		font-size: var(--tiny);
 		line-height: 1.6;
 	}
 	.path {

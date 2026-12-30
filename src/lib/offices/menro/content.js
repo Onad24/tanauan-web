@@ -303,54 +303,54 @@ export const crew = [
 	{
 		name: 'Drivers and operators',
 		people: [
-			['Glicerio Roa, Jr.'],
-			['Bernardo Gerilla'],
-			['Bernie Songalia'],
-			['Semion Roa'],
-			['Paulo Songalia'],
-			['Renee Primer', 'Driver and mechanic'],
+			['Glicerio Roa, Jr.', '', 'roa-glicerio'],
+			['Bernardo Gerilla', '', 'gerilla'],
+			['Bernie Songalia', '', 'songalia-bernie'],
+			['Semion Roa', '', 'roa-semion'],
+			['Paulo Songalia', '', 'songalia-paulo'],
+			['Renee Primer', 'Driver and mechanic', 'primer'],
 			['Efren Zabala', 'Heavy equipment operator'],
-			['Arjohn Mark A. Perez', 'Heavy equipment operator']
+			['Arjohn Mark A. Perez', 'Heavy equipment operator', 'perez-arjohn']
 		]
 	},
 	{
 		name: 'Collectors',
 		wide: true,
 		people: [
-			['Carlito Olimberio, Jr.'],
-			['Mark Abalos'],
-			['Emanuel Cinco'],
-			['Florentino Tabalno'],
-			['Lolito Lumanta'],
-			['Reymark Cinco'],
-			['Jodel Basco'],
-			['Rico Flores'],
-			['Ephraim Moreto'],
-			['Rudy Catindoy'],
-			['Alejandro Maca'],
+			['Carlito Olimberio, Jr.', '', 'olimberio'],
+			['Mark Abalos', '', 'abalos'],
+			['Emanuel Cinco', '', 'cinco-emanuel'],
+			['Florentino Tabalno', '', 'tabalno'],
+			['Lolito Lumanta', '', 'lumanta'],
+			['Reymark Cinco', '', 'cinco-reymark'],
+			['Jodel Basco', '', 'basco'],
+			['Rico Flores', '', 'flores'],
+			['Ephraim Moreto', '', 'moreto'],
+			['Rudy Catindoy', '', 'catindoy'],
+			['Alejandro Maca', '', 'maca'],
 			['Ariel Obalan'],
-			['Peter Corales'],
-			['Antonio De Paz'],
-			['Joevinaldo Tuscano'],
-			['Jeffrey Salazar'],
-			['Arnel Abas']
+			['Peter Corales', '', 'corales'],
+			['Antonio De Paz', '', 'de-paz'],
+			['Joevinaldo Tuscano', '', 'tuscano'],
+			['Jeffrey Salazar', '', 'salazar'],
+			['Arnel Abas', '', 'abas']
 		]
 	},
 	{
 		name: 'Sorters and staff',
 		people: [
-			['Aldwin B. Varona', 'Sorter'],
-			['Lester S. Renomeron', 'Sorter'],
-			['Joesua G. Bandalan', 'Sorter'],
-			['Jhon Rey C. Cinco', 'Sorter'],
-			['Jasper N. Garrate', 'Sorter'],
-			['Harvey S. Perez', 'Sorter'],
-			['Juanito Caonte', 'Utility'],
-			['Christine M. Enetorio', 'Staff'],
-			['Lalaine B. Monte', 'Staff'],
-			['Ace C. Miralles', 'Staff'],
-			['Marlon Madrigal', 'Staff'],
-			['Arlene Berdan', 'Staff']
+			['Aldwin B. Varona', 'Sorter', 'varona'],
+			['Lester S. Renomeron', 'Sorter', 'renomeron'],
+			['Joesua G. Bandalan', 'Sorter', 'bandalan'],
+			['Jhon Rey C. Cinco', 'Sorter', 'cinco-jhon-rey'],
+			['Jasper N. Garrate', 'Sorter', 'garrate'],
+			['Harvey S. Perez', 'Sorter', 'perez-harvey'],
+			['Juanito Caonte', 'Utility', 'caonte'],
+			['Christine M. Enetorio', 'Staff', 'enetorio'],
+			['Lalaine B. Monte', 'Staff', 'monte'],
+			['Ace C. Miralles', 'Staff', 'miralles'],
+			['Marlon Madrigal', 'Staff', 'madrigal'],
+			['Arlene Berdan', 'Staff', 'berdan']
 		]
 	}
 ];

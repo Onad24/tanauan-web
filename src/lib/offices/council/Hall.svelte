@@ -26,9 +26,9 @@
 </script>
 
 <svg viewBox="0 0 600 270" aria-hidden="true">
-	<path fill="#232a54" d="M0 0h600v270H0z" />
-	<path fill="#2c3668" d="M130 20h340v190q-170 60-340 0z" />
-	<path fill="#8b95b5" d="M240 52h120v26H240z" /><circle
+	<path fill="#084c73" d="M0 0h600v270H0z" />
+	<path fill="#1a73a3" d="M130 20h340v190q-170 60-340 0z" />
+	<path fill="#9fb8ca" d="M240 52h120v26H240z" /><circle
 		class:lit={now === 'chair' || now === 'council'}
 		cx="300"
 		cy="38"
@@ -46,7 +46,7 @@
 	<path fill="#b9c6dc" d="M40 246h100v12H40zM460 246h100v12H460z" />
 	<g class="paper" style:transform="translate({spots[now][0]}px, {spots[now][1]}px)">
 		<path fill="#fff" d="M-15-20h30v40h-30z" /><path
-			stroke="#0674a8"
+			stroke="#7cc7ea"
 			stroke-width="3"
 			d="M-9-11H9M-9-3H9M-9 5H2"
 		/>
@@ -67,7 +67,7 @@
 		width: 100%;
 	}
 	circle {
-		fill: #55609a;
+		fill: #6db4d6;
 		transition: fill 0.3s calc(var(--i, 0) * 50ms);
 	}
 	.lit {

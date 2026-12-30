@@ -75,13 +75,13 @@
 <div>
 	<p class="now" class:open={status?.open}>{status?.text ?? 'The public market of Tanauan'}</p>
 	<svg viewBox="0 0 600 300" class={picked} aria-hidden="true">
-		<path fill="#232a54" d="M0 18h600v252H0z" />
-		<path fill="#3a4478" d="M0 18h600v12H0zM0 270h600v30H0z" />
+		<path fill="#084c73" d="M0 18h600v252H0z" />
+		<path fill="#2a83b1" d="M0 18h600v12H0zM0 270h600v30H0z" />
 		<!-- Hanging lamps -->
 		{#each [106, 294, 482] as x, i (x)}
 			<g class="lamp" class:dark={i === 1}>
 				<path fill="#dbe4f0" class="beam" d="M{x - 12} 62h24l56 60h-136z" />
-				<path stroke="#8b95b5" stroke-width="3" d="M{x} 30v20" />
+				<path stroke="#9fb8ca" stroke-width="3" d="M{x} 30v20" />
 				<path fill="#dbe4f0" d="M{x - 15} 62a15 14 0 0 1 30 0z" />
 			</g>
 		{/each}
@@ -99,7 +99,7 @@
 				<path fill="#cdd6e6" d="M{x + 2} 206h172v9H{x + 2}z" />
 				<g class="goods">
 					{#each [0, 1, 2] as b (b)}
-						<path fill="#0674a8" d="M{x + 12 + b * 54} 192h46l-5 16h-36z" />
+						<path fill="#7cc7ea" d="M{x + 12 + b * 54} 192h46l-5 16h-36z" />
 						{#each [0, 1, 2] as f (f)}
 							<circle
 								cx={x + 23 + b * 54 + f * 12}
@@ -118,7 +118,7 @@
 			<path fill="#b9c6dc" d="M196 226h58v48h-58zM258 240h44v34h-44zM206 186h42v40h-42z" />
 			<path
 				fill="none"
-				stroke="#6d7899"
+				stroke="#6db4d6"
 				stroke-width="4"
 				d="M196 250h58M225 226v48M258 257h44M206 206h42"
 			/>
@@ -134,7 +134,7 @@
 			/>
 		</g>
 		<g class="trouble water">
-			<ellipse cx="300" cy="282" rx="112" ry="12" fill="#0674a8" />
+			<ellipse cx="300" cy="282" rx="112" ry="12" fill="#7cc7ea" />
 			<path class="drop" d="M150 30c0 12-9 14-9 22a9 9 0 0 0 18 0c0-8-9-10-9-22z" />
 			<path class="drop b" d="M390 30c0 12-9 14-9 22a9 9 0 0 0 18 0c0-8-9-10-9-22z" />
 		</g>
@@ -145,7 +145,7 @@
 		</g>
 		<g class="trouble concern">
 			<path fill="#fff" d="M196 128h196v58H308l-14 18-14-18h-84z" />
-			<path stroke="#0674a8" stroke-width="6" d="M216 148h156M216 166h96" />
+			<path stroke="#7cc7ea" stroke-width="6" d="M216 148h156M216 166h96" />
 		</g>
 	</svg>
 	<h2>Something wrong at the market?</h2>
@@ -172,7 +172,7 @@
 		width: 0.7rem;
 		height: 0.7rem;
 		border-radius: 50%;
-		background: #8b95b5;
+		background: #9fb8ca;
 		content: '';
 	}
 	.open::before {
@@ -271,7 +271,7 @@
 	}
 	button {
 		padding: 0.5rem 0.85rem;
-		border: 1px solid #7f8cc4;
+		border: 1px solid #9ccbe3;
 		border-radius: 0.3rem;
 		color: #fff;
 		font-weight: 600;
@@ -282,7 +282,7 @@
 			color 0.2s;
 	}
 	button:hover {
-		background: #2c3668;
+		background: #1a73a3;
 	}
 	[aria-pressed='true'],
 	[aria-pressed='true']:hover {

@@ -1,3 +1,7 @@
+import { portraits } from '$lib/offices/portraits.js';
+
+const files = import.meta.glob('./photos/*', { eager: true, query: '?url', import: 'default' });
+export const photo = portraits(files);
 // Stages follow the rules of RA 12009 (sections 51 to 66). Names come from the office's staff chart.
 export const stages = [
 	[
@@ -31,21 +35,25 @@ export const procurement = {
 	staff: [
 		{ id: 'coronado', name: 'Fernando P. Coronado Jr.', title: 'Procurement Designate, Clerk I' }
 	],
-	photo: () => null
+	photo
 };
 export const crew = [
 	{
 		name: 'Canvassers',
-		people: [['Perry P. Pumanes Sr.', 'Clerk I'], ['Yolle Marl V. Songalia'], ['Aron B. Dacdac']]
+		people: [
+			['Perry P. Pumanes Sr.', 'Clerk I', 'pumanes'],
+			['Yolle Marl V. Songalia', '', 'songalia'],
+			['Aron B. Dacdac', '', 'dacdac']
+		]
 	},
 	{
 		name: 'Office staff',
 		people: [
-			['Arlene A. Candela', 'Clerical Aide'],
-			['Valjan O. Palabio', 'Clerical Aide'],
-			['Marizel B. Comora', 'Clerical Aide'],
-			['John Wyne P. Gallaron', 'Clerical Aide']
+			['Arlene A. Candela', 'Clerical Aide', 'candela'],
+			['Valjan O. Palabio', 'Clerical Aide', 'palabio'],
+			['Marizel B. Comora', 'Clerical Aide', 'comora'],
+			['John Wyne P. Gallaron', 'Clerical Aide', 'gallaron']
 		]
 	},
-	{ name: 'Driver', people: [['Mario E. Creer']] }
+	{ name: 'Driver', people: [['Mario E. Creer', '', 'creer']] }
 ];

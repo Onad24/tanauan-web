@@ -1,7 +1,8 @@
+import { portraits } from '$lib/offices/portraits.js';
+
 // Papers, copies, times and fees come from the office's own profile and its Citizen's Charter
 const files = import.meta.glob('./photos/*', { eager: true, query: '?url', import: 'default' });
-export const photo = (name) =>
-	name === 'orit' ? { avif: files['./photos/orit.avif'], webp: files['./photos/orit.webp'] } : null;
+export const photo = portraits(files);
 
 const OFFICE = "Assessor's Office";
 const TREASURER = "Treasurer's Office";
@@ -361,30 +362,30 @@ export const crew = [
 	{
 		name: 'Assessment records',
 		people: [
-			['Hennie Melody A. Miranda', 'Clerical Aide'],
-			['Rexly C. Cumpio', 'Clerical Aide'],
-			['Rengie L. Creer', 'Clerical Aide']
+			['Hennie Melody A. Miranda', 'Clerical Aide', 'miranda'],
+			['Rexly C. Cumpio', 'Clerical Aide', 'cumpio'],
+			['Rengie L. Creer', 'Clerical Aide', 'creer']
 		]
 	},
 	{
 		name: 'Tax mapping',
 		people: [
-			['Teodoro B. Florendo Jr.', 'Tax Mapping Aide'],
-			['John Lexter T. Basas', 'Clerical Aide']
+			['Teodoro B. Florendo Jr.', 'Tax Mapping Aide', 'florendo'],
+			['John Lexter T. Basas', 'Clerical Aide', 'basas']
 		]
 	},
 	{
 		name: 'Appraisal and assessment',
 		people: [
-			['Marenilo P. Tolibas', 'Bookbinder I'],
-			['Jesalyn C. Casilan', 'Clerical Aide']
+			['Marenilo P. Tolibas', 'Bookbinder I', 'tolibas'],
+			['Jesalyn C. Casilan', 'Clerical Aide', 'casilan']
 		]
 	},
 	{
 		name: 'Information technology',
 		people: [
-			['Paul Emmanuelle M. Sacro', 'Clerk I'],
-			['Monalisa Ocado', 'Clerical Aide']
+			['Paul Emmanuelle M. Sacro', 'Clerk I', 'sacro'],
+			['Monalisa Ocado', 'Clerical Aide', 'ocado']
 		]
 	}
 ];

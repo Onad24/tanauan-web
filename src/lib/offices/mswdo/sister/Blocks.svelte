@@ -135,8 +135,8 @@
 		--ink: #0674a8;
 	}
 	[data-tone='3'] {
-		--face: #4b568c;
-		--edge: #394275;
+		--face: #2478a5;
+		--edge: #2a83b1;
 		--ink: #fff;
 	}
 	.card {
@@ -144,7 +144,7 @@
 		margin-top: 1.5rem;
 		padding: 1.25rem 1.4rem;
 		border-radius: 0.6rem;
-		background: #262d54;
+		background: #084c73;
 		animation: turn 0.4s cubic-bezier(0.2, 0.8, 0.25, 1);
 	}
 	@keyframes turn {
@@ -168,7 +168,7 @@
 	}
 	.parents {
 		margin-top: 1rem;
-		color: #d3daf0;
+		color: #d3e7f2;
 		font-size: 0.9375rem;
 	}
 	@media (prefers-reduced-motion: reduce) {

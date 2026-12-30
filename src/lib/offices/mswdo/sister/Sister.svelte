@@ -6,12 +6,15 @@
 	import News from './News.svelte';
 	import Route from '../Route.svelte';
 	import { mswdo } from '../content.js';
+	import { fieldOf } from '$lib/offices/fields.js';
+	import '$lib/offices/palette.css';
 
 	/**
 	 * A page of one office. Each page brings its own opening (`show`) and may add sections
 	 * before the checklist (`before`) and before the visit details (`more`).
 	 * `book` holds the services and people, `links` the pages offered at the end, and
 	 * `formsOf` the office whose uploaded forms are offered. `act` replaces the opening's buttons.
+	 * `photo` ({ avif, webp, small, alt, caption }) puts a real photo behind the drawing, on a white page.
 	 */
 	let {
 		dept,
@@ -26,6 +29,7 @@
 		links = [['Social Welfare Office', '/Departments/MSWDO']],
 		near = '',
 		formsOf = '',
+		photo = null,
 		show,
 		act,
 		before,
@@ -53,7 +57,7 @@
 	<meta name="description" content={description} />
 </svelte:head>
 
-<main class="sister">
+<main class="sister office {photo ? 'white' : fieldOf(dept)}">
 	<section class="opening">
 		<div class="words">
 			<h1>{office.officeName}</h1>
@@ -63,13 +67,36 @@
 					<a class="plain" href="#visit">Visit the office</a>
 				</div>{/if}
 		</div>
-		<div class="show">{@render show()}</div>
+		{#if photo}
+			<div class="scene">
+				<figure>
+					<picture>
+						<source type="image/avif" media="(max-width: 899px)" srcset={photo.smallAvif} />
+						<source type="image/avif" srcset={photo.avif} />
+						<source media="(max-width: 899px)" srcset={photo.small} />
+						<img
+							src={photo.webp}
+							alt={photo.alt}
+							width="1200"
+							height="900"
+							fetchpriority="high"
+							decoding="async"
+						/>
+					</picture>
+					<figcaption>{photo.caption}</figcaption>
+				</figure>
+				<div class="show">{@render show()}</div>
+			</div>
+		{:else}<div class="show">{@render show()}</div>{/if}
 	</section>
 
 	{@render before?.()}
 
 	<!-- The site menu links to these names -->
-	<span class="jump" id="services"></span><span class="jump" id="resolutions"></span><span class="jump" id="ordinances"></span>
+	<span class="jump" id="services"></span><span class="jump" id="resolutions"></span><span
+		class="jump"
+		id="ordinances"
+	></span>
 	{#if need}
 		<Route
 			chosen={need}
@@ -176,7 +203,7 @@
 		scroll-margin-top: 4rem;
 	}
 	.sister {
-		color: #181d39;
+		color: var(--ink);
 	}
 	.sister :global(:is(h1, h2, h3)) {
 		font-family: 'Saira', 'Inter', sans-serif;
@@ -187,9 +214,8 @@
 		align-items: center;
 		gap: 2.5rem clamp(2rem, 5vw, 6rem);
 		min-height: min(38rem, 82svh);
-		padding: 7rem clamp(1.25rem, 4.5vw, 5rem) clamp(3rem, 6vw, 5rem);
-		background: #181d39;
-		color: #fff;
+		padding: clamp(2rem, 4vw, 3.5rem) clamp(1.25rem, 4.5vw, 5rem);
+		background: var(--field);
 	}
 	h1 {
 		font-size: clamp(2.1rem, 3.9vw, 3.9rem);
@@ -201,7 +227,8 @@
 	.words p {
 		max-width: 34rem;
 		margin-top: 1.1rem;
-		color: #d3daf0;
+		color: var(--text);
+		font-size: 1.0625rem;
 		line-height: 1.6;
 	}
 	.links {
@@ -218,22 +245,40 @@
 	.main {
 		/* White sweeps in from the left */
 		background: linear-gradient(#fff 0 0) no-repeat 0 0 / 0 100% #fccb04;
-		color: #181d39;
+		color: var(--ink);
 		transition: background-size 0.35s cubic-bezier(0.2, 0.8, 0.25, 1);
 	}
 	.main:hover {
 		background-size: 100% 100%;
 	}
 	.plain {
-		box-shadow: inset 0 0 0 1.5px #8f9ac9;
-		color: #fff;
+		box-shadow: inset 0 0 0 1.5px var(--shield);
 		transition:
 			background 0.25s,
 			color 0.25s;
 	}
 	.plain:hover {
+		background: var(--navy);
+		color: #fff;
+	}
+	/* The drawing stands on the blue of the shield, over a line of gold */
+	.show {
+		padding: clamp(1.1rem, 2.4vw, 2.25rem);
+		border-bottom: 5px solid var(--gold);
+		border-radius: 0.6rem;
+		background: var(--shield);
+		color: #fff;
+	}
+	/* On the gold field, the yellow button needs an edge */
+	.gold .opening .main {
+		box-shadow: inset 0 0 0 1.5px var(--navy);
+	}
+	.visit .plain {
+		box-shadow: inset 0 0 0 1.5px var(--pick-line);
+	}
+	.visit .plain:hover {
 		background: #fff;
-		color: #181d39;
+		color: var(--navy);
 	}
 	.words > *,
 	.show {
@@ -260,7 +305,7 @@
 		align-items: start;
 		gap: 3rem clamp(2.5rem, 7vw, 8rem);
 		padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 4.5vw, 5rem);
-		background: #f3f5f9;
+		background: var(--pale);
 	}
 	.people {
 		display: grid;
@@ -270,7 +315,7 @@
 		display: block;
 		overflow: hidden;
 		border-bottom: 4px solid #fccb04;
-		background: #e0e6f0;
+		background: var(--photo);
 	}
 	.people img {
 		width: 100%;
@@ -286,7 +331,7 @@
 		margin-top: 0.8rem;
 	}
 	.people p {
-		font-size: 0.9375rem;
+		font-size: var(--small);
 	}
 	h2 {
 		font-size: clamp(1.8rem, 3.2vw, 3.1rem);
@@ -304,7 +349,7 @@
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
 		gap: 0.5rem 2.5rem;
 		padding: 1.4rem 0;
-		border-top: 1px solid #b9c1d6;
+		border-top: 1px solid var(--line);
 		line-height: 1.6;
 	}
 	h2 + div {
@@ -316,7 +361,7 @@
 		list-style: square;
 	}
 	.duty li::marker {
-		color: #0674a8;
+		color: var(--blue);
 	}
 	.visit {
 		display: grid;
@@ -324,7 +369,7 @@
 		align-items: center;
 		gap: 2rem clamp(2rem, 5vw, 5rem);
 		padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 4.5vw, 5rem);
-		background: #181d39;
+		background: var(--shield);
 		color: #fff;
 	}
 	.visit h2 {
@@ -337,8 +382,8 @@
 		gap: 1rem 3rem;
 	}
 	dt {
-		color: #d3daf0;
-		font-size: 0.9375rem;
+		color: var(--soft);
+		font-size: var(--small);
 	}
 	dd {
 		max-width: 24rem;
@@ -348,7 +393,109 @@
 	.visit .links {
 		margin: 0;
 	}
+	/* A white page whose photo has one lot cut out of it, where the drawing stands */
+	.white .opening {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+		align-items: stretch;
+		min-height: min(46rem, calc(100svh - 84px));
+		padding-block: 0;
+		padding-right: 0;
+		border-bottom: 4px solid var(--gold);
+	}
+	.white .words {
+		align-self: center;
+		padding-block: 2.5rem;
+	}
+	.white .words .plain,
+	.white .visit .plain {
+		padding-inline: 0.5rem;
+		box-shadow: none;
+		color: var(--blue);
+		text-decoration: underline;
+		text-underline-offset: 0.3em;
+	}
+	.white .words .plain:hover,
+	.white .visit .plain:hover {
+		background: none;
+		text-decoration-thickness: 3px;
+	}
+	.scene {
+		display: grid;
+		position: relative;
+		min-width: 0;
+		padding-top: clamp(6rem, 17svh, 11rem);
+	}
+	figure {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		animation: open 1.1s cubic-bezier(0.7, 0, 0.2, 1) backwards;
+	}
+	figure img {
+		width: 100%;
+		height: 108%;
+		object-fit: cover;
+		object-position: 60% 40%;
+	}
+	@supports (animation-timeline: scroll()) {
+		figure img {
+			animation: drift linear both;
+			animation-timeline: scroll();
+			animation-range: 0 100svh;
+		}
+	}
+	@keyframes drift {
+		to {
+			transform: translateY(-7%);
+		}
+	}
+	@keyframes open {
+		from {
+			clip-path: inset(0 0 0 100%);
+		}
+		to {
+			clip-path: inset(0);
+		}
+	}
+	figcaption {
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		max-width: 34%;
+		padding: 0.5rem 0.9rem;
+		background: #fff;
+		color: var(--text);
+		font-size: var(--tiny);
+	}
+	.white .show {
+		position: relative;
+		align-self: end;
+		width: min(34rem, 66%);
+		padding: 1.5rem 1.75rem 1.75rem 0;
+		border: 0;
+		border-radius: 0;
+		background: #fff;
+		color: var(--navy);
+	}
+	.white .visit {
+		background: var(--pale);
+		color: var(--navy);
+	}
+	.white .visit dt {
+		color: var(--text);
+	}
+	.white .links {
+		align-items: center;
+	}
+	.white :is(a, button):focus-visible {
+		outline: 3px solid var(--navy);
+		outline-offset: 3px;
+	}
 	@media (prefers-reduced-motion: reduce) {
+		figure,
+		figure img {
+			animation: none;
+		}
 		.words > *,
 		.show {
 			animation: none;
@@ -375,7 +522,31 @@
 		}
 		.opening {
 			min-height: 0;
-			padding-top: 6.5rem;
+		}
+		.white .opening {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0;
+			min-height: 0;
+			padding: 0;
+		}
+		.white .words {
+			padding: 2rem clamp(1.25rem, 4.5vw, 5rem) 1.75rem;
+		}
+		.scene {
+			padding-top: 0;
+		}
+		figure {
+			position: relative;
+			inset: auto;
+			height: clamp(13rem, 46vw, 24rem);
+		}
+		figcaption {
+			max-width: none;
+		}
+		.white .show {
+			width: 100%;
+			max-width: 40rem;
+			padding: 1.25rem clamp(1.25rem, 4.5vw, 5rem) 2rem;
 		}
 		.people li {
 			display: grid;

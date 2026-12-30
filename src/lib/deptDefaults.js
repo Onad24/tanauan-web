@@ -2578,6 +2578,30 @@ export const DEPT_DEFAULTS = {
       email: 'gso@tanauanleyte.gov.ph',
       helpline: 'General Services Office, Ground Floor, Municipal Hall'
     }
+  },
+  MPCO: {
+    department: 'MPCO',
+    officeName: 'Municipal Property Custodian Office',
+    officeCode: 'MPCO',
+    category: 'Property, Inventory & Supply Management',
+    municipality: 'Municipality of Tanauan, Leyte',
+    citizensCharterUrl: '/citizens-charter',
+    tagline: 'Reliable, transparent and efficient procurement, inventory and supply management services for the people of Tanauan.',
+    head: { name: 'Grace S. Fiel', title: 'MPCO Section Head' },
+    stats: [],
+    mandates: [
+      { index: '01', code: 'LEND', title: 'Lending municipal property', description: 'Reviews requests to use municipal property and equipment, releases them, and inspects them when they come back.', tag: 'Core Function', details: [] },
+      { index: '02', code: 'ISSUE', title: 'Issuing property to employees', description: 'Tags government property and issues a Property Acknowledgement Receipt (PAR) or an Inventory Custodian Slip (ICS) to the employee who will use it.', tag: 'Inventory', details: [] },
+      { index: '03', code: 'REPORT', title: 'Lost, damaged or unusable property', description: 'Investigates reports from the officers and employees who are accountable for the property.', tag: 'Accountability', details: [] },
+      { index: '04', code: 'CLEAR', title: 'Property transfer and clearance', description: 'Inspects and records the property turned over by employees who are transferring, retiring or resigning.', tag: 'Clearance', details: [] }
+    ],
+    schedule: {
+      hours: 'Monday to Thursday | 7:00 AM to 6:00 PM, no noon break',
+      location: 'Municipal Hall, Brgy. Buntay, Tanauan, Leyte',
+      contactNumber: '',
+      email: '',
+      helpline: ''
+    }
   }
 };
 
@@ -2596,6 +2620,7 @@ export const DIR_TO_KEY = {
   'Economic Enterprise': 'Economic Enterprise',
   'Engineering': 'Engineering',
   'GSO': 'GSO',
+  'MPCO': 'MPCO',
   'Health Office': 'Health Office',
   'HRMO': 'HRMO',
   'IT': 'IT',

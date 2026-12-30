@@ -130,7 +130,7 @@
 	}
 	th {
 		color: #4a5170;
-		font-size: 0.875rem;
+		font-size: 0.9375rem;
 		font-weight: 500;
 	}
 	td {
@@ -154,7 +154,7 @@
 	}
 	small {
 		display: block;
-		font-size: 0.8125rem;
+		font-size: 0.9375rem;
 		font-weight: 500;
 	}
 	.sent {
@@ -209,7 +209,7 @@
 	.note {
 		margin-top: 0.9rem;
 		color: #4a5170;
-		font-size: 0.875rem;
+		font-size: 0.9375rem;
 	}
 	@media (prefers-reduced-motion: reduce) {
 		td[data-step],

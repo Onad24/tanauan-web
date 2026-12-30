@@ -1,5 +1,9 @@
+import { portraits } from '$lib/offices/portraits.js';
+
 // Papers, copies and reminders come from the office's own permit checklists and burial form.
 // Fees and times come from its Citizen's Charter.
+const files = import.meta.glob('./photos/*', { eager: true, query: '?url', import: 'default' });
+export const photo = portraits(files);
 const sheets = import.meta.glob('./forms/*', { eager: true, query: '?url', import: 'default' });
 const file = (name, label) => ({ url: sheets[`./forms/${name}.pdf`], name: label });
 
@@ -541,8 +545,7 @@ export const engineering = {
 		{ id: 'quizol', name: 'Hector C. Quizol', title: 'Engineering Aide' },
 		{ id: 'cabaguing', name: 'Engr. Realen T. Cabaguing', title: 'Engineer I' }
 	],
-	// The office's chart has names only
-	photo: () => null
+	photo
 };
 
 // Sections follow the office's organizational chart. Titles come from its older staff list.
@@ -550,35 +553,35 @@ export const crew = [
 	{
 		name: 'Planning',
 		people: [
-			['Engr. Realen T. Cabaguing', 'Head, Engineer I'],
-			['Ar. Ofelia M. Mostajo', 'Project Architect'],
-			['Engr. Ellsworth Gabriel Devaras'],
-			['Margielyn G. Malate', 'Project Personnel'],
-			['Rhenzo T. Tobias', 'Project Personnel'],
-			['Analyn A. Udtohan', 'Project Personnel'],
-			['Laurence Paul Fabre', 'Project Personnel']
+			['Engr. Realen T. Cabaguing', 'Head, Engineer I', 'cabaguing'],
+			['Ar. Ofelia M. Mostajo', 'Project Architect', 'mostajo'],
+			['Engr. Ellsworth Gabriel Devaras', '', 'devaras'],
+			['Margielyn G. Malate', 'Project Personnel', 'malate'],
+			['Rhenzo T. Tobias', 'Project Personnel', 'tobias'],
+			['Analyn A. Udtohan', 'Project Personnel', 'udtohan'],
+			['Laurence Paul Fabre', 'Project Personnel', 'fabre']
 		]
 	},
 	{
 		name: 'Electrical',
 		people: [
-			['Engr. Cristian G. Delmigues', 'Engineer I, Electrical Engineer'],
-			['Engr. Jetro Jay C. Macacando', 'Project Engineer']
+			['Engr. Cristian G. Delmigues', 'Engineer I, Electrical Engineer', 'delmigues'],
+			['Engr. Jetro Jay C. Macacando', 'Project Engineer', 'macacando']
 		]
 	},
 	{
 		name: 'Implementation',
 		people: [
-			['Engr. Derwin D. Badion', 'Head, Engineer II'],
-			['Engr. Dennis C. Ignacio', 'Engineering Assistant'],
-			['Engr. Edner H. Lotoc', 'Project Engineer']
+			['Engr. Derwin D. Badion', 'Head, Engineer II', 'badion'],
+			['Engr. Dennis C. Ignacio', 'Engineering Assistant', 'ignacio'],
+			['Engr. Edner H. Lotoc', 'Project Engineer', 'lotoc']
 		]
 	},
 	{
 		name: 'Building permits (PD 1096)',
 		people: [
-			['Hector C. Quizol', 'Head, Engineering Aide'],
-			['John Ike P. Cinco', 'Project Personnel']
+			['Hector C. Quizol', 'Head, Engineering Aide', 'quizol'],
+			['John Ike P. Cinco', 'Project Personnel', 'cinco']
 		]
 	}
 ];

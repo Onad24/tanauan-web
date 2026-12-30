@@ -20,6 +20,7 @@ export const pages = [
 	{ name: 'HRMO', href: '/Departments/HRMO' },
 	{ name: 'PESO', href: '/Departments/PESO' },
 	{ name: 'GSO', href: '/Departments/GSO' },
+	{ name: 'Property Custodian Office (MPCO)', href: '/Departments/MPCO' },
 	{ name: 'MENRO', href: '/Departments/MENRO' },
 	{ name: 'Tourism Office', href: '/Departments/Tourism' },
 	{ name: 'Procurement Office', href: '/Departments/Procurement' },

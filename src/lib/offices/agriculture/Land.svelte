@@ -10,9 +10,9 @@
 <!-- The buttons below do the same for keyboards and screen readers -->
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <svg viewBox="0 0 600 300" aria-hidden="true">
-	<path fill="#232a54" d="M0 0h600v300H0z" />
+	<path fill="#084c73" d="M0 0h600v300H0z" />
 	<circle cx="470" cy="62" r="26" fill="#fccb04" />
-	<path fill="#2c3668" d="M0 130l90-60 110 50 90-38 120 58v40H0z" />
+	<path fill="#1a73a3" d="M0 130l90-60 110 50 90-38 120 58v40H0z" />
 	<g {...zone('coconut')}>
 		<path fill="#2f6b4f" d="M0 128q90-30 190 14l-20 60H0z" />
 		{#each [[40, 130], [92, 122], [142, 138]] as [x, y] (x)}
@@ -65,7 +65,7 @@
 			/>{/each}
 	</g>
 	<g {...zone('sea')}>
-		<path fill="#0674a8" d="M410 140h190v160H470q-20-50-46-84-20-30-14-76z" />
+		<path fill="#7cc7ea" d="M410 140h190v160H470q-20-50-46-84-20-30-14-76z" />
 		<path
 			fill="none"
 			stroke="#6cb6dc"

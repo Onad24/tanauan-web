@@ -34,12 +34,12 @@ export const USES = [
 ];
 export const COLORS = {
 	outside: '#11152b',
-	farmland: '#2f6d48',
+	farmland: '#214c32',
 	buffer: '#62a37c',
 	homes: '#fccb04',
 	shops: '#d9503f',
-	public: '#2563eb',
-	industry: '#9a5be0',
+	public: '#1f54c8',
+	industry: '#a974e5',
 	tourism: '#f58a1f',
 	water: '#4fc0ee',
 	fishponds: '#93bccb',

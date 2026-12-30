@@ -7,7 +7,13 @@
 	const full = $derived(papers.length > 0 && ready.length === papers.length);
 </script>
 
-<div class="folder" class:full class:thick={papers.length > 14} style:--n={papers.length} aria-hidden="true">
+<div
+	class="folder"
+	class:full
+	class:thick={papers.length > 14}
+	style:--n={papers.length}
+	aria-hidden="true"
+>
 	<span class="tab">{title}</span>
 	<div class="back"></div>
 	{#key id}
@@ -47,8 +53,8 @@
 		padding: 0.5rem 1.1rem 0;
 		border-radius: 0.5rem 0.5rem 0 0;
 		background: #fccb04;
-		color: #181d39;
-		font-size: 0.875rem;
+		color: var(--ink);
+		font-size: var(--tiny);
 		font-weight: 600;
 		line-height: 1.2;
 		white-space: nowrap;
@@ -59,7 +65,7 @@
 		position: absolute;
 		inset: 1.9rem 0 0;
 		border-radius: 0 0.5rem 0.5rem 0.5rem;
-		background: #075b84;
+		background: var(--fold-back);
 	}
 	.sheet {
 		position: absolute;
@@ -68,12 +74,12 @@
 		bottom: 0.5rem;
 		left: 0.9rem;
 		padding: 0.42rem 0.9rem 0;
-		border: 1px dashed #7fb6d1;
+		border: 1px dashed var(--fold-line);
 		border-bottom: 0;
 		border-radius: 0.25rem 0.25rem 0 0;
-		background: #0a6a99;
-		color: #e4f1f8;
-		font-size: 0.875rem;
+		background: var(--fold-paper);
+		color: var(--fold-text);
+		font-size: var(--tiny);
 		line-height: 1.3;
 		transition:
 			background 0.3s,
@@ -91,7 +97,7 @@
 		border: 1px solid #c9d3e4;
 		border-bottom: 0;
 		background: #fff;
-		color: #181d39;
+		color: var(--ink);
 		font-weight: 600;
 		box-shadow: 0 -0.3rem 0.7rem -0.35rem #181d3966;
 		animation: drop 0.55s calc(var(--i) * 35ms) cubic-bezier(0.25, 1.35, 0.5, 1) backwards;
@@ -117,7 +123,7 @@
 		height: 5.2rem;
 		padding: 0 1.2rem;
 		border-radius: 0.5rem;
-		background: #0674a8;
+		background: var(--fold-front, var(--blue));
 		color: #fff;
 		transform: rotateX(-14deg);
 		transform-origin: 50% 100%;

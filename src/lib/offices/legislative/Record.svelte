@@ -27,8 +27,8 @@
 		gap: 0.4rem;
 		height: 13rem;
 		padding: 0 6%;
-		border-bottom: 0.9rem solid #55609a;
-		background: #232a54;
+		border-bottom: 0.9rem solid #6db4d6;
+		background: #084c73;
 	}
 	.shelf button {
 		flex: 1;
@@ -48,7 +48,7 @@
 	}
 	.shelf button:nth-child(even) {
 		height: 8.4rem;
-		background-color: #55609a;
+		background-color: #2478a5;
 	}
 	.shelf button:hover {
 		height: 9.8rem;

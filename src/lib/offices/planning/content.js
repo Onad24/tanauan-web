@@ -136,7 +136,7 @@ export const checklist = [
 export const landUse = [
 	{
 		name: 'Agricultural',
-		color: '#4c9a68',
+		color: '#214c32',
 		now: 5802.7,
 		plan: 5500,
 		photo: 'fields',
@@ -168,7 +168,7 @@ export const landUse = [
 	},
 	{
 		name: 'Institutional',
-		color: '#2563eb',
+		color: '#1f54c8',
 		now: 15.24,
 		plan: 90,
 		photo: 'hallroom',

@@ -46,7 +46,7 @@
 				<circle cx="120" cy="120" r="112" fill="#fff" />
 				{#each ticks as a (a)}
 					<path
-						stroke="#8b95b5"
+						stroke="#9fb8ca"
 						stroke-width={a % 90 ? 3 : 6}
 						d="M120 16v12"
 						transform="rotate({a} 120 120)"
@@ -112,7 +112,7 @@
 	}
 	button {
 		padding: 0.5rem 1.1rem;
-		border: 1px solid #7f8cc4;
+		border: 1px solid #9ccbe3;
 		border-radius: 0.3rem;
 		color: #fff;
 		font-weight: 600;
@@ -122,7 +122,7 @@
 			color 0.2s;
 	}
 	button:hover {
-		background: #2c3668;
+		background: #1a73a3;
 	}
 	[aria-pressed='true'],
 	[aria-pressed='true']:hover {

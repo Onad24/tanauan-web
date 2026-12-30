@@ -49,6 +49,7 @@ export const departments = [
 		]
 	},
 	{ name: 'GSO', roles: ['admin', 'staff', 'manager'] },
+	{ name: 'MPCO', roles: ['admin', 'staff', 'manager'] },
 	{ name: 'Health Office', roles: ['admin', 'staff', 'manager'] },
 	{ name: 'HRMO', roles: ['HRMO III', 'HRMA', 'Clerk I', 'Admin Aide I', 'Clerical Aide I'] },
 	{ name: 'IT', roles: ['admin', 'staff', 'manager'] },
@@ -152,6 +153,7 @@ export const officesByDepartment = {
 	'Economic Enterprise': ['Main Office', 'Operations'],
 	Engineering: ['Main Office', 'Project Unit', 'Design Unit'],
 	GSO: ['Main Office', 'Property Unit', 'Procurement'],
+	MPCO: ['Main Office'],
 	'Health Office': ['Main Office', 'Clinic', 'Field Services'],
 	HRMO: ['Main Office', 'Records Unit', 'Training'],
 	IT: ['Main Office', 'Server Room', 'Support Desk'],
@@ -269,6 +271,34 @@ export const cardStyles = [
 ];
 
 // ─── Default Nav Department Structure (seed / fallback) ─────────────────────
+/**
+ * The saved menu was made before the Property Custodian Office had a page.
+ * This puts it after GSO until the admin saves the menu with it. Hiding it in the admin still works.
+ */
+export function addPropertyCustodian(groups) {
+	const has = (group, href) => group.offices?.some((office) => office.href === href);
+	if (groups.some((group) => has(group, '/Departments/MPCO'))) return groups;
+	return groups.map((group) =>
+		has(group, '/Departments/GSO')
+			? {
+					...group,
+					offices: group.offices.flatMap((office) =>
+						office.href === '/Departments/GSO'
+							? [
+									office,
+									{
+										name: 'Property Custodian Office (MPCO)',
+										href: '/Departments/MPCO',
+										visible: true
+									}
+								]
+							: [office]
+					)
+				}
+			: group
+	);
+}
+
 export const defaultNavDepartments = [
 	{
 		group: "Office of the Mayor (Executive)",
@@ -280,6 +310,7 @@ export const defaultNavDepartments = [
 			{ name: "Human Resource Management Office (HRMO)", href: "/Departments/HRMO", visible: true },
 			{ name: "Public Employment Service Office (PESO)", href: "/Departments/Peso", visible: true },
 			{ name: "General Services Office (GSO)", href: "/Departments/GSO", visible: true },
+			{ name: "Property Custodian Office (MPCO)", href: "/Departments/MPCO", visible: true },
 			{ name: "Environment & Natural Resources (MENRO)", href: "/Departments/MENRO", visible: true },
 			{ name: "Municipal Tourism Office", href: "/Departments/Tourism", visible: true },
 			{ name: "Procurement Office", href: "/Departments/Procurement", visible: true },

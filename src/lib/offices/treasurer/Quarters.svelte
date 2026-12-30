@@ -81,7 +81,7 @@
 		align-items: center;
 		gap: 2.5rem clamp(2.5rem, 6vw, 6rem);
 		padding: clamp(3.5rem, 6vw, 5rem) clamp(1.25rem, 4.5vw, 5rem);
-		background: #eef2f8;
+		background: var(--pale);
 	}
 	h2 {
 		font-size: clamp(1.8rem, 3.2vw, 3.1rem);
@@ -122,7 +122,7 @@
 		transform: scaleX(0);
 	}
 	.early {
-		background: #0674a8;
+		background: var(--blue);
 		color: #fff;
 	}
 	b {
@@ -195,7 +195,7 @@
 		color: #fff;
 	}
 	button:focus-visible {
-		outline: 3px solid #0674a8;
+		outline: 3px solid var(--blue);
 		outline-offset: 2px;
 	}
 	@media (max-width: 1099px) {
@@ -206,13 +206,13 @@
 	@media (max-width: 599px) {
 		.quarter {
 			padding: 0.6rem 0.5rem;
-			font-size: 0.875rem;
+			font-size: 0.9375rem;
 		}
 		b {
 			font-size: 1.1875rem;
 		}
 		.part {
-			font-size: 0.875rem;
+			font-size: 0.9375rem;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {

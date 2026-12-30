@@ -124,7 +124,7 @@
 		max-height: 33rem;
 	}
 	.land {
-		fill: #3d4885;
+		fill: #2a83b1;
 		stroke: #181d39;
 		stroke-width: calc(2.5px * var(--zoom));
 		stroke-linejoin: round;
@@ -138,10 +138,10 @@
 		}
 	}
 	.land:hover {
-		fill: #5562a8;
+		fill: #6db4d6;
 	}
 	.land.on {
-		fill: #0674a8;
+		fill: #7cc7ea;
 	}
 	.line {
 		fill: none;
@@ -222,7 +222,7 @@
 		display: grid;
 		gap: 0.1rem;
 		padding: 0.7rem 0;
-		border-bottom: 1px solid #46518c;
+		border-bottom: 1px solid #4a9cc6;
 		animation: come 0.45s calc(0.15s + var(--i) * 0.12s) backwards;
 	}
 	@keyframes come {
@@ -239,7 +239,7 @@
 	}
 	span,
 	p {
-		color: #d3daf0;
+		color: #d3e7f2;
 		font-size: 0.9375rem;
 		line-height: 1.45;
 	}

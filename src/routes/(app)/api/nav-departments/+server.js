@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import { getAdmin } from '$lib/firebaseAdmin';
-import { defaultNavDepartments } from '$lib/config';
+import { addPropertyCustodian, defaultNavDepartments } from '$lib/config';
 
 // GET /api/nav-departments
 // Returns department groups + offices for the navbar.
@@ -61,7 +61,7 @@ export async function GET() {
 				});
 			}
 			groups.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
-			return json({ groups });
+			return json({ groups: addPropertyCustodian(groups) });
 		}
 
 		// No data yet — return default (auto-seed on first admin save)

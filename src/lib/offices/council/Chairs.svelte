@@ -50,17 +50,17 @@
 		grid-template-columns: 1fr 1fr;
 		gap: 4%;
 		padding: 2.2rem 6% 0;
-		background: linear-gradient(#232a54 82%, #3a4478 0);
+		background: linear-gradient(#084c73 82%, #2a83b1 0);
 	}
 	.chair {
 		display: flex;
 		align-items: flex-end;
 		justify-content: center;
 		height: 15rem;
-		border: 5px solid #7f8cc4;
+		border: 5px solid #9ccbe3;
 		border-bottom: 0;
 		border-radius: 6rem 6rem 0 0;
-		background: #2c3668;
+		background: #1a73a3;
 	}
 	span {
 		width: 100%;

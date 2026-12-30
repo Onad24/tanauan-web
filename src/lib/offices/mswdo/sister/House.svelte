@@ -67,24 +67,24 @@
 		gap: 2.5rem;
 	}
 	.roof {
-		fill: #0674a8;
+		fill: #7cc7ea;
 	}
 	.wall {
-		fill: #2c3463;
+		fill: #1a73a3;
 	}
 	.door {
-		fill: #0d1127;
+		fill: #063a58;
 	}
 	.ground {
-		stroke: #6673ad;
+		stroke: #6db4d6;
 		stroke-width: 2;
 	}
 	rect {
-		fill: #161b37;
+		fill: #063a58;
 		transition: fill 0.5s;
 	}
 	g path {
-		stroke: #2c3463;
+		stroke: #1a73a3;
 		stroke-width: 2.5;
 	}
 	.lit rect {
@@ -93,12 +93,12 @@
 		animation: light 0.7s;
 	}
 	.grown rect {
-		fill: #7f8cc4;
+		fill: #9ccbe3;
 	}
 	@keyframes light {
 		0%,
 		40% {
-			fill: #161b37;
+			fill: #063a58;
 		}
 		20%,
 		60% {
@@ -123,14 +123,14 @@
 	button {
 		height: 2.9rem;
 		border-radius: 0.4rem;
-		background: #262d54;
+		background: #084c73;
 		color: #fff;
 		font-weight: 600;
 		cursor: pointer;
 	}
 	select {
 		padding: 0 0.6rem 0 0.9rem;
-		border: 0;
+		border: 1.5px solid #9ccbe3;
 	}
 	select option {
 		background: #181d39;

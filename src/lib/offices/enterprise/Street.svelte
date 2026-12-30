@@ -22,8 +22,8 @@
 </script>
 
 <svg viewBox="0 0 600 240" class={chosen} aria-hidden="true">
-	<path fill="#232a54" d="M0 0h600v240H0z" /><path fill="#3a4478" d="M0 196h600v44H0z" /><path
-		stroke="#8b95b5"
+	<path fill="#084c73" d="M0 0h600v240H0z" /><path fill="#2a83b1" d="M0 196h600v44H0z" /><path
+		stroke="#9fb8ca"
 		stroke-width="4"
 		stroke-dasharray="26 20"
 		d="M0 220h600"
@@ -44,20 +44,20 @@
 	</g>
 	<g class="slaughter">
 		<path fill="#dbe4f0" d="M262 102h130v94H262z" /><path
-			fill="#0674a8"
+			fill="#7cc7ea"
 			d="M254 102l73-40 73 40z"
 		/><path fill="#181d39" d="M306 136h42v60h-42z" /><path
-			fill="#55609a"
+			fill="#6db4d6"
 			d="M274 122h20v18h-20zM360 122h20v18h-20z"
 		/><circle cx="327" cy="86" r="9" fill="#fff" /><path
-			stroke="#0674a8"
+			stroke="#7cc7ea"
 			stroke-width="3"
 			fill="none"
 			d="M322 86l4 4 7-8"
 		/>
 	</g>
 	<g class="cemetery">
-		<path fill="#8b95b5" d="M430 146h146v50H430z" /><path
+		<path fill="#9fb8ca" d="M430 146h146v50H430z" /><path
 			fill="#b9c6dc"
 			d="M476 120q27-34 54 0v76h-54z"
 		/><path fill="#181d39" d="M488 138h30v58h-30z" /><path

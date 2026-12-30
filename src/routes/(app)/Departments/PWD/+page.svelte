@@ -21,8 +21,13 @@
 
 <style>
 	/* Black, white and yellow only, with thicker lines */
-	.strong :global(:is(.opening, .visit, .ease)) {
+	.strong :global(:is(.opening, .show, .visit, .ease)) {
 		background: #000;
+		color: #fff;
+	}
+	.strong :global(.opening .plain) {
+		box-shadow: inset 0 0 0 2px #fff;
+		color: #fff;
 	}
 	.strong :global(.ease) {
 		box-shadow: inset 0 0 0 2px #fff;

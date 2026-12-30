@@ -18,7 +18,7 @@
 	<svg viewBox="0 0 640 430" aria-hidden="true" onclick={tap}>
 		<defs>
 			<pattern id="squares" width="20" height="20" patternUnits="userSpaceOnUse">
-				<path d="M20 0H0v20" fill="none" stroke="#2c3668" />
+				<path d="M20 0H0v20" fill="none" stroke="#1a73a3" />
 			</pattern>
 		</defs>
 		<path fill="url(#squares)" d="M0 0h640v430H0z" />
@@ -93,11 +93,11 @@
 	svg {
 		display: block;
 		width: 100%;
-		border: 1px solid #3a4478;
+		border: 1px solid #2a83b1;
 	}
 	.line {
 		fill: none;
-		stroke: #b9c6ee;
+		stroke: #d0e4f0;
 		stroke-width: 2.4;
 		stroke-linecap: round;
 		stroke-linejoin: round;
@@ -105,7 +105,7 @@
 		transition: stroke 0.25s;
 	}
 	.quiet {
-		stroke: #6d7ab5;
+		stroke: #7fb9d8;
 		stroke-width: 1.4;
 		cursor: auto;
 	}
@@ -159,7 +159,7 @@
 		gap: 0.25rem 1.5rem;
 		width: 100%;
 		padding: 0.7rem 1rem;
-		border: 1px solid #3a4478;
+		border: 1px solid #2a83b1;
 	}
 	strong {
 		font-family: 'Saira', 'Inter', sans-serif;
@@ -189,7 +189,7 @@
 	}
 	button {
 		padding: 0.45rem 0.8rem;
-		border: 1px solid #7f8cc4;
+		border: 1px solid #9ccbe3;
 		border-radius: 0.3rem;
 		color: #fff;
 		font-weight: 600;
@@ -199,7 +199,7 @@
 			color 0.2s;
 	}
 	button:hover {
-		background: #2c3668;
+		background: #1a73a3;
 	}
 	[aria-pressed='true'],
 	[aria-pressed='true']:hover {

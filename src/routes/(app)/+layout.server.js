@@ -1,5 +1,5 @@
 import { getAdmin } from '$lib/firebaseAdmin';
-import { defaultNavDepartments } from '$lib/config';
+import { addPropertyCustodian, defaultNavDepartments } from '$lib/config';
 
 /**
  * SSR-loads the nav_departments collection so the navbar can render
@@ -105,7 +105,7 @@ export async function load() {
 			}
 
 			navGroups.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
-			return { navGroups };
+			return { navGroups: addPropertyCustodian(navGroups) };
 		}
 
 		// Firestore is empty — use defaults

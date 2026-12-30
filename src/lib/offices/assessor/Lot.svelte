@@ -1,4 +1,6 @@
 <script>
+	import Picks from '$lib/offices/Picks.svelte';
+
 	/** A small land map. What happened to your property happens to the yellow lot. */
 	let { chosen, pick } = $props();
 	const stories = [
@@ -46,16 +48,16 @@
 {/snippet}
 
 <div class="desk">
-	<svg viewBox="20 30 600 320" class={chosen} aria-hidden="true">
-		<polygon points={flat(-0.3, -0.3, 7, 7)} fill="#3a4478" />
+	<svg viewBox="10 30 620 334" class={chosen} aria-hidden="true">
+		<polygon points={flat(-0.3, -0.3, 7, 7)} fill="#b4bfd0" />
 		{#each lots as [x, y], i (i)}
 			<polygon class="lot" style:--i={i} points={flat(x, y, 2, 2)} />
 		{/each}
 		{#each near.slice(0, 3) as b (b)}{@render solid(
 				block(...b),
-				'#8b95b5',
-				'#6d7899',
-				'#b9c6dc'
+				'#8b98b1',
+				'#5d6c8c',
+				'#cdd5e2'
 			)}{/each}
 
 		<polygon class="mine" points={flat(2.2, 2.2, 2, 2)} />
@@ -66,18 +68,18 @@
 			{/each}
 		</g>
 		<g class="shop">
-			{@render solid(block(2.5, 2.5, 1.4, 1.4, 0.8), '#fff', '#cdd6e6', '#0674a8')}
-			<polygon points={flat(2.5, 3.9, 1.4, 0.35, 0.5)} fill="#0674a8" />
+			{@render solid(block(2.5, 2.5, 1.4, 1.4, 0.8), '#fff', '#cdd6e6', '#33436b')}
+			<polygon points={flat(2.5, 3.9, 1.4, 0.35, 0.5)} fill="#33436b" />
 		</g>
 		<g class="home">
 			{@render solid(block(2.6, 2.6, 1.2, 1.2, 0.8), '#fff', '#cdd6e6', '#dbe4f0')}
 			<polygon
 				points="{at(2.45, 3.95, 0.8)} {at(3.95, 3.95, 0.8)} {at(3.2, 3.2, 1.6)}"
-				fill="#0674a8"
+				fill="#33436b"
 			/>
 			<polygon
 				points="{at(3.95, 2.45, 0.8)} {at(3.95, 3.95, 0.8)} {at(3.2, 3.2, 1.6)}"
-				fill="#055a83"
+				fill="#0b153b"
 			/>
 		</g>
 		<g class="border">
@@ -91,24 +93,18 @@
 			<path d="M{at(3.2, 3.2, 2)}l54 12-54 14z" />
 		</g>
 		<g class="paper">
-			<path fill="#fff" d="M282 82h76v98h-76z" />
-			<path stroke="#8b95b5" stroke-width="4" d="M294 100h52M294 114h52M294 128h34" />
+			<path fill="#fff" stroke="#33436b" stroke-width="3" d="M282 82h76v98h-76z" />
+			<path stroke="#8b98b1" stroke-width="4" d="M294 100h52M294 114h52M294 128h34" />
 			<g class="stamp">
-				<circle cx="336" cy="154" r="15" fill="none" stroke="#0674a8" stroke-width="4" />
-				<path fill="none" stroke="#0674a8" stroke-width="4" d="M329 154l5 5 9-10" />
+				<circle cx="336" cy="154" r="15" fill="none" stroke="#0b153b" stroke-width="4" />
+				<path fill="none" stroke="#0b153b" stroke-width="4" d="M329 154l5 5 9-10" />
 			</g>
-			<path class="note" fill="#fccb04" d="M290 138h30v32h-30z" />
+			<path class="note" fill="#fbca06" d="M290 138h30v32h-30z" />
 		</g>
-		{@render solid(block(...near[3]), '#8b95b5', '#6d7899', '#b9c6dc')}
+		{@render solid(block(...near[3]), '#8b98b1', '#5d6c8c', '#cdd5e2')}
 	</svg>
-	<div class="stories" role="group" aria-label="What happened to your property?">
-		<h2>About my property</h2>
-		<div>
-			{#each stories as [id, text] (id)}
-				<button aria-pressed={chosen === id} onclick={() => pick(id)}>{text}</button>
-			{/each}
-		</div>
-	</div>
+	<h2>About my property</h2>
+	<Picks options={stories} {chosen} {pick} label="What happened to your property?" short />
 </div>
 
 <style>
@@ -117,11 +113,11 @@
 		width: 100%;
 	}
 	.lot {
-		fill: #2a3260;
+		fill: #e1e7ef;
 		animation: rise 0.6s calc(var(--i) * 60ms) cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
 	}
 	.lot:nth-of-type(3n) {
-		fill: #323c70;
+		fill: #d5dde8;
 	}
 	@keyframes rise {
 		from {
@@ -130,7 +126,7 @@
 		}
 	}
 	.mine {
-		fill: #fccb04;
+		fill: #fbca06;
 		transition: fill 0.5s;
 	}
 	/* Each group belongs to one story and leaves when another is picked */
@@ -143,8 +139,8 @@
 			transform 0.65s cubic-bezier(0.3, 1.45, 0.5, 1);
 	}
 	.wider {
-		fill: #fccb0455;
-		stroke: #fccb04;
+		fill: #fbca0655;
+		stroke: #0b153b;
 		stroke-width: 3;
 		stroke-dasharray: 7 5;
 		transform-origin: 50% 0;
@@ -170,7 +166,7 @@
 	}
 	.border {
 		fill: none;
-		stroke: #fff;
+		stroke: #0b153b;
 		stroke-width: 4;
 	}
 	.border polygon {
@@ -185,14 +181,14 @@
 		opacity: 0;
 	}
 	.flag polyline {
-		stroke: #fff;
+		stroke: #0b153b;
 		stroke-width: 4;
 	}
 	.flag path {
-		fill: #fff;
+		fill: #fbca06;
 	}
 	.transfer .mine {
-		fill: #0674a8;
+		fill: #33436b;
 	}
 	svg:not(.transfer) .flag {
 		opacity: 0;
@@ -219,43 +215,11 @@
 		font-size: 1.1875rem;
 		font-weight: 600;
 	}
-	.stories div {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-		margin-top: 0.7rem;
-	}
-	button {
-		padding: 0.5rem 0.85rem;
-		border: 1px solid #7f8cc4;
-		border-radius: 0.3rem;
-		color: #fff;
-		font-weight: 600;
-		text-align: left;
-		cursor: pointer;
-		transition:
-			background 0.2s,
-			color 0.2s;
-	}
-	button:hover {
-		background: #2c3668;
-	}
-	[aria-pressed='true'],
-	[aria-pressed='true']:hover {
-		border-color: #fccb04;
-		background: #fccb04;
-		color: #181d39;
-	}
-	button:focus-visible {
-		outline: 3px solid #fff;
-		outline-offset: 3px;
-	}
 	@media (prefers-reduced-motion: reduce) {
 		.lot {
 			animation: none;
 		}
-		svg *,
-		button {
+		svg * {
 			transition: none !important;
 		}
 	}

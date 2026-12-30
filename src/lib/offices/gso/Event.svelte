@@ -35,11 +35,11 @@
 </script>
 
 <svg viewBox="0 0 600 210" aria-hidden="true">
-	<path fill="#2a3260" d="M0 80h70v90H0zM90 50h110v120H90zM420 60h90v110h-90zM530 90h70v80h-70z" />
-	<path fill="#3a4478" d="M0 170h600v40H0z" />
+	<path fill="#1a73a3" d="M0 80h70v90H0zM90 50h110v120H90zM420 60h90v110h-90zM530 90h70v80h-70z" />
+	<path fill="#2a83b1" d="M0 170h600v40H0z" />
 	<g class:on={has.tents}>
 		{#each [130, 300] as x (x)}
-			<path fill="#fff" d="M{x} 92l80-40 80 40z" /><path fill="#0674a8" d="M{x} 92h160v12H{x}z" />
+			<path fill="#fff" d="M{x} 92l80-40 80 40z" /><path fill="#7cc7ea" d="M{x} 92h160v12H{x}z" />
 			<path stroke="#dbe4f0" stroke-width="5" d="M{x + 5} 104v74M{x + 155} 104v74" />
 		{/each}
 	</g>
@@ -59,15 +59,15 @@
 	</g>
 	<g class:on={has['a sound system']}>
 		{#each [62, 498] as x (x)}<path
-				fill="#0c1024"
-				stroke="#8b95b5"
+				fill="#063a58"
+				stroke="#9fb8ca"
 				stroke-width="2"
 				d="M{x} 118h34v66H{x}z"
-			/><circle cx={x + 17} cy="136" r="8" fill="#8b95b5" /><circle
+			/><circle cx={x + 17} cy="136" r="8" fill="#9fb8ca" /><circle
 				cx={x + 17}
 				cy="163"
 				r="12"
-				fill="#8b95b5"
+				fill="#9fb8ca"
 			/>{/each}
 	</g>
 </svg>
@@ -100,7 +100,7 @@
 	svg {
 		display: block;
 		width: 100%;
-		background: #232a54;
+		background: #084c73;
 	}
 	g {
 		opacity: 0;
@@ -122,7 +122,7 @@
 	}
 	button {
 		padding: 0.5rem 0.85rem;
-		border: 1px solid #7f8cc4;
+		border: 1px solid #9ccbe3;
 		border-radius: 0.3rem;
 		font-weight: 600;
 		cursor: pointer;

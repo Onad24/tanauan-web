@@ -1,0 +1,42 @@
+/*
+ * The seal's colors, softened, each with one job. See "Colors for every office" in the
+ * office redesign plan. An office page adds the class `seal` next to `office`.
+ */
+.office.seal {
+	--head: 'Sofia Sans Extra Condensed', 'Saira', 'Arial Narrow', sans-serif;
+	--read: 'Sofia Sans', 'Inter', sans-serif;
+	--out: cubic-bezier(0.23, 1, 0.32, 1);
+	--in-out: cubic-bezier(0.77, 0, 0.175, 1);
+	--shield: #2a5a3f; /* leaves: leads */
+	--shield-deep: #1e4430;
+	--gold: #f4c31f; /* ring: ticks, progress */
+	--clay: #8f4f3f; /* pots: how long a step takes */
+	--navy: #1c2a55; /* letters: the selected choice */
+	--blue: #1c668a; /* shield and sea: links */
+	--red: #a92f2b; /* "Official Seal": the pin, missing answers, today */
+	--ink: #17251d;
+	--text: #33433a;
+	--grey: #4b584f;
+	--soft: #4b584f;
+	--field: #dde5da;
+	--pale: #f1f5f0;
+	--line: #7b887f;
+	--rail: #d6dfd6;
+	--small: 1.125rem;
+	--tiny: 1rem;
+	background: #fff;
+	color: var(--ink);
+	font-family: var(--read);
+	font-size: 1.125rem;
+	line-height: 1.55;
+}
+.office.seal :is(h1, h2, h3) {
+	font-family: var(--head);
+	font-weight: 800;
+	letter-spacing: -0.005em;
+	line-height: 0.94;
+	text-wrap: balance;
+}
+.office.seal p {
+	text-wrap: pretty;
+}

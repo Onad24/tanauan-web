@@ -143,7 +143,7 @@
 		line-height: 1.25;
 	}
 	p {
-		color: #d3daf0;
+		color: #d3e7f2;
 		line-height: 1.5;
 	}
 	.ask p {
@@ -166,7 +166,7 @@
 		flex: none;
 		width: 1.5rem;
 		height: 1.5rem;
-		border: 2px solid #8f9ac9;
+		border: 2px solid #9ccbe3;
 		border-radius: 0.3rem;
 	}
 	input:checked + span {

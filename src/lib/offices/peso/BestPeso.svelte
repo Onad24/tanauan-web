@@ -31,7 +31,7 @@
 		align-items: center;
 		gap: 2rem clamp(2rem, 6vw, 6rem);
 		padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 4.5vw, 5rem);
-		background: #eef2f8;
+		background: var(--pale);
 	}
 	img {
 		width: 100%;
