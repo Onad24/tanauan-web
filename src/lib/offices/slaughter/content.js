@@ -1,4 +1,4 @@
-import { portraits } from '$lib/offices/portraits.js';
+import { portraits } from '../portraits.js';
 
 // Papers, steps and times come from the office's own Citizen's Charter and organizational chart
 const OFFICE = 'Municipal Slaughterhouse';
