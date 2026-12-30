@@ -53,9 +53,9 @@
 			id: 'hotline-bulletin',
 			department: 'MDRRMO',
 			header:
-				'Tanauan 24/7 Emergency Hotlines Active: Rescue 0912-936-6706 | PNP 0951-163-3878 | BFP 0916-197-4504',
+				'Tanauan 24/7 Emergency Hotlines Active: Rescue 0912-936-6706 | PNP 0951-633-3878 | BFP 0916-197-4504',
 			content:
-				'The Tanauan Municipal Disaster Risk Reduction and Management Office (MDRRMO) reminds all residents that 24/7 Emergency Dispatch is on full operational standby.\n\n• Tanauan Rescue / Ambulance: 0912-936-6706 / 0916-197-7360\n• Philippine National Police (Tanauan MPS): 0951-163-3878 / 0917-120-5207\n• Bureau of Fire Protection (Tanauan Fire Station): 0916-197-4504 / 0922-344-8887\n• Municipal Hall Switchboard: +63 53 123 4567\n\nSave these emergency contacts on your mobile phones.'
+				'The Tanauan Municipal Disaster Risk Reduction and Management Office (MDRRMO) reminds all residents that 24/7 Emergency Dispatch is on full operational standby.\n\n• Tanauan Rescue / Ambulance: 0912-936-6706 / 0916-197-7360\n• Philippine National Police (Tanauan MPS): 0951-633-3878 / 0917-120-5207\n• Bureau of Fire Protection (Tanauan Fire Station): 0916-197-4504 / 0922-344-8887\n• Municipal Hall Switchboard: +63 53 123 4567\n\nSave these emergency contacts on your mobile phones.'
 		},
 		{
 			id: 'bplo-permits',
@@ -131,7 +131,7 @@
 	/* ── Emergency numbers ── */
 	const hotlines = [
 		{ name: 'Rescue and ambulance', number: '0912-936-6706' },
-		{ name: 'Police', number: '0951-163-3878' },
+		{ name: 'Police', number: '0951-633-3878' },
 		{ name: 'Fire station', number: '0916-197-4504' },
 		{ name: 'Municipal hall', number: '+63 53 123 4567' }
 	];

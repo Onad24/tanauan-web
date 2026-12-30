@@ -1,9 +1,10 @@
 /** Every public hotline of the municipality. Change a number here and the whole page follows. */
-const line = (number) => {
+const line = (number, network = '') => {
 	const digits = number.replace(/\D/g, '');
 	// Shown the way people dial it here: 0916 197 7360 or (053) 123 4567
 	const local = `0${digits.slice(2)}`;
 	return {
+		network,
 		tel: `+${digits}`,
 		text: local.startsWith('09')
 			? local.replace(/(\d{4})(\d{3})(\d{4})/, '$1 $2 $3')
@@ -13,26 +14,45 @@ const line = (number) => {
 
 export const teams = [
 	{
+		id: 'national',
+		name: 'National Emergency Hotline',
+		text: 'Free, 24/7. For police, fire, medical and rescue nationwide.',
+		numbers: [{ network: '', tel: '911', text: '911' }]
+	},
+	{
 		id: 'rescue',
 		name: 'Tanauan Rescue (MDRRMO)',
 		text: '24/7 medical emergencies, ambulance transport, and disaster response.',
-		extra: 'Base radio: 167.600 MHz',
 		reply: 'About 7 minutes',
-		numbers: [line('+63 916-197-7360'), line('+63 931-736-3333')]
+		numbers: [
+			line('+63 916-197-7360', 'Globe'),
+			line('+63 912-936-6706', 'Smart'),
+			line('+63 931-736-3333', 'Smart')
+		]
 	},
 	{
 		id: 'fire',
 		name: 'Bureau of Fire Protection',
 		text: 'Fire suppression, prevention, rescue operations, and safety inspections.',
 		reply: 'About 5 minutes',
-		numbers: [line('+63 916-197-4504'), line('+63 922-344-8887')]
+		numbers: [
+			line('+63 916-197-4504', 'Globe'),
+			line('+63 922-344-8887', 'Smart'),
+			line('+63 938-839-0259', 'Smart')
+		]
 	},
 	{
 		id: 'police',
 		name: 'Philippine National Police',
 		text: 'Law enforcement, public safety maintenance, and community security.',
 		reply: 'Immediate dispatch',
-		numbers: [line('+63 951-163-3878'), line('+63 917-120-5207')]
+		numbers: [line('+63 917-120-5207', 'Globe'), line('+63 951-633-3878', 'Smart')]
+	},
+	{
+		id: 'health',
+		name: 'Rural Health Unit (RHU)',
+		text: 'The health unit of Tanauan.',
+		numbers: [line('+63 912-057-1447', 'Smart')]
 	},
 	{
 		id: 'hall',
@@ -41,6 +61,14 @@ export const teams = [
 		reply: 'Office hours',
 		numbers: [line('+63 53 123 4567'), line('+63 912 345 6789')]
 	}
+];
+
+/** VHF radio channels, in MHz */
+export const radio = [
+	['MDRRMO Operations Center', '167.600'],
+	['Kabalikat Civicom', '146.860'],
+	['RADNET', '144.860'],
+	['Tambayan', '144.250']
 ];
 
 /** What is happening: [id, button, who answers, the first words of the call] */

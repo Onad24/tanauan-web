@@ -3,7 +3,7 @@
 	import Copy from '$lib/contact/Copy.svelte';
 	import Dial from '$lib/contact/Dial.svelte';
 	import Say from '$lib/contact/Say.svelte';
-	import { needs, teams } from '$lib/contact/lines.js';
+	import { needs, radio, teams } from '$lib/contact/lines.js';
 
 	let chosen = $state('hurt');
 	const right = $derived(needs.find(([id]) => id === chosen)[2]);
@@ -13,7 +13,7 @@
 	<title>Emergency & Public Hotlines | Tanauan, Leyte</title>
 	<meta
 		name="description"
-		content="Hotlines for rescue, fire, police and the municipal hall of Tanauan, Leyte, and what to say when you call."
+		content="Hotlines for rescue, fire, police, the health unit and the municipal hall of Tanauan, Leyte, and what to say when you call."
 	/>
 </svelte:head>
 
@@ -27,16 +27,20 @@
 				<li class:on={team.id === right}>
 					<div>
 						<h3>{team.name}</h3>
-						<p>
-							{team.text}{#if team.extra}<br />{team.extra}{/if}
-						</p>
+						<p>{team.text}</p>
 					</div>
-					<p class="reply"><span>Response</span>{team.reply}</p>
+					{#if team.reply}
+						<p class="reply"><span>Response</span>{team.reply}</p>
+					{/if}
 					<div class="numbers">
 						{#each team.numbers as number (number.tel)}
-							<div>
-								<a href="tel:{number.tel}" aria-label="Call {team.name}, {number.text}"
-									>{number.text}</a
+							<div class:short={number.tel === '911'}>
+								<a
+									href="tel:{number.tel}"
+									aria-label="Call {team.name}, {number.text}{number.network
+										? `, ${number.network}`
+										: ''}"
+									>{number.text}{#if number.network}<small>{number.network}</small>{/if}</a
 								>
 								<Copy text={number.text} label="Copy {number.text}" />
 							</div>
@@ -45,6 +49,20 @@
 				</li>
 			{/each}
 		</ul>
+		<div class="radio">
+			<div>
+				<h3>VHF radio channels</h3>
+				<p>For people with a two-way radio.</p>
+			</div>
+			<dl>
+				{#each radio as [name, channel] (name)}
+					<div>
+						<dt>{name}</dt>
+						<dd>{channel} MHz</dd>
+					</div>
+				{/each}
+			</dl>
+		</div>
 	</section>
 
 	<Say {chosen} />
@@ -85,7 +103,7 @@
 	li {
 		position: relative;
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) 10rem 16.5rem;
+		grid-template-columns: minmax(0, 1fr) 10rem 19.5rem;
 		align-items: center;
 		gap: 0.75rem clamp(1.5rem, 4vw, 4rem);
 		padding: 1.1rem 0;
@@ -127,7 +145,43 @@
 	}
 	.numbers {
 		display: grid;
+		grid-column: 3;
 		gap: 0.4rem;
+	}
+	.numbers small {
+		margin-left: 0.6rem;
+		color: #434a6b;
+		font-family: 'Inter', sans-serif;
+		font-size: 0.875rem;
+		font-weight: 400;
+	}
+	.numbers .short a {
+		font-size: 2.5rem;
+		line-height: 1;
+	}
+	.radio {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+		gap: 1rem clamp(1.5rem, 4vw, 4rem);
+		padding-top: 1.5rem;
+		border-top: 1px solid #c3cbde;
+	}
+	.radio dl {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.75rem clamp(1.5rem, 3vw, 3rem);
+	}
+	.radio dl div {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+	.radio dd {
+		font-family: 'Saira', 'Inter', sans-serif;
+		font-size: 1.125rem;
+		font-weight: 600;
+		white-space: nowrap;
 	}
 	.numbers > div {
 		display: flex;
@@ -196,7 +250,7 @@
 	}
 	@media (max-width: 899px) {
 		li {
-			grid-template-columns: minmax(0, 1fr) 16.5rem;
+			grid-template-columns: minmax(0, 1fr) 19.5rem;
 		}
 		.reply {
 			grid-row: 2;
@@ -204,6 +258,12 @@
 		.numbers {
 			grid-row: 1 / 3;
 			grid-column: 2;
+		}
+	}
+	@media (max-width: 899px) {
+		.radio,
+		.radio dl {
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 	@media (max-width: 599px) {
@@ -218,6 +278,14 @@
 		.reply span {
 			display: inline;
 			margin-right: 0.4rem;
+		}
+	}
+	@media (max-width: 359px) {
+		.numbers a {
+			font-size: 1.125rem;
+		}
+		.numbers > div {
+			gap: 0.5rem;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
