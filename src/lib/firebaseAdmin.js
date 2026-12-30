@@ -5,6 +5,7 @@ import { getFirestore, Timestamp, FieldValue } from 'firebase-admin/firestore';
 import { env } from '$env/dynamic/private';
 
 let app;
+let firestoreConfigured = false;
 
 function getServiceAccount() {
 	const rawVal =
@@ -61,6 +62,14 @@ export function initFirebaseAdmin() {
 
 	const auth = getAuth(app);
 	const db = getFirestore(app);
+	if (!firestoreConfigured) {
+		try {
+			db.settings({ ignoreUndefinedProperties: true });
+		} catch {
+			// Firestore settings already locked (e.g., hot reload)
+		}
+		firestoreConfigured = true;
+	}
 
 	// Return a compatible admin object that supports:
 	// admin.auth().verifySessionCookie(...)

@@ -2,10 +2,18 @@ import { json } from '@sveltejs/kit';
 import { getAdmin } from '$lib/firebaseAdmin';
 import { deleteMultipleFiles } from '$lib/firebaseStorage';
 import { requireAuth, isAuthError } from '$lib/serverGuard';
+import { normalizeOfficeId } from '$lib/cms/officeIds.js';
 
-// POST: Add new post
-// PUT: Update post
-// DELETE: Delete post
+function isAuthorizedForDept(auth, targetDept) {
+	if (auth.isSuperAdmin) return true;
+	const authOffice = normalizeOfficeId(auth.department);
+	const targetOffice = normalizeOfficeId(targetDept);
+	return Boolean(authOffice && targetOffice && authOffice === targetOffice);
+}
+
+// POST: Add new item (department-scoped authorization)
+// PUT: Update item (department-scoped authorization)
+// DELETE: Delete item (department-scoped authorization)
 
 export async function POST(event) {
 	const auth = await requireAuth(event);
@@ -15,6 +23,14 @@ export async function POST(event) {
 		const { db, admin } = await getAdmin();
 		const body = await request.json();
 		const { department, type, media } = body;
+		const targetDept = department || auth.department || '';
+
+		if (!isAuthorizedForDept(auth, targetDept)) {
+			return json(
+				{ error: 'Forbidden: You can only create items for your assigned department' },
+				{ status: 403 }
+			);
+		}
 
 		// Filter out null/undefined/empty media URLs
 		const filteredMedia = (media || []).filter(
@@ -22,7 +38,8 @@ export async function POST(event) {
 		);
 
 		const newPost = {
-			department: department || '',
+			department: targetDept,
+			officeId: normalizeOfficeId(targetDept) || '',
 			type: type || '',
 			media: filteredMedia,
 			date_added: admin.firestore.Timestamp.now()
@@ -34,6 +51,7 @@ export async function POST(event) {
 		const responsePost = {
 			id: docRef.id,
 			department: newPost.department,
+			officeId: newPost.officeId,
 			type: newPost.type,
 			media: newPost.media,
 			date_added: newPost.date_added.toDate().toISOString()
@@ -59,19 +77,32 @@ export async function PUT(event) {
 			return json({ error: 'Others ID is required' }, { status: 400 });
 		}
 
+		const docRef = db.collection('others').doc(id);
+		const existingSnap = await docRef.get();
+		if (!existingSnap.exists) {
+			return json({ error: 'Item not found' }, { status: 404 });
+		}
+		const existing = existingSnap.data();
+		const targetDept = department || existing.department || '';
+
+		if (!isAuthorizedForDept(auth, existing.department) || !isAuthorizedForDept(auth, targetDept)) {
+			return json(
+				{ error: 'Forbidden: You can only edit items for your assigned department' },
+				{ status: 403 }
+			);
+		}
+
 		// Filter out null/undefined/empty media URLs
 		const filteredMedia = (media || []).filter(
 			(url) => url && typeof url === 'string' && url.trim()
 		);
 
-		await db
-			.collection('others')
-			.doc(id)
-			.update({
-				department: department || '',
-				type: type || '',
-				media: filteredMedia
-			});
+		await docRef.update({
+			department: targetDept,
+			officeId: normalizeOfficeId(targetDept) || existing.officeId || '',
+			type: type || '',
+			media: filteredMedia
+		});
 
 		return json({ success: true });
 	} catch (error) {
@@ -93,21 +124,33 @@ export async function DELETE(event) {
 			return json({ error: 'Others ID is required' }, { status: 400 });
 		}
 
+		const docRef = db.collection('others').doc(id);
+		const existingSnap = await docRef.get();
+		if (!existingSnap.exists) {
+			return json({ error: 'Item not found' }, { status: 404 });
+		}
+		const existing = existingSnap.data();
+
+		if (!isAuthorizedForDept(auth, existing.department)) {
+			return json(
+				{ error: 'Forbidden: You can only delete items for your assigned department' },
+				{ status: 403 }
+			);
+		}
+
 		// Delete media files from Storage if any
 		if (media && media.length > 0) {
 			try {
-				// Filter valid URLs before deletion
 				const validMedia = media.filter((url) => url && typeof url === 'string');
 				if (validMedia.length > 0) {
 					await deleteMultipleFiles(validMedia);
 				}
 			} catch (error) {
 				console.error('Error deleting media files:', error);
-				// Continue with post deletion even if media deletion fails
 			}
 		}
 
-		await db.collection('others').doc(id).delete();
+		await docRef.delete();
 		return json({ success: true });
 	} catch (error) {
 		console.error('Error deleting post:', error);

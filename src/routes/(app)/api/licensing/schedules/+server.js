@@ -1,15 +1,27 @@
 import { json } from '@sveltejs/kit';
+import { COLLECTIONS, getCmsDb } from '$lib/cms/db.js';
 
 /**
- * Temporary stub endpoint to return how many schedules exist for a given date.
- * Replace implementation with Google Sheets lookup when ready.
+ * Returns the number of scheduled/submitted licensing requests for a given YYYY-MM-DD date.
+ * Reads from Firestore `licensing_requests` instead of a mock deterministic hash.
  */
-export function GET({ url }) {
+export async function GET({ url }) {
 	const date = url.searchParams.get('date');
-	if (!date) return json({ error: 'missing date' }, { status: 400 });
+	if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+		return json({ error: 'Valid date query param (YYYY-MM-DD) is required' }, { status: 400 });
+	}
 
-	// Mock deterministic count based on date string so different dates yield different counts
-	const count = Array.from(date).reduce((s, c) => s + c.charCodeAt(0), 0) % 6;
+	try {
+		const db = await getCmsDb();
+		const snap = await db
+			.collection(COLLECTIONS.LICENSING_REQUESTS)
+			.where('preferredDate', '==', date)
+			.get();
 
-	return json({ date, count });
+		const activeCount = snap.docs.filter((d) => d.data().status !== 'cancelled').length;
+		return json({ date, count: activeCount });
+	} catch (err) {
+		console.error('GET /api/licensing/schedules error:', err?.message || err);
+		return json({ error: 'Unable to check schedule availability' }, { status: 500 });
+	}
 }
