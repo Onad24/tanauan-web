@@ -1,4 +1,4 @@
-import { portraits } from '$lib/offices/portraits.js';
+import { portraits } from '../portraits.js';
 
 // Papers, copies, times and fees come from the office's own profile and its Citizen's Charter
 const files = import.meta.glob('./photos/*', { eager: true, query: '?url', import: 'default' });

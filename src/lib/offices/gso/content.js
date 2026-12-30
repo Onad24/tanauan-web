@@ -1,4 +1,4 @@
-import { portraits } from '$lib/offices/portraits.js';
+import { portraits } from '../portraits.js';
 
 // From the office's own list of services and its staff chart
 const files = import.meta.glob('./photos/*', { eager: true, query: '?url', import: 'default' });

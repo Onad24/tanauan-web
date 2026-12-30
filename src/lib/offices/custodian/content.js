@@ -1,4 +1,4 @@
-import { portraits } from '$lib/offices/portraits.js';
+import { portraits } from '../portraits.js';
 
 const files = import.meta.glob('./photos/*', { eager: true, query: '?url', import: 'default' });
 export const photo = portraits(files);

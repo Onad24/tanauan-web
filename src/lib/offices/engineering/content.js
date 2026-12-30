@@ -1,4 +1,4 @@
-import { portraits } from '$lib/offices/portraits.js';
+import { portraits } from '../portraits.js';
 
 // Papers, copies and reminders come from the office's own permit checklists and burial form.
 // Fees and times come from its Citizen's Charter.
